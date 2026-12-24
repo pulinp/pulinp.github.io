@@ -8,7 +8,7 @@ Pulin Prabhu's personal portfolio site, served at `pulinpprabhu.com`. Pure stati
 
 The site is `index.html` plus `work/`, `speaking/`, `judging/`, `leadership/`, `writing/`, `art/`, `about/` and `contact/` (each an `index.html`), and `work/post.html` for articles. The older single-page site is in git history before December 2026.
 
-**Hosting:** Cloudflare Workers static assets, configured in `wrangler.jsonc`. `.assetsignore` lists repository files that are not published. Deploy with `npx wrangler deploy`. Pushing to `main` does not deploy by itself. The domain reaches the Worker through a route (`pulinpprabhu.com/*`); `hosting/www/` is a separate small Worker that redirects `www`. DNS for the domain is also on Cloudflare; `calendar.pulinpprabhu.com` (Vercel) and the mail records are separate and must not be touched.
+**Hosting:** Cloudflare Workers static assets, configured in `wrangler.jsonc`. `.assetsignore` lists repository files that are not published. Pushing to `main` deploys automatically (Cloudflare Workers Builds, deploy command `npx wrangler deploy`). To deploy by hand, run the same command. GitHub Pages no longer serves the site; `pulinp.github.io` only redirects to the domain, which is why `CNAME` stays. The domain reaches the Worker through a route (`pulinpprabhu.com/*`); `hosting/www/` is a separate small Worker that redirects `www`. DNS for the domain is also on Cloudflare; `calendar.pulinpprabhu.com` (Vercel) and the mail records are separate and must not be touched.
 
 ## Local development
 
