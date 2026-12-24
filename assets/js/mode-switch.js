@@ -1,5 +1,5 @@
 // Human / Machine / Chat mode switcher, shared by every page that has the floating
-// island pill switcher (index-new.html and work/post.html). Switching modes never
+// island pill switcher (index.html and work/post.html). Switching modes never
 // re-fetches or re-derives content, and never navigates — it only toggles which of
 // #siteView / #machineView / #chatView is visible on the current page. Each page is
 // responsible for populating all three with the same underlying content before this
@@ -14,7 +14,7 @@
 
   // Chat is a fixed-height, single-screen layout (.chat-view sizes itself to
   // 100dvh minus the header via --chat-header-h, see .chat-view in modes.css).
-  // The header's real height varies by page (index-new.html vs work/post.html)
+  // The header's real height varies by page (index.html vs work/post.html)
   // and by viewport (it can wrap to extra lines on narrow screens), so it's
   // measured at runtime instead of hardcoded — a fixed guess would either
   // leave a gap or, worse, make the page scroll by exactly the difference.

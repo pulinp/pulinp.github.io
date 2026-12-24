@@ -1,0 +1,164 @@
+/* ---------- site footer (studio-style, full-bleed) ----------
+   Dark-studio footer inspired by good-fella.com's landmark-studio template,
+   rebuilt with this site's own tokens/type system so it reskins correctly
+   across light/dark instead of being a hardcoded dark block. --footer-orange
+   is a fixed brand accent (same hex both themes, per design brief); only
+   --footer-mark (the ghost wordmark color) needs a light/dark pair, defined
+   with the other tokens in site.css. */
+.site-footer{
+  position:relative; overflow:hidden;
+  background:var(--paper); color:var(--ink);
+  border-top:1px solid var(--line);
+  scroll-margin-top:92px;
+}
+.footer-grid{
+  display:grid; grid-template-columns:1.5fr .8fr 1fr; gap:clamp(2rem,5vw,4rem);
+  /* padding-top has a floor well above the fixed header's own visual
+     height, including its orbiting-avatar decoration, rather than a
+     vw-scaled clamp that can dip under it on narrower screens — when the
+     footer is short enough to fit in one viewport, this is the only thing
+     keeping the headline from ever rendering underneath the header, since
+     there's no scroll room left to carry the header away from it the way
+     there is for every section above it. padding-bottom is dropped
+     entirely so the hand art starts right after the contact block instead
+     of leaving a gap. */
+  padding-top:clamp(7.5rem,10vw,9rem); padding-bottom:0;
+}
+.footer-headline{
+  font-family:"Fraunces",serif; font-weight:500; font-size:clamp(1.6rem,3.2vw,2.3rem);
+  line-height:1.15; max-width:14ch; margin:0;
+}
+.footer-contact{ display:flex; flex-direction:column; gap:.55rem; margin-top:1.5rem; }
+.footer-contact a, .footer-contact span{ font-family:"Archivo",sans-serif; font-size:.95rem; color:var(--ink-soft); }
+.footer-contact a{ text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; transition:color .2s ease, text-decoration-color .2s ease; }
+.footer-contact a:hover{ color:var(--footer-orange); text-decoration-color:currentColor; }
+.footer-label{
+  font-family:"IBM Plex Mono",monospace; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-faint); margin-bottom:.55rem;
+}
+.footer-nav{ display:flex; flex-direction:column; gap:.9rem; }
+.footer-nav a{
+  font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-soft); text-decoration:none; transition:color .2s ease;
+}
+.footer-nav a:hover{ color:var(--footer-orange); }
+.footer-col-end{ display:flex; flex-direction:column; gap:1.5rem; }
+.footer-resume{
+  font-family:"IBM Plex Mono",monospace; font-size:.82rem;
+  color:var(--ink); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px;
+  transition:color .2s ease, text-decoration-color .2s ease;
+}
+.footer-resume:hover{ color:var(--footer-orange); text-decoration-color:currentColor; }
+.footer-socials{ display:flex; flex-direction:column; gap:.5rem; }
+.footer-socials a{
+  font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink-soft); text-decoration:none; transition:color .2s ease;
+}
+.footer-socials a:hover{ color:var(--footer-orange); }
+
+/* Pinned as an overlay on the wordmark's crop band, right at the very
+   bottom of the page, rather than its own row between the hands and the
+   wordmark — it's a short status line, not content that needs dedicated
+   vertical space, and dropping its row out of the flow is what actually
+   made room for the footer to fit in one screen instead of just nudging
+   paddings around it. */
+.footer-status{
+  position:absolute; left:0; right:0; bottom:clamp(1rem,3vw,1.5rem); z-index:2;
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.9rem 2.4rem;
+  padding:0 clamp(1rem,3vw,1.5rem);
+  font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.footer-status-left{ display:flex; flex-wrap:wrap; gap:.9rem 2.4rem; }
+.footer-status-item{ display:inline-flex; align-items:center; gap:.6rem; }
+.footer-dot{ width:7px; height:7px; flex:none; background:var(--footer-orange); }
+
+/* The hand art is a single, whole, un-cropped background layer — sized to
+   its own content (not stretched or flex-shrunk) — with the tagline laid
+   on top of it via absolute positioning, landed on a spot in the source
+   photo's own empty space (found by scanning the mask for it, not eyeballed)
+   rather than reserving flex space that would squeeze/crop the art. Its
+   font-size is computed in JS, same trick as the wordmark below: measure
+   the text's natural width and solve for the size that makes it span
+   exactly 100% of the page, so the left hand's wrist and the right hand's
+   wrist land flush against the two edges of the viewport regardless of
+   screen width. The CSS size here is just a sane no-JS fallback. A small
+   negative bottom margin lets it bleed slightly into the wordmark below,
+   which is fine — they're allowed to overlap. */
+.footer-sign{
+  position:relative; z-index:2;
+  margin:0 0 clamp(-2rem,-3vw,-.5rem);
+}
+.footer-ascii{
+  display:block; width:100%; margin:0; user-select:none;
+  font-family:"IBM Plex Mono",monospace; font-size:clamp(6px,1.8vw,16px); line-height:1.05;
+  color:var(--footer-orange); opacity:.85;
+}
+.footer-sign-text{
+  position:absolute; left:54%; top:64%; transform:translate(-50%,-50%);
+  display:flex; flex-direction:column; gap:.4rem; text-align:center; white-space:nowrap;
+  z-index:1;
+}
+.footer-tagline{ font-family:"Fraunces",serif; font-style:italic; font-weight:500; font-size:clamp(1.15rem,2.6vw,1.5rem); }
+
+/* Font-size and wrap height are both computed in JS: font-size is solved
+   so the wordmark's rendered width fills exactly 100% of the page edge to
+   edge (a vw-based clamp can't guarantee that for an arbitrary string in
+   an arbitrary font), and the wrap's height is then set to 70% of the
+   resulting glyph height so the bottom 30% is cropped by overflow:hidden —
+   the "partially cut off by the viewport edge" effect. The CSS heights
+   below are just a sane no-JS fallback. */
+.footer-mark-wrap{
+  position:relative; z-index:1; overflow:hidden; pointer-events:none;
+  height:clamp(90px,11vw,170px); margin-bottom:0;
+}
+.footer-mark{
+  position:absolute; top:0; left:0; width:100%; margin:0;
+  display:block; text-align:center; white-space:nowrap;
+  font-family:"Unbounded","Syne",sans-serif; font-weight:800;
+  font-size:clamp(120px,22vw,400px); line-height:.8; letter-spacing:-.01em;
+  color:var(--footer-mark);
+}
+
+.footer-legal{
+  font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:normal; text-transform:none;
+  color:var(--ink-faint);
+}
+
+.js .footer-ascii{ opacity:0; filter:blur(6px); transition:opacity 1.1s ease .15s, filter 1.1s ease .15s; }
+.js .site-footer.reveal.in .footer-ascii{ opacity:.85; filter:blur(0); }
+
+@media (max-width:760px){
+  .footer-grid{ grid-template-columns:1fr; gap:2.2rem; }
+  /* The bottom-overlay treatment needs room the wordmark's crop band
+     doesn't have at this width — fall back to a plain row below it. */
+  .footer-status{
+    position:static; flex-direction:column; align-items:flex-start; gap:.7rem;
+    padding:1rem clamp(1.5rem,6vw,5.5rem) 0; margin-top:.5rem; border-top:1px solid var(--line);
+  }
+  .footer-ascii{ display:none; }
+  .footer-sign{ margin:1rem 0; }
+  .footer-sign-text{ position:static; transform:none; }
+}
+
+/* Base type the footer was designed with, so page styles in site.css do not shift it. */
+.site-footer{ font-family:"Archivo",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+.site-footer .footer-headline{ font-weight:600; letter-spacing:-.01em; text-wrap:balance; }
+
+/* Same column as the rest of the page: text, hands, wordmark and status line all
+   share its left and right edges instead of running to the window edges. footer.js
+   sizes the hands and wordmark from the width of these boxes. */
+.site-footer{ --edge:max(var(--gutter), calc((100% - 1200px) / 2)); }
+.site-footer .footer-grid{ padding-top:clamp(56px,6vw,72px); }
+.site-footer .footer-sign,.site-footer .footer-mark-wrap{ margin-left:var(--edge); margin-right:var(--edge); }
+.site-footer .footer-ascii{
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);
+  mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);
+}
+@media (min-width:761px){
+  .site-footer .footer-status{ left:var(--edge); right:var(--edge); padding:0; }
+  .site-footer .footer-tagline{ font-size:clamp(.95rem,1.95vw,1.5rem); }
+}
+@media (max-width:760px){
+  .site-footer .footer-status{ padding-inline:var(--gutter); }
+}

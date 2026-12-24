@@ -4,392 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-// Applied before first paint so there's no flash of the wrong theme: if the
-// visitor has an explicit saved preference, use it; otherwise the CSS below
-// falls back to prefers-color-scheme on its own (see :root/:root[data-theme]).
-(function(){
+// Before first paint: saved theme and motion choices, so nothing flashes.
+window.SITE_BASE = '../';
+(function(d){
+  d.classList.add('js');
   try {
-    var stored = localStorage.getItem('theme');
-    if (stored === 'light' || stored === 'dark'){
-      document.documentElement.setAttribute('data-theme', stored);
-    }
-  } catch (e){}
-})();
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    if (localStorage.getItem('still') === '1') d.setAttribute('data-still', '');
+  } catch (e) {}
+})(document.documentElement);
 </script>
-<title>Pulin Prabhu — Archive</title>
+<title>Writing — Pulin Prabhu</title>
+<meta name="description" content="Writing by Pulin Prabhu.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
 <link rel="alternate icon" href="../assets/images/logo.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<style>
-  :root{
-    --paper:#F5F3EE;
-    --surface:#FBF9F4;
-    --surface-2:#EBE8E0;
-    --ink:#1B1A17;
-    --ink-soft:#35332E;
-    --ink-faint:#6A665E;
-    --line:#DAD6CC;
-    --accent:oklch(0.5 0.15 35);
-    --accent-ink:oklch(0.4 0.13 35);
-    --accent-2:oklch(0.62 0.15 150);
-    --shadow:rgba(27,26,23,0.10);
-    --shadow-lift:rgba(27,26,23,.18);
-    --selection-bg:oklch(0.86 0.07 35);
-    --selection-ink:var(--ink);
-    /* "Glass" tokens for the header nav-pill and bottom island — mixed from
-       --surface/--ink rather than hardcoded, so one definition covers light
-       and dark without a separate per-theme copy. Kept in sync with the same
-       tokens in index-new.html. */
-    --glass-bg:color-mix(in srgb, var(--surface) 82%, transparent);
-    --glass-bg-soft:color-mix(in srgb, var(--surface) 68%, transparent);
-    --glass-border:color-mix(in srgb, var(--ink) 10%, transparent);
-    --glass-border-soft:color-mix(in srgb, var(--ink) 6%, transparent);
-    --tint:color-mix(in srgb, var(--ink) 4%, transparent);
-    --tint-strong:color-mix(in srgb, var(--ink) 8%, transparent);
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --paper:#17140F; --surface:#1E1A14; --surface-2:#262019;
-      --ink:#F3EEE5; --ink-soft:#C9C2B4; --ink-faint:#8F887A;
-      --line:#35302A; --accent:oklch(0.7 0.13 38); --accent-ink:oklch(0.8 0.1 45); --accent-2:oklch(0.75 0.15 150);
-      --shadow:rgba(0,0,0,0.45);
-      --shadow-lift:rgba(0,0,0,.5);
-      --selection-bg:var(--accent);
-      --selection-ink:#181410;
-    }
-  }
-  :root[data-theme="dark"]{
-    --paper:#17140F; --surface:#1E1A14; --surface-2:#262019;
-    --ink:#F3EEE5; --ink-soft:#C9C2B4; --ink-faint:#8F887A;
-    --line:#35302A; --accent:oklch(0.7 0.13 38); --accent-ink:oklch(0.8 0.1 45); --accent-2:oklch(0.75 0.15 150);
-    --shadow:rgba(0,0,0,0.45);
-    --shadow-lift:rgba(0,0,0,.5);
-    --selection-bg:var(--accent);
-    --selection-ink:#181410;
-  }
-
-  *{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
-  body{
-    margin:0; background:var(--paper); color:var(--ink);
-    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
-    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
-  }
-  ::selection{ background:var(--selection-bg); color:var(--selection-ink); }
-  h1,h2,h3{ font-family:"Fraunces","Iowan Old Style",Georgia,serif; font-weight:500; line-height:1.12; margin:0; text-wrap:balance; color:var(--ink); }
-  em{ font-style:italic; color:var(--accent-ink); }
-  a{ color:inherit; }
-  p{ margin:0; }
-  img{ max-width:100%; display:block; }
-
-  .mono{ font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace; }
-  .eyebrow{
-    font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
-    color:var(--accent-ink); display:flex; align-items:center; gap:.55rem;
-  }
-  .eyebrow::after{ content:""; flex:1 1 auto; height:1px; background:var(--line); }
-
-  .wrap{ max-width:1040px; margin:0 auto; padding-left:clamp(1.25rem,4vw,2.5rem); padding-right:clamp(1.25rem,4vw,2.5rem); }
-
-  /* ---------- top bar (matches main site) ---------- */
-  header.top{
-    position:sticky; top:0; z-index:50;
-    background:color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
-  }
-  .top-inner{
-    max-width:1040px; margin:0 auto; padding:.85rem clamp(1.25rem,4vw,2.5rem);
-    display:flex; align-items:center; justify-content:space-between; gap:1rem;
-  }
-  .mark{ display:flex; align-items:center; gap:.6rem; text-decoration:none; flex:none; }
-  .mark-box{
-    width:30px; height:30px; border:1.5px solid var(--ink); display:flex; align-items:center; justify-content:center;
-    font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.8rem; color:var(--ink); flex:none;
-  }
-  .mark-name{ font-weight:600; font-size:.95rem; letter-spacing:-.01em; white-space:nowrap; }
-
-  /* --- Animated nav avatar: same orbiting memoji/icon animation as the "PP"
-     mark on index-new.html, docked in the mark slot from the start (no
-     homepage-style big centered entrance — there's no hero panel here to
-     play that over). See the script near the end of <body>. --- */
-  .mark-box.avatar-active{ opacity:0; }
-  .nava-stage{
-    position:fixed; z-index:90; pointer-events:none; border-radius:50%;
-    transition:
-      width .7s cubic-bezier(.2,.8,.2,1), height .7s cubic-bezier(.2,.8,.2,1),
-      top .7s cubic-bezier(.2,.8,.2,1), left .7s cubic-bezier(.2,.8,.2,1),
-      opacity .3s ease;
-  }
-  /* It starts already docked here (no big-intro phase, see the script below),
-     so — unlike a mid-intro moment on the homepage — it's part of the
-     persistent header chrome and should keep running in every mode. */
-  body:not([data-mode="site"]) .nava-stage:not(.docked){ opacity:0; }
-  .nava-circle{
-    position:absolute; left:22%; top:22%; width:56%; height:56%;
-    border-radius:50%; overflow:hidden;
-    background:var(--surface); box-shadow:0 10px 30px var(--shadow);
-  }
-  .nava-circle video{ width:100%; height:100%; object-fit:cover; display:block; }
-  .nava-orbit{ position:absolute; inset:0; animation:navaRotate 25s linear infinite; }
-  .nava-icon-wrapper{
-    position:absolute; top:50%; left:50%;
-    transform:translate(0,0) scale(.1); opacity:0;
-    transition:
-      transform .6s cubic-bezier(.68,-.55,.27,1.55), opacity .5s ease-out,
-      width .7s cubic-bezier(.2,.8,.2,1), height .7s cubic-bezier(.2,.8,.2,1),
-      margin .7s cubic-bezier(.2,.8,.2,1);
-  }
-  .nava-icon{
-    width:100%; height:100%; border-radius:50%; box-sizing:border-box;
-    background:#F4F5F0; border:1px solid rgba(20,26,20,.1);
-    box-shadow:0 3px 10px rgba(20,26,20,.22);
-    display:flex; align-items:center; justify-content:center;
-    animation:navaRotateReverse 25s linear infinite;
-    padding:16%;
-  }
-  .nava-icon img{ width:100%; height:100%; object-fit:contain; }
-  .nava-icon .nava-icon-text{
-    font-family:"IBM Plex Mono",monospace; font-weight:700; color:#14180F;
-    font-size:.6rem; line-height:1;
-  }
-  @keyframes navaRotate{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
-  @keyframes navaRotateReverse{ from{ transform:rotate(0deg); } to{ transform:rotate(-360deg); } }
-  @media (prefers-reduced-motion:reduce){
-    .nava-stage{ display:none !important; }
-    .mark-box.avatar-active{ opacity:1 !important; }
-  }
-
-  /* One pill — hamburger, clock, theme, résumé — same recipe as index-new.html's
-     header and the bottom island's mode switcher, so all three floating chrome
-     pieces read as one design language across the whole site. */
-  .nav-pill{
-    display:flex; align-items:center; gap:.4rem;
-    padding:.4rem .45rem; border-radius:999px;
-    background:var(--glass-bg-soft);
-    border:1px solid var(--glass-border);
-    backdrop-filter:blur(18px) saturate(150%);
-    -webkit-backdrop-filter:blur(18px) saturate(150%);
-    box-shadow:0 12px 40px var(--shadow-lift);
-  }
-  nav.primary{
-    display:flex; align-items:center; gap:.15rem;
-    max-width:0; opacity:0; overflow:hidden;
-    transition:max-width .45s cubic-bezier(.2,.9,.2,1), opacity .25s ease, margin .35s ease;
-    margin:0;
-  }
-  .nav-pill[data-state="expanded"] nav.primary{
-    max-width:580px; opacity:1; margin-right:.1rem;
-  }
-  nav.primary a{
-    flex:none;
-    font-family:"IBM Plex Mono",monospace;
-    font-size:.68rem; letter-spacing:.04em;
-    text-decoration:none; color:var(--ink-soft);
-    padding:.6rem .8rem; border-radius:999px;
-    white-space:nowrap;
-    transition:color .2s ease, background .2s ease;
-  }
-  nav.primary a:hover{ color:var(--ink); background:var(--tint-strong); }
-  .nav-toggle{
-    display:flex; align-items:center; justify-content:center;
-    width:34px; height:34px; flex:none;
-    border:1px solid var(--glass-border); border-radius:50%;
-    background:var(--glass-bg-soft); color:var(--ink-soft);
-    cursor:pointer; padding:0;
-    transition:color .2s ease, border-color .2s ease, background .2s ease;
-  }
-  .nav-toggle:hover{ color:var(--ink); border-color:var(--accent); background:var(--tint-strong); }
-  .nav-toggle .nt-top, .nav-toggle .nt-bot{ transition:transform .25s ease, opacity .2s ease; transform-origin:center; }
-  .nav-toggle .nt-mid{ transition:opacity .15s ease; }
-  .nav-toggle[aria-expanded="true"]{ color:var(--ink); border-color:var(--accent); background:var(--tint-strong); }
-  .nav-toggle[aria-expanded="true"] .nt-top{ transform:translateY(3px) rotate(45deg); }
-  .nav-toggle[aria-expanded="true"] .nt-bot{ transform:translateY(-3px) rotate(-45deg); }
-  .nav-toggle[aria-expanded="true"] .nt-mid{ opacity:0; }
-  .nav-divider{ width:1px; height:18px; background:var(--glass-border); flex:none; }
-  .nav-clock{
-    font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.02em;
-    color:var(--ink-faint); padding:.3rem .1rem; text-align:center; flex:none;
-    white-space:nowrap;
-  }
-  .theme-toggle{
-    display:flex; align-items:center; justify-content:center;
-    width:34px; height:34px; flex:none;
-    border:1px solid var(--glass-border); border-radius:50%;
-    background:var(--glass-bg-soft); color:var(--ink-soft);
-    cursor:pointer; padding:0;
-    transition:color .2s ease, border-color .2s ease, background .2s ease;
-  }
-  .theme-toggle svg{ width:15px; height:15px; }
-  .theme-toggle:hover{ color:var(--ink); border-color:var(--accent); background:var(--tint-strong); }
-  .nav-cta{
-    flex:none;
-    font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.04em;
-    text-decoration:none; color:var(--paper); background:var(--ink);
-    padding:.62rem .95rem; border-radius:999px; white-space:nowrap;
-    transition:background .2s ease;
-  }
-  .nav-cta:hover{ background:var(--accent); color:#181410; }
-  @media (max-width:640px){
-    .top-inner{ gap:.5rem; flex-wrap:wrap; }
-    .mark-name{ display:none; }
-    .nav-clock{ display:none; }
-    .nav-pill{ max-width:calc(100vw - 140px); }
-    .nav-pill[data-state="expanded"] nav.primary{ overflow-x:auto; scrollbar-width:none; }
-    nav.primary::-webkit-scrollbar{ display:none; }
-  }
-
-  .back-link{
-    font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.06em; text-decoration:none;
-    color:var(--ink-faint); border-bottom:1px solid transparent; padding:.3rem 0;
-    transition:color .2s ease, border-color .2s ease; white-space:nowrap;
-  }
-  .back-link:hover{ color:var(--ink); border-color:var(--accent); }
-
-  /* ---------- article shell ---------- */
-  #siteView{ padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(7rem,10vw,9rem); }
-  .post-col{ max-width:680px; margin:0 auto; }
-  .post-head .eyebrow{ margin-bottom:1.3rem; }
-  .post-head h1{ font-size:clamp(1.9rem,4.6vw,2.85rem); }
-  .post-dek{ margin-top:1rem; font-size:1.12rem; color:var(--ink-soft); max-width:56ch; }
-  .post-meta{
-    margin-top:1.4rem; display:flex; flex-wrap:wrap; gap:.5rem 1rem;
-    font-family:"IBM Plex Mono",monospace; font-size:.74rem; color:var(--ink-faint); letter-spacing:.02em;
-  }
-  .post-hero{
-    margin-top:2.2rem; border:1px solid var(--line); background:var(--surface);
-    overflow:hidden;
-  }
-  .post-hero img{ width:100%; height:auto; }
-
-  .post-body{ margin-top:2.6rem; font-size:1.05rem; color:var(--ink); }
-  .post-body > *{ max-width:100%; }
-  .post-body p{ margin:1.1rem 0; color:var(--ink); }
-  .post-body p:first-child{ margin-top:0; }
-  .post-body h2{
-    font-size:clamp(1.3rem,2.6vw,1.6rem); margin-top:2.6rem; padding-top:1.6rem; border-top:1px solid var(--line);
-  }
-  .post-body h2:first-child{ margin-top:0; padding-top:0; border-top:none; }
-  .post-body h3{ font-size:1.12rem; margin-top:1.8rem; color:var(--accent-ink); }
-  .post-body ul, .post-body ol{ margin:1.1rem 0; padding-left:1.3rem; color:var(--ink); }
-  .post-body li{ margin:.5rem 0; }
-  .post-body li::marker{ color:var(--accent-ink); }
-  .post-body strong{ color:var(--ink); font-weight:600; }
-  .post-body a{ color:var(--accent-ink); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:2px; }
-  .post-body a:hover{ text-decoration-color:var(--accent-ink); }
-  .post-body blockquote{
-    margin:1.8rem 0; padding:.2rem 0 .2rem 1.3rem; border-left:2px solid var(--accent);
-    font-family:"Fraunces",Georgia,serif; font-style:italic; font-size:1.18rem; color:var(--ink-soft);
-  }
-  .post-body code{
-    font-family:"IBM Plex Mono",monospace; font-size:.88em; background:var(--surface-2);
-    padding:.1em .35em; border:1px solid var(--line);
-  }
-  .post-body hr{ border:none; border-top:1px solid var(--line); margin:2.4rem 0; }
-  .post-body img{ border:1px solid var(--line); margin:1.6rem 0; }
-  .post-body table{ width:100%; border-collapse:collapse; margin:1.6rem 0; font-size:.92rem; }
-  .post-body th, .post-body td{ border:1px solid var(--line); padding:.5rem .7rem; text-align:left; }
-  .post-body th{ font-family:"IBM Plex Mono",monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-faint); }
-
-  /* ---------- original-work CTA ---------- */
-  .original-cta{
-    margin-top:3rem; padding:1.8rem; border:1px solid var(--line); background:var(--surface);
-    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.2rem;
-  }
-  .original-cta .oc-text{ max-width:38ch; }
-  .original-cta .oc-label{ font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); }
-  .original-cta .oc-title{ margin-top:.4rem; font-family:"Fraunces",Georgia,serif; font-size:1.15rem; color:var(--ink); }
-  .btn-solid{
-    text-decoration:none; background:var(--ink); color:var(--paper);
-    font-family:"IBM Plex Mono",monospace; font-size:.8rem; letter-spacing:.04em;
-    padding:.75rem 1.15rem; border:1px solid var(--ink); white-space:nowrap;
-    transition:background .2s ease,border-color .2s ease,color .2s ease;
-  }
-  .btn-solid:hover{ background:var(--accent); border-color:var(--accent); color:#181410; }
-
-  .post-foot{ margin-top:3rem; padding-top:1.6rem; border-top:1px solid var(--line); }
-  .post-foot a{
-    font-family:"IBM Plex Mono",monospace; font-size:.78rem; text-decoration:none; color:var(--ink-soft);
-    border-bottom:1px solid var(--line); padding-bottom:2px; transition:border-color .2s ease, color .2s ease;
-  }
-  .post-foot a:hover{ border-color:var(--accent); color:var(--accent-ink); }
-
-  /* ---------- states ---------- */
-  .state{ padding:5rem 0; text-align:center; color:var(--ink-soft); font-family:"IBM Plex Mono",monospace; font-size:.85rem; }
-  [hidden]{ display:none !important; }
-</style>
-<link rel="stylesheet" href="../assets/css/modes.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;700;800&family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@800&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261223d">
+<link rel="stylesheet" href="../assets/css/footer.css?v=20261223d">
+<link rel="stylesheet" href="../assets/css/modes.css?v=20261223d">
+<script defer src="../assets/js/covers.js?v=20261223d"></script>
+<script defer src="../assets/js/covers-more.js?v=20261223d"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
-  <div class="top-inner">
-    <a class="mark" href="../index-new.html">
-      <span class="mark-box">PP</span>
-      <span class="mark-name">Pulin Prabhu</span>
-    </a>
-    <div style="display:flex; align-items:center; gap:1rem;">
-      <div class="nav-pill" id="navPill" data-state="collapsed">
-        <nav class="primary" id="primaryNav" aria-label="Site sections">
-          <a href="../index-new.html#work">/work</a>
-          <a href="../index-new.html#experience">/experience</a>
-          <a href="../index-new.html#publications">/publications</a>
-          <a href="../index-new.html#credentials">/education</a>
-        </nav>
-        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Expand navigation">
-          <svg class="nt-icon" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-            <path class="nt-top" d="M2 4.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            <path class="nt-mid" d="M2 7.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            <path class="nt-bot" d="M2 10.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <span class="nav-divider" aria-hidden="true"></span>
-        <span class="nav-clock" id="navClock" aria-hidden="true">00:00</span>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-        </button>
-        <a class="nav-cta" href="https://drive.google.com/file/d/13S4RebOj6an3I0DSTXd2G1W-MsrJAPIr/view?usp=sharing" target="_blank" rel="noopener">Résumé ↓</a>
-      </div>
-      <a class="back-link" id="backLink" href="../index-new.html#archive">← Back to archive</a>
-    </div>
+  <div class="wrap top-in">
+    <a class="brand" href="../">Pulin Prabhu</a>
+    <button class="btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <nav class="nav" id="siteNav" aria-label="Main">
+      <a href="../work/">Work</a>
+      <a href="../speaking/">Speaking</a>
+      <a href="../judging/" data-judging-link hidden>Judging</a>
+      <a href="../leadership/" data-leadership-link hidden>Leadership</a>
+      <a href="../writing/" aria-current="page">Writing</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+      <a class="cv" href="https://drive.google.com/file/d/13S4RebOj6an3I0DSTXd2G1W-MsrJAPIr/view?usp=sharing" target="_blank" rel="noopener">Résumé</a>
+      <span class="tools">
+        <button class="round" id="themeBtn" type="button" aria-label="Switch theme"></button>
+        <button class="round" id="stillBtn" type="button" aria-label="Pause motion"></button>
+      </span>
+    </nav>
   </div>
 </header>
 
-<main class="wrap" id="siteView">
-  <div class="post-col">
-    <div id="loadingState" class="state">Loading…</div>
-    <div id="errorState" class="state" hidden>Couldn't find that one — <a href="../index-new.html#archive" style="color:var(--accent-ink);">back to the archive</a>.</div>
-
-    <article id="postArticle" hidden>
-      <div class="post-head">
-        <div class="eyebrow" id="postCategory">Archive</div>
-        <h1 id="postTitle"></h1>
-        <p class="post-dek" id="postDek" hidden></p>
-        <div class="post-meta" id="postMeta"></div>
-      </div>
-
-      <figure class="post-hero" id="postHero" hidden>
-        <img id="postHeroImg" src="" alt="">
-      </figure>
-
-      <div class="post-body" id="postBody"></div>
-
-      <div class="original-cta" id="originalCta" hidden>
-        <div class="oc-text">
-          <div class="oc-label">Original work</div>
-          <div class="oc-title" id="originalTitle">View the original artifact</div>
-        </div>
-        <a class="btn-solid" id="originalLink" href="#" target="_blank" rel="noopener">View it ↗</a>
-      </div>
-
-      <div class="post-foot">
-        <a id="footBack" href="../index-new.html#archive">← Back to the archive</a>
-      </div>
-    </article>
+<div class="island" id="island" data-state="collapsed">
+  <div class="island-pill" id="islandPill">
+    <div class="island-modes" role="tablist" aria-label="View mode">
+      <button type="button" class="island-mode active" data-view="site" role="tab" aria-selected="true" title="Human">
+        <span class="dot"></span><span class="lbl">Human</span>
+      </button>
+      <button type="button" class="island-mode" data-view="machine" role="tab" aria-selected="false" title="Machine">
+        <span class="dot"></span><span class="lbl">Machine</span>
+      </button>
+      <button type="button" class="island-mode" data-view="chat" role="tab" aria-selected="false" title="Chat">
+        <span class="dot"></span><span class="lbl">Chat</span>
+      </button>
+    </div>
   </div>
+</div>
+
+<div id="siteView">
+<main id="main">
+<div class="wrap post">
+<div class="post-col">
+  <a class="back" href="../writing/">All writing</a>
+  <p id="loadingState">Loading…</p>
+  <p id="errorState" hidden>That piece isn't here. Try the list of all writing.</p>
+</div>
+<article id="postArticle" hidden>
+  <div class="post-col">
+    <span class="tag" id="postCategory"></span>
+    <h1 class="h1" id="postTitle"></h1>
+    <p class="post-meta" id="postMeta"></p>
+    <p class="post-dek" id="postDek" hidden></p>
+  </div>
+  <figure class="post-art" id="postArt"><figcaption>Every post opens with its own drawing. <a href="../art/">See all the drawings</a></figcaption></figure>
+  <div class="post-col">
+    <div class="post-body" id="postBody"></div>
+    <div class="original" id="originalCta" hidden>
+      <div><p>Original work</p><p id="originalTitle"></p></div>
+      <a class="btn hot" id="originalLink" href="#"></a>
+    </div>
+    <nav class="next" id="nextPost" aria-label="More writing" hidden><p>Next</p><a href="#"></a></nav>
+  </div>
+</article>
+</div>
 </main>
+
+<footer class="site-footer reveal">
+  <div class="wrap footer-grid">
+    <div class="footer-col footer-col-main">
+      <h2 class="footer-headline">Let's talk about what's next.</h2>
+      <div class="footer-contact">
+        <a href="mailto:pulinpprabhu@gmail.com">pulinpprabhu@gmail.com</a>
+        <a href="tel:+19793448376">+1 (979) 344-8376</a>
+        <span>Sunnyvale, CA</span>
+      </div>
+    </div>
+    <nav class="footer-col footer-nav" aria-label="Footer">
+      <a href="../work/">Work</a>
+      <a href="../art/">Art</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="footer-col footer-col-end">
+      <div>
+        <div class="footer-label">Résumé</div>
+        <a class="footer-resume" href="https://drive.google.com/file/d/13S4RebOj6an3I0DSTXd2G1W-MsrJAPIr/view?usp=sharing" target="_blank" rel="noopener">Download ↓</a>
+      </div>
+      <div>
+        <div class="footer-label">Elsewhere</div>
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/in/pulinprabhu/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://medium.com/@pulinprabhu02" target="_blank" rel="noopener">Medium</a>
+          <a href="https://www.instagram.com/pulinprabhu/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/pulinprabhu02/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-sign">
+    <pre class="footer-ascii" aria-hidden="true"></pre>
+    <div class="footer-sign-text">
+      <span class="footer-tagline">Let's build what's next.</span>
+    </div>
+  </div>
+
+  <div class="footer-mark-wrap" aria-hidden="true"><span class="footer-mark">PULIN</span></div>
+
+  <div class="footer-status">
+    <div class="footer-status-left">
+      <span class="footer-status-item"><span class="footer-dot" aria-hidden="true"></span>Open to new opportunities.</span>
+      <span class="footer-status-item"><span class="footer-dot" aria-hidden="true"></span>Based in Sunnyvale, CA.</span>
+    </div>
+    <span class="footer-legal">© 2026 Pulin Prabhu · // last shipped 19 sep 2026</span>
+  </div>
+</footer>
+</div>
 
 <div id="machineView" class="machine-view wrap" hidden>
   <div class="eyebrow">Machine</div>
@@ -399,15 +157,15 @@
 <div id="chatView" class="chat-view" hidden>
   <aside class="chat-sidebar" id="chatSidebar">
     <button type="button" class="cs-new" id="chatNewBtn">+ New chat</button>
-    <div class="cs-label">Sections</div>
-    <nav class="cs-list" id="csList">
-      <button type="button" class="cs-item" data-target="#work">Selected work</button>
-      <button type="button" class="cs-item" data-target="#archive">Archive</button>
-      <button type="button" class="cs-item" data-target="#experience">Experience</button>
-      <button type="button" class="cs-item" data-target="#writing">Writing</button>
-      <button type="button" class="cs-item" data-target="#publications">Publications</button>
-      <button type="button" class="cs-item" data-target="#credentials">Credentials</button>
-      <button type="button" class="cs-item" data-target="#contact">Contact</button>
+    <div class="cs-label">Pages</div>
+    <nav class="cs-list" id="csList" aria-label="Pages">
+      <button type="button" class="cs-item" data-target="work/">Work</button>
+      <button type="button" class="cs-item" data-target="speaking/">Speaking</button>
+      <button type="button" class="cs-item" data-target="leadership/">Leadership</button>
+      <button type="button" class="cs-item" data-target="writing/">Writing</button>
+      <button type="button" class="cs-item" data-target="art/">Art</button>
+      <button type="button" class="cs-item" data-target="about/">About</button>
+      <button type="button" class="cs-item" data-target="contact/">Contact</button>
     </nav>
   </aside>
 
@@ -429,7 +187,7 @@
     </div>
     <div class="chat-input-wrap">
       <form class="chat-input-row" id="chatForm">
-        <input type="text" id="chatInput" class="chat-input" placeholder="Ask about Pulin…" autocomplete="off" maxlength="300">
+        <input type="text" id="chatInput" class="chat-input" aria-label="Your question" placeholder="Ask about Pulin…" autocomplete="off" maxlength="300">
         <button type="submit" class="chat-send" id="chatSend" aria-label="Send">↑</button>
       </form>
       <div class="chat-note" id="chatNote"></div>
@@ -437,386 +195,31 @@
   </div>
 </div>
 
-<div class="island" id="island" data-state="collapsed">
-  <div class="island-pill" id="islandPill">
-    <div class="island-modes" role="tablist" aria-label="View mode">
-      <button type="button" class="island-mode active" data-view="site" role="tab" aria-selected="true" title="Human">
-        <span class="dot"></span><span class="lbl">Human</span>
-      </button>
-      <button type="button" class="island-mode" data-view="machine" role="tab" aria-selected="false" title="Machine">
-        <span class="dot"></span><span class="lbl">Machine</span>
-      </button>
-      <button type="button" class="island-mode" data-view="chat" role="tab" aria-selected="false" title="Chat">
-        <span class="dot"></span><span class="lbl">Chat</span>
-      </button>
+
+
+<div id="cmdkOverlay" class="cmdk-overlay" hidden>
+  <div class="cmdk-modal" role="dialog" aria-modal="true" aria-label="Command menu">
+    <div class="cmdk-input-row">
+      <span class="cmdk-prompt">❯</span>
+      <input type="text" id="cmdkInput" aria-label="Command or question" class="cmdk-input" placeholder="Type a command, or ask a question…" autocomplete="off">
+      <kbd class="cmdk-esc">esc</kbd>
+    </div>
+    <div class="cmdk-results" id="cmdkResults"></div>
+    <div class="cmdk-footer">
+      <span class="hints"><span><kbd>↑↓</kbd>navigate</span><span><kbd>↵</kbd>select</span><span><kbd>esc</kbd>close</span></span>
     </div>
   </div>
 </div>
 
+<script src="../assets/js/footer.js?v=20261223d"></script>
+<script src="../assets/js/kb.js?v=20261223d"></script>
+<script src="../assets/js/mode-switch.js?v=20261223d"></script>
+<script src="../assets/js/mode-transition.js?v=20261223d"></script>
+<script src="../assets/js/chat-widget.js?v=20261223d"></script>
+<script src="../assets/js/palette.js?v=20261223d"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-<script src="../assets/js/kb.js"></script>
-<script src="../assets/js/mode-switch.js"></script>
-<script src="../assets/js/mode-transition.js"></script>
-<script src="../assets/js/chat-widget.js"></script>
-<script>
-(function(){
-  var nav = document.getElementById('primaryNav');
-  var navPill = document.getElementById('navPill');
-  var navToggle = document.getElementById('navToggle');
-
-  // Pill expands leftward on hover/tap of the hamburger, same as index-new.html's
-  // header. A click also "pins" it open (so touch/click-only users aren't stuck
-  // relying on hover), closed by outside click, Escape, or picking a link.
-  var pinned = false;
-  function setExpanded(on){
-    navPill.setAttribute('data-state', on ? 'expanded' : 'collapsed');
-    navToggle.setAttribute('aria-expanded', on ? 'true' : 'false');
-    navToggle.setAttribute('aria-label', on ? 'Collapse navigation' : 'Expand navigation');
-  }
-  navToggle.addEventListener('click', function(e){
-    e.stopPropagation();
-    pinned = !pinned;
-    setExpanded(pinned);
-  });
-  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-    navToggle.addEventListener('mouseenter', function(){ if (!pinned) setExpanded(true); });
-    navPill.addEventListener('mouseleave', function(){ if (!pinned) setExpanded(false); });
-  }
-  nav.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', function(){ pinned = false; setExpanded(false); });
-  });
-  document.addEventListener('click', function(e){
-    if (navPill.getAttribute('data-state') !== 'expanded') return;
-    if (navPill.contains(e.target)) return;
-    pinned = false; setExpanded(false);
-  });
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && navPill.getAttribute('data-state') === 'expanded'){
-      pinned = false; setExpanded(false);
-    }
-  });
-
-  // Live clock in pill nav — always Pulin's own local time (Sunnyvale, CA).
-  var clock = document.getElementById('navClock');
-  function tick(){
-    if (!clock) return;
-    var d = new Date();
-    clock.textContent = d.toLocaleTimeString('en-US', {
-      hour:'2-digit', minute:'2-digit',
-      timeZone:'America/Los_Angeles', timeZoneName:'short'
-    });
-  }
-  tick();
-  setInterval(tick, 1000 * 30);
-
-  // Dark / light toggle. Explicit choices persist in localStorage and win
-  // over prefers-color-scheme (see the anti-flash script in <head> and the
-  // :root[data-theme] rules in <style>).
-  var themeBtn = document.getElementById('themeToggle');
-  var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
-  var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
-  if (themeBtn){
-    var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-    function activeTheme(){
-      var explicit = document.documentElement.getAttribute('data-theme');
-      if (explicit === 'light' || explicit === 'dark') return explicit;
-      return systemDark.matches ? 'dark' : 'light';
-    }
-    function paint(theme){
-      themeBtn.innerHTML = theme === 'dark' ? MOON : SUN;
-      themeBtn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-      themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    }
-    themeBtn.addEventListener('click', function(){
-      var next = activeTheme() === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e){}
-      paint(next);
-    });
-    systemDark.addEventListener('change', function(){
-      var stored;
-      try { stored = localStorage.getItem('theme'); } catch (e){}
-      if (stored !== 'light' && stored !== 'dark') paint(activeTheme());
-    });
-    paint(activeTheme());
-  }
-})();
-</script>
-<script>
-(function(){
-  function qs(name){
-    var m = new RegExp('[?&]' + name + '=([^&]*)').exec(location.search);
-    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : null;
-  }
-
-  function parseFrontMatter(raw){
-    var fm = {}, body = raw;
-    if (raw.slice(0,3) === '---'){
-      var end = raw.indexOf('\n---', 3);
-      if (end !== -1){
-        var block = raw.slice(3, end).trim();
-        body = raw.slice(end + 4).replace(/^\s*\n/, '');
-        block.split('\n').forEach(function(line){
-          var i = line.indexOf(':');
-          if (i === -1) return;
-          var key = line.slice(0, i).trim();
-          var val = line.slice(i + 1).trim();
-          fm[key] = val;
-        });
-      }
-    }
-    return { fm: fm, body: body };
-  }
-
-  // Builds the same post as a flat markdown document — front-matter folded into a
-  // short header block, then the raw body verbatim — for Machine mode. Same content
-  // as the Human view, just as literal, unstyled markdown instead of a laid-out page.
-  function buildPostMachineMarkdown(fm, body){
-    var lines = [];
-    lines.push('# ' + (fm.title || 'Untitled'));
-    lines.push('');
-    if (fm.dek){ lines.push(fm.dek); lines.push(''); }
-    var meta = [];
-    if (fm.category) meta.push('Category: ' + fm.category);
-    if (fm.date) meta.push('Date: ' + fm.date);
-    if (meta.length){ lines.push(meta.join('  ·  ')); lines.push(''); }
-    lines.push('---');
-    lines.push('');
-    lines.push(body.trim());
-    lines.push('');
-    if (fm.original_href){
-      lines.push('---');
-      lines.push('');
-      lines.push(mdLink(fm.original_label || 'Original work', fm.original_href));
-    }
-    return lines.join('\n');
-  }
-
-  function showError(){
-    document.getElementById('loadingState').hidden = true;
-    document.getElementById('errorState').hidden = false;
-  }
-
-  var slug = qs('p');
-  if (!slug){ showError(); return; }
-
-  fetch('posts/' + slug + '.md')
-    .then(function(res){ if (!res.ok) throw new Error('not found'); return res.text(); })
-    .then(function(raw){
-      var parsed = parseFrontMatter(raw);
-      var fm = parsed.fm;
-
-      document.title = (fm.title || 'Archive') + ' — Pulin Prabhu';
-      document.getElementById('postCategory').textContent = fm.category || 'Archive';
-      document.getElementById('postTitle').textContent = fm.title || 'Untitled';
-
-      if (fm.dek){
-        var dekEl = document.getElementById('postDek');
-        dekEl.textContent = fm.dek;
-        dekEl.hidden = false;
-      }
-
-      var metaEl = document.getElementById('postMeta');
-      var metaParts = [];
-      if (fm.date) metaParts.push(fm.date);
-      if (fm.program) metaParts.push(fm.program);
-      metaEl.textContent = metaParts.join('  ·  ');
-
-      if (fm.hero){
-        var heroFig = document.getElementById('postHero');
-        var heroImg = document.getElementById('postHeroImg');
-        heroImg.src = fm.hero;
-        heroImg.alt = fm.title || '';
-        heroFig.hidden = false;
-      }
-
-      document.getElementById('postBody').innerHTML = marked.parse(parsed.body);
-
-      if (fm.original_href){
-        var cta = document.getElementById('originalCta');
-        document.getElementById('originalTitle').textContent = fm.original_label || 'View the original artifact';
-        var link = document.getElementById('originalLink');
-        link.href = fm.original_href;
-        if (fm.original_href.indexOf('mailto:') === 0) link.removeAttribute('target');
-        cta.hidden = false;
-      }
-
-      var back = fm.back || '../index-new.html#archive';
-      document.getElementById('backLink').href = back;
-      document.getElementById('footBack').href = back;
-
-      var machineDoc = document.getElementById('machineDoc');
-      if (machineDoc) machineDoc.innerHTML = renderRawMarkdownToHTML(buildPostMachineMarkdown(fm, parsed.body));
-
-      document.getElementById('loadingState').hidden = true;
-      document.getElementById('postArticle').hidden = false;
-    })
-    .catch(function(){ showError(); });
-})();
-</script>
-
-<script>
-(function(){
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var markBox = document.querySelector('.mark-box');
-  if (reduceMotion || !markBox) return;
-
-  try { runDockedNavAvatar(); }
-  catch (err){ markBox.classList.remove('avatar-active'); }
-
-  function runDockedNavAvatar(){
-    var USERS = [
-      { memoji:'../assets/images/imageMovie/EmojiMovie779932665.mp4',
-        apps:[ { name:'Jira' }, { name:'Python' }, { name:'Docker' }, { name:'SQL' },
-               { name:'Slack' }, { name:'AWS' }, { name:'Tableau' } ] },
-      { memoji:'../assets/images/imageMovie/EmojiMovie779932701.mp4',
-        apps:[ { name:'Tableau' }, { name:'PowerBI' }, { name:'Python' }, { name:'SQL' },
-               { name:'Excel' }, { name:'Azure' } ] },
-      { memoji:'../assets/images/imageMovie/EmojiMovie779932788.mp4',
-        apps:[ { name:'Confluence' }, { name:'Postman' }, { name:'Git' }, { name:'Miro' },
-               { name:'Figma' }, { name:'Notion' } ] }
-    ];
-    var LOGOS = {
-      Jira:'jira-logo.png', Python:'python-logo.png', Figma:'figma-logo.png',
-      SQL:'sql-logo.png', Slack:'slack-logo.png', AWS:'aws-logo.png',
-      Tableau:'tableau-logo.png', PowerBI:'powerbi-logo.png', Excel:'excel-logo.png',
-      Azure:'azure-logo.png', Confluence:'confluence-logo.png', Postman:'postman-logo.png',
-      Git:'git-logo.png', Docker:'docker-logo.png', Miro:'miro-logo.png', Notion:'notion-logo.png'
-    };
-
-    var stage = document.createElement('div');
-    stage.className = 'nava-stage docked';
-    stage.setAttribute('aria-hidden', 'true');
-    stage.innerHTML =
-      '<div class="nava-circle"><video muted loop playsinline preload="metadata" webkit-playsinline></video></div>' +
-      '<div class="nava-orbit"></div>';
-    document.body.appendChild(stage);
-    var video = stage.querySelector('video');
-    var orbit = stage.querySelector('.nava-orbit');
-
-    markBox.classList.add('avatar-active');
-
-    var currentSize = 0;
-    var icons = []; // [{ wrapper, sizeFactor, angle }]
-    var personaIndex = 0;
-
-    function markRect(){ return markBox.getBoundingClientRect(); }
-
-    function positionStage(pos, size){
-      stage.style.width = size + 'px';
-      stage.style.height = size + 'px';
-      stage.style.left = pos.left + 'px';
-      stage.style.top = pos.top + 'px';
-    }
-
-    function setVideoSrc(src){
-      while (video.firstChild) video.removeChild(video.firstChild);
-      var source = document.createElement('source');
-      source.type = 'video/mp4';
-      source.src = src;
-      video.appendChild(source);
-      video.load();
-      var playPromise = video.play();
-      if (playPromise && playPromise.catch) playPromise.catch(function(){});
-    }
-    video.addEventListener('error', function(){
-      video.style.display = 'none';
-      if (!stage.querySelector('.nava-fallback-img')){
-        var img = document.createElement('img');
-        img.className = 'nava-fallback-img';
-        img.src = '../assets/images/my-avatar.png';
-        img.alt = '';
-        img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
-        stage.querySelector('.nava-circle').appendChild(img);
-      }
-    });
-
-    function buildIcons(apps){
-      orbit.innerHTML = '';
-      var angleStep = (2 * Math.PI) / apps.length;
-      icons = apps.map(function(app, i){
-        var wrapper = document.createElement('div');
-        wrapper.className = 'nava-icon-wrapper';
-        var iconEl = document.createElement('div');
-        iconEl.className = 'nava-icon';
-        var logo = LOGOS[app.name];
-        if (logo){
-          iconEl.innerHTML = '<img src="../assets/images/' + logo + '" alt="' + app.name + '">';
-        } else {
-          var initials = app.name.split(' ').map(function(n){ return n[0]; }).join('').slice(0, 2);
-          iconEl.innerHTML = '<span class="nava-icon-text">' + initials + '</span>';
-        }
-        wrapper.appendChild(iconEl);
-        orbit.appendChild(wrapper);
-        return {
-          wrapper: wrapper,
-          sizeFactor: 0.23 + Math.random() * 0.04,
-          angle: i * angleStep + (Math.random() - 0.5) * angleStep * 0.3
-        };
-      });
-    }
-
-    function layoutIcons(size, animate){
-      var radius = size * 0.46;
-      icons.forEach(function(icon){
-        var d = Math.max(10, size * icon.sizeFactor);
-        var x = radius * Math.cos(icon.angle);
-        var y = radius * Math.sin(icon.angle);
-        var w = icon.wrapper;
-        if (!animate) w.style.transition = 'none';
-        w.style.width = d + 'px';
-        w.style.height = d + 'px';
-        w.style.marginTop = (-d / 2) + 'px';
-        w.style.marginLeft = (-d / 2) + 'px';
-        w.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(1)';
-        w.style.opacity = '1';
-        if (!animate){
-          void w.offsetHeight; // flush the transition:none before restoring it
-          w.style.transition = '';
-        }
-      });
-    }
-
-    function switchPersona(){
-      if (!icons.length) return;
-      icons.forEach(function(icon){
-        icon.wrapper.style.transform = 'translate(0,0) scale(.1)';
-        icon.wrapper.style.opacity = '0';
-      });
-      setTimeout(function(){
-        personaIndex = (personaIndex + 1) % USERS.length;
-        var user = USERS[personaIndex];
-        setVideoSrc(user.memoji);
-        buildIcons(user.apps);
-        setTimeout(function(){ layoutIcons(currentSize, true); }, 40);
-      }, 450);
-    }
-
-    // Start straight in the docked state, sized to the mark slot — no
-    // homepage-style big centered entrance (there's no hero panel here).
-    var rect = markRect();
-    currentSize = rect.width || 30;
-    positionStage(rect, currentSize);
-    setVideoSrc(USERS[0].memoji);
-    buildIcons(USERS[0].apps);
-    setTimeout(function(){ layoutIcons(currentSize, false); }, 30);
-
-    // Keep it alive: orbit runs via CSS, persona switches every 6s.
-    setInterval(switchPersona, 6000);
-
-    // Keep the docked avatar aligned with the mark slot if the layout reflows,
-    // or if a Human/Machine/Chat switch left it stale (see mode-switch.js).
-    function resyncDocked(){
-      var r = markRect();
-      currentSize = r.width || 30;
-      positionStage(r, currentSize);
-      layoutIcons(currentSize, false);
-    }
-    window.addEventListener('resize', resyncDocked);
-    document.addEventListener('viewmodechange', resyncDocked);
-  }
-})();
-</script>
-
+<script src="../assets/js/post.js?v=20261223d"></script>
+<script src="../assets/js/events.js?v=20261223d"></script>
+<script src="../assets/js/site.js?v=20261223d"></script>
 </body>
 </html>

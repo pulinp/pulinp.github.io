@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Before first paint: saved theme and motion choices, so nothing flashes.
+window.SITE_BASE = '../';
+(function(d){
+  d.classList.add('js');
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    if (localStorage.getItem('still') === '1') d.setAttribute('data-still', '');
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<title>Speaking — Pulin Prabhu</title>
+<meta name="description" content="Pulin Prabhu speaks on voice agents, MCP servers and the product decisions around them.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Speaking — Pulin Prabhu">
+<meta property="og:description" content="Pulin Prabhu speaks on voice agents, MCP servers and the product decisions around them.">
+<meta property="og:url" content="https://pulinpprabhu.com/speaking/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../assets/images/logo.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;700;800&family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@800&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261223d">
+<link rel="stylesheet" href="../assets/css/footer.css?v=20261223d">
+<link rel="stylesheet" href="../assets/css/modes.css?v=20261223d">
+
+<script defer src="../assets/js/covers.js?v=20261223d"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../">Pulin Prabhu</a>
+    <button class="btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <nav class="nav" id="siteNav" aria-label="Main">
+      <a href="../work/">Work</a>
+      <a href="../speaking/" aria-current="page">Speaking</a>
+      <a href="../judging/" data-judging-link hidden>Judging</a>
+      <a href="../leadership/" data-leadership-link hidden>Leadership</a>
+      <a href="../writing/">Writing</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+      <a class="cv" href="https://drive.google.com/file/d/13S4RebOj6an3I0DSTXd2G1W-MsrJAPIr/view?usp=sharing" target="_blank" rel="noopener">Résumé</a>
+      <span class="tools">
+        <button class="round" id="themeBtn" type="button" aria-label="Switch theme"></button>
+        <button class="round" id="stillBtn" type="button" aria-label="Pause motion"></button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<div class="island" id="island" data-state="collapsed">
+  <div class="island-pill" id="islandPill">
+    <div class="island-modes" role="tablist" aria-label="View mode">
+      <button type="button" class="island-mode active" data-view="site" role="tab" aria-selected="true" title="Human">
+        <span class="dot"></span><span class="lbl">Human</span>
+      </button>
+      <button type="button" class="island-mode" data-view="machine" role="tab" aria-selected="false" title="Machine">
+        <span class="dot"></span><span class="lbl">Machine</span>
+      </button>
+      <button type="button" class="island-mode" data-view="chat" role="tab" aria-selected="false" title="Chat">
+        <span class="dot"></span><span class="lbl">Chat</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="siteView">
+<main id="main">
+<section class="sec first"><div class="wrap">
+<div class="split"><div><p class="kicker">Speaking</p><h1 class="h1">I speak on putting AI agents to work.</h1>
+<p class="lede">Voice agents, MCP servers and the product decisions around them, from someone who ships them.</p>
+<div class="btns"><a class="btn hot" href="../contact/form.html?for=speaking">Invite me to speak</a><a class="btn" id="kitLink" href="#kit">Short bio</a></div><p data-next="talks" hidden style="margin-top:22px;font-size:15px;color:var(--mid)"></p></div>
+<canvas class="cover" data-cover="page-speaking" width="640" height="400" role="img" aria-label="One voice reaching a room, row by row"></canvas></div>
+</div></section>
+<section class="sec" id="topics"><div class="wrap">
+<p class="kicker">Topics</p><h2 class="h2">What I speak on.</h2>
+<div class="g3"><div class="point hot"><h3>Agents that act</h3><p>From next-word prediction to agents in live systems: RAG, MCP, the agent loop, and where each guardrail sits.</p><p class="take"><b>You leave with</b>A five-step playbook: scope, approve, gate, log, then ship.</p></div><div class="point"><h3>Voice agents in the first interview</h3><p>What it takes to let an agent run a screening call: persona, questions and evaluation built in real time.</p><p class="take"><b>You leave with</b>A way to decide what the agent may ask, and what stays with a recruiter.</p></div><div class="point"><h3>MCP servers for teams that aren't engineers</h3><p>Most internal knowledge problems are retrieval problems. Sales does not need another wiki.</p><p class="take"><b>You leave with</b>A pattern for turning a database and docs into answers inside Claude.</p></div></div>
+</div></section>
+<section class="sec" id="webinar" hidden><div class="wrap">
+<div class="split flip"><canvas class="cover" data-cover="page-webinar" width="640" height="400" role="img" aria-label="Scattered requests sort into three lanes, pass a person who approves them, and only then become actions"></canvas><div><p class="kicker">Webinar</p><h2 class="h2" style="font-size:32px" id="webinarTitle"></h2><p id="webinarAbout" style="margin-top:14px;color:var(--mid)"></p><ul class="points" id="webinarPoints"></ul><div class="btns" id="webinarLinks"></div></div></div>
+</div></section>
+<section class="sec" id="talks"><div class="wrap">
+<h2 class="h2" id="talksHead">Past talks.</h2>
+<div hidden><h3 class="sub">Upcoming</h3><ul class="rows" id="talksUpcoming"></ul></div>
+<div><h3 class="sub" id="talksPastLabel" hidden>Past</h3><ul class="rows" id="talksPast"><li><div class="when"><span>Jul 2021</span><i>, </i><span>Conference</span></div><div><h3>ICCCNT 2021, IIT Kharagpur</h3><div class="det">“Detox: NLP based classification and euphemistic text substitution for toxic comments”</div></div><span class="go"><a href="../work/post.html?p=paper-detox">Article</a></span></li><li><div class="when"><span>2021</span><i>, </i><span>Paper</span></div><div><h3>ICCCNT 2021, IEEE</h3><div class="det">Slides for “A Fraud Detection System Using Machine Learning”.</div></div><span class="go"><a href="../work/post.html?p=financial-fraud-ml">Slides</a></span></li></ul></div>
+</div></section>
+<section class="sec" id="kit"><div class="wrap">
+<p class="kicker">Media kit</p><h2 class="h2" id="kitHead">Short bio.</h2>
+<div class="kit" id="kitBox"><div class="shots" id="headshots" hidden></div>
+<div><p class="kit-label">Short bio</p><p id="bio" style="margin-top:6px;max-width:62ch">Pulin Prabhu is a Senior Product Manager at HireEZ, working on voice agents, developer platforms and enterprise integrations. Earlier, Pulin was founding PM at VYBD.AI and launched ICICI Lombard's insurance app to 500K+ users in six months. Pulin trained as an engineer and has published three machine learning papers.</p><button class="plain" id="copyBio" type="button" style="margin-top:14px;font-size:14px" aria-live="polite">Copy short bio</button></div></div>
+</div></section>
+</main>
+
+<footer class="site-footer reveal">
+  <div class="wrap footer-grid">
+    <div class="footer-col footer-col-main">
+      <h2 class="footer-headline">Let's talk about what's next.</h2>
+      <div class="footer-contact">
+        <a href="mailto:pulinpprabhu@gmail.com">pulinpprabhu@gmail.com</a>
+        <a href="tel:+19793448376">+1 (979) 344-8376</a>
+        <span>Sunnyvale, CA</span>
+      </div>
+    </div>
+    <nav class="footer-col footer-nav" aria-label="Footer">
+      <a href="../work/">Work</a>
+      <a href="../art/">Art</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="footer-col footer-col-end">
+      <div>
+        <div class="footer-label">Résumé</div>
+        <a class="footer-resume" href="https://drive.google.com/file/d/13S4RebOj6an3I0DSTXd2G1W-MsrJAPIr/view?usp=sharing" target="_blank" rel="noopener">Download ↓</a>
+      </div>
+      <div>
+        <div class="footer-label">Elsewhere</div>
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/in/pulinprabhu/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://medium.com/@pulinprabhu02" target="_blank" rel="noopener">Medium</a>
+          <a href="https://www.instagram.com/pulinprabhu/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/pulinprabhu02/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-sign">
+    <pre class="footer-ascii" aria-hidden="true"></pre>
+    <div class="footer-sign-text">
+      <span class="footer-tagline">Let's build what's next.</span>
+    </div>
+  </div>
+
+  <div class="footer-mark-wrap" aria-hidden="true"><span class="footer-mark">PULIN</span></div>
+
+  <div class="footer-status">
+    <div class="footer-status-left">
+      <span class="footer-status-item"><span class="footer-dot" aria-hidden="true"></span>Open to new opportunities.</span>
+      <span class="footer-status-item"><span class="footer-dot" aria-hidden="true"></span>Based in Sunnyvale, CA.</span>
+    </div>
+    <span class="footer-legal">© 2026 Pulin Prabhu · // last shipped 19 sep 2026</span>
+  </div>
+</footer>
+</div>
+
+<div id="machineView" class="machine-view wrap" hidden>
+  <div class="eyebrow">Machine</div>
+  <div class="machine-doc" id="machineDoc"></div>
+</div>
+
+<div id="chatView" class="chat-view" hidden>
+  <aside class="chat-sidebar" id="chatSidebar">
+    <button type="button" class="cs-new" id="chatNewBtn">+ New chat</button>
+    <div class="cs-label">Pages</div>
+    <nav class="cs-list" id="csList" aria-label="Pages">
+      <button type="button" class="cs-item" data-target="work/">Work</button>
+      <button type="button" class="cs-item" data-target="speaking/">Speaking</button>
+      <button type="button" class="cs-item" data-target="leadership/">Leadership</button>
+      <button type="button" class="cs-item" data-target="writing/">Writing</button>
+      <button type="button" class="cs-item" data-target="art/">Art</button>
+      <button type="button" class="cs-item" data-target="about/">About</button>
+      <button type="button" class="cs-item" data-target="contact/">Contact</button>
+    </nav>
+  </aside>
+
+  <div class="chat-main">
+    <button type="button" class="chat-menu-btn" id="chatMenuBtn" aria-label="Toggle sidebar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div id="chatThread">
+      <div class="chat-empty" id="chatEmpty">
+        <h1 class="chat-greeting">What do you want to know about Pulin?</h1>
+        <p class="chat-greeting-sub">Answered live by Claude, grounded only in what's actually on this site. Runs on your own Claude account, so the first question will ask permission.</p>
+        <div class="chat-suggestions">
+          <button type="button" class="suggest-chip">What did he build at HireEZ?</button>
+          <button type="button" class="suggest-chip">Walk me through the zero-to-one insurance launch</button>
+          <button type="button" class="suggest-chip">What's the research record?</button>
+          <button type="button" class="suggest-chip">What's he shipped most recently?</button>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-wrap">
+      <form class="chat-input-row" id="chatForm">
+        <input type="text" id="chatInput" class="chat-input" aria-label="Your question" placeholder="Ask about Pulin…" autocomplete="off" maxlength="300">
+        <button type="submit" class="chat-send" id="chatSend" aria-label="Send">↑</button>
+      </form>
+      <div class="chat-note" id="chatNote"></div>
+    </div>
+  </div>
+</div>
+
+<div id="cmdkOverlay" class="cmdk-overlay" hidden>
+  <div class="cmdk-modal" role="dialog" aria-modal="true" aria-label="Command menu">
+    <div class="cmdk-input-row">
+      <span class="cmdk-prompt">❯</span>
+      <input type="text" id="cmdkInput" aria-label="Command or question" class="cmdk-input" placeholder="Type a command, or ask a question…" autocomplete="off">
+      <kbd class="cmdk-esc">esc</kbd>
+    </div>
+    <div class="cmdk-results" id="cmdkResults"></div>
+    <div class="cmdk-footer">
+      <span class="hints"><span><kbd>↑↓</kbd>navigate</span><span><kbd>↵</kbd>select</span><span><kbd>esc</kbd>close</span></span>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/footer.js?v=20261223d"></script>
+<script src="../assets/js/kb.js?v=20261223d"></script>
+<script src="../assets/js/mode-switch.js?v=20261223d"></script>
+<script src="../assets/js/mode-transition.js?v=20261223d"></script>
+<script src="../assets/js/chat-widget.js?v=20261223d"></script>
+<script src="../assets/js/palette.js?v=20261223d"></script>
+<script src="../assets/js/events.js?v=20261223d"></script>
+<script src="../assets/js/site.js?v=20261223d"></script>
+<script src="../assets/js/page-machine.js?v=20261223d"></script>
+</body>
+</html>

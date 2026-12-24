@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Before first paint: saved theme and motion choices, so nothing flashes.
+window.SITE_BASE = '../';
+(function(d){
+  d.classList.add('js');
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    if (localStorage.getItem('still') === '1') d.setAttribute('data-still', '');
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<title>Work — Pulin Prabhu</title>
+<meta name="description" content="Five companies since 2020: HireEZ, VYBD.AI, Carrier, ICICI Lombard and Snap-On, role by role.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Work — Pulin Prabhu">
+<meta property="og:description" content="Five companies since 2020: HireEZ, VYBD.AI, Carrier, ICICI Lombard and Snap-On, role by role.">
+<meta property="og:url" content="https://pulinpprabhu.com/work/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../assets/images/logo.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;700;800&family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@800&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261223d">
+<link rel="stylesheet" href="../assets/css/footer.css?v=20261223d">
+<link rel="stylesheet" href="../assets/css/modes.css?v=20261223d">
+
+<script defer src="../assets/js/covers.js?v=20261223d"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../">Pulin Prabhu</a>
+    <button class="btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <nav class="nav" id="siteNav" aria-label="Main">
+      <a href="../work/" aria-current="page">Work</a>
+      <a href="../speaking/">Speaking</a>
+      <a href="../judging/" data-judging-link hidden>Judging</a>
+      <a href="../leadership/" data-leadership-link hidden>Leadership</a>
+      <a href="../writing/">Writing</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+      <a class="cv" href="https://drive.google.com/file/d/13S4RebOj6an3I0DSTXd2G1W-MsrJAPIr/view?usp=sharing" target="_blank" rel="noopener">Résumé</a>
+      <span class="tools">
+        <button class="round" id="themeBtn" type="button" aria-label="Switch theme"></button>
+        <button class="round" id="stillBtn" type="button" aria-label="Pause motion"></button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<div class="island" id="island" data-state="collapsed">
+  <div class="island-pill" id="islandPill">
+    <div class="island-modes" role="tablist" aria-label="View mode">
+      <button type="button" class="island-mode active" data-view="site" role="tab" aria-selected="true" title="Human">
+        <span class="dot"></span><span class="lbl">Human</span>
+      </button>
+      <button type="button" class="island-mode" data-view="machine" role="tab" aria-selected="false" title="Machine">
+        <span class="dot"></span><span class="lbl">Machine</span>
+      </button>
+      <button type="button" class="island-mode" data-view="chat" role="tab" aria-selected="false" title="Chat">
+        <span class="dot"></span><span class="lbl">Chat</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="siteView">
+<main id="main">
+<section class="sec first"><div class="wrap">
+<div class="split"><div><p class="kicker">Work</p><h1 class="h1">A build log, not a résumé bullet list.</h1>
+<p class="lede">Five companies since 2020, from a data internship to founding PM to voice agents that run the first screen.</p>
+<div class="btns"><a class="btn hot" href="https://drive.google.com/file/d/13S4RebOj6an3I0DSTXd2G1W-MsrJAPIr/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></div></div>
+<figure class="fig"><div class="wide-only"><svg role="img" aria-label="Roles on a time line from 2020 to now" viewBox="0 20 600 215"><line x1="20" y1="205" x2="580" y2="205" stroke="var(--line-strong)"></line><line x1="20" y1="201" x2="20" y2="209" stroke="var(--ink-faint)"></line><text x="20" y="228" fill="var(--mid)" text-anchor="middle" font-size="12" font-weight="500" font-family="Funnel Sans, sans-serif">2020</text><line x1="100" y1="201" x2="100" y2="209" stroke="var(--ink-faint)"></line><text x="100" y="228" fill="var(--mid)" text-anchor="middle" font-size="12" font-weight="500" font-family="Funnel Sans, sans-serif">2021</text><line x1="180" y1="201" x2="180" y2="209" stroke="var(--ink-faint)"></line><text x="180" y="228" fill="var(--mid)" text-anchor="middle" font-size="12" font-weight="500" font-family="Funnel Sans, sans-serif">2022</text><line x1="260" y1="201" x2="260" y2="209" stroke="var(--ink-faint)"></line><text x="260" y="228" fill="var(--mid)" text-anchor="middle" font-size="12" font-weight="500" font-family="Funnel Sans, sans-serif">2023</text><line x1="340" y1="201" x2="340" y2="209" stroke="var(--ink-faint)"></line><text x="340" y="228" fill="var(--mid)" text-anchor="middle" font-size="12" font-weight="500" font-family="Funnel Sans, sans-serif">2024</text><line x1="420" y1="201" x2="420" y2="209" stroke="var(--ink-faint)"></line><text x="420" y="228" fill="var(--mid)" text-anchor="middle" font-size="12" font-weight="500" font-family="Funnel Sans, sans-serif">2025</text><line x1="500" y1="201" x2="500" y2="209" stroke="var(--ink-faint)"></line><text x="500" y="228" fill="var(--mid)" text-anchor="middle" font-size="12" font-weight="500" font-family="Funnel Sans, sans-serif">2026</text><line x1="580" y1="201" x2="580" y2="209" stroke="var(--ink-faint)"></line><text x="580" y="228" fill="var(--mid)" text-anchor="middle" font-size="12" font-weight="500" font-family="Funnel Sans, sans-serif">Now</text><line x1="20" y1="170" x2="100" y2="170" stroke="var(--ink)" stroke-width="8"></line><text x="110" y="175" fill="var(--ink)" text-anchor="start" font-size="13" font-weight="500" font-family="Funnel Sans, sans-serif">Snap-On</text><line x1="100" y1="138" x2="220.0" y2="138" stroke="var(--ink)" stroke-width="8"></line><text x="230.0" y="143" fill="var(--ink)" text-anchor="start" font-size="13" font-weight="500" font-family="Funnel Sans, sans-serif">ICICI Lombard</text><line x1="286.4" y1="106" x2="313.6" y2="106" stroke="var(--ink)" stroke-width="8"></line><text x="323.6" y="111" fill="var(--ink)" text-anchor="start" font-size="13" font-weight="500" font-family="Funnel Sans, sans-serif">Carrier</text><line x1="433.6" y1="74" x2="540.0" y2="74" stroke="var(--ink)" stroke-width="8"></line><text x="425.6" y="79" fill="var(--ink)" text-anchor="end" font-size="13" font-weight="500" font-family="Funnel Sans, sans-serif">VYBD.AI</text><line x1="540.0" y1="42" x2="580" y2="42" stroke="var(--accent)" stroke-width="8"></line><text x="532.0" y="47" fill="var(--ink)" text-anchor="end" font-size="13" font-weight="500" font-family="Funnel Sans, sans-serif">HireEZ</text><line x1="228.0" y1="190" x2="372.0" y2="190" stroke="var(--line-strong)" stroke-width="4"></line><text x="382.0" y="194" fill="var(--mid)" text-anchor="start" font-size="12" font-weight="500" font-family="Funnel Sans, sans-serif">MS, Texas A&amp;M</text></svg></div><div class="narrow-only"><svg role="img" aria-label="Roles on a time line from 2020 to now" viewBox="0 10 600 255"><line x1="10" y1="225" x2="590" y2="225" stroke="var(--line-strong)"></line><line x1="10" y1="220" x2="10" y2="230" stroke="var(--ink-faint)"></line><line x1="92" y1="220" x2="92" y2="230" stroke="var(--ink-faint)"></line><line x1="174" y1="220" x2="174" y2="230" stroke="var(--ink-faint)"></line><line x1="256" y1="220" x2="256" y2="230" stroke="var(--ink-faint)"></line><line x1="338" y1="220" x2="338" y2="230" stroke="var(--ink-faint)"></line><line x1="420" y1="220" x2="420" y2="230" stroke="var(--ink-faint)"></line><line x1="502" y1="220" x2="502" y2="230" stroke="var(--ink-faint)"></line><line x1="584" y1="220" x2="584" y2="230" stroke="var(--ink-faint)"></line><text x="10" y="256" fill="var(--mid)" text-anchor="start" font-size="22" font-weight="500" font-family="Funnel Sans, sans-serif">2020</text><text x="174" y="256" fill="var(--mid)" text-anchor="middle" font-size="22" font-weight="500" font-family="Funnel Sans, sans-serif">2022</text><text x="338" y="256" fill="var(--mid)" text-anchor="middle" font-size="22" font-weight="500" font-family="Funnel Sans, sans-serif">2024</text><text x="584" y="256" fill="var(--mid)" text-anchor="end" font-size="22" font-weight="500" font-family="Funnel Sans, sans-serif">Now</text><line x1="10" y1="186" x2="92" y2="186" stroke="var(--ink)" stroke-width="11"></line><text x="104" y="194" fill="var(--ink)" text-anchor="start" font-size="23" font-weight="500" font-family="Funnel Sans, sans-serif">Snap-On</text><line x1="92" y1="148" x2="215.0" y2="148" stroke="var(--ink)" stroke-width="11"></line><text x="227.0" y="156" fill="var(--ink)" text-anchor="start" font-size="23" font-weight="500" font-family="Funnel Sans, sans-serif">ICICI Lombard</text><line x1="283.1" y1="110" x2="310.9" y2="110" stroke="var(--ink)" stroke-width="11"></line><text x="322.9" y="118" fill="var(--ink)" text-anchor="start" font-size="23" font-weight="500" font-family="Funnel Sans, sans-serif">Carrier</text><line x1="433.9" y1="72" x2="543.0" y2="72" stroke="var(--ink)" stroke-width="11"></line><text x="421.9" y="80" fill="var(--ink)" text-anchor="end" font-size="23" font-weight="500" font-family="Funnel Sans, sans-serif">VYBD.AI</text><line x1="543.0" y1="34" x2="584" y2="34" stroke="var(--accent)" stroke-width="11"></line><text x="531.0" y="42" fill="var(--ink)" text-anchor="end" font-size="23" font-weight="500" font-family="Funnel Sans, sans-serif">HireEZ</text></svg></div></figure></div>
+</div></section>
+<section class="sec" id="now"><div class="wrap">
+<p class="kicker">Now, at HireEZ</p><h2 class="h2">The parts recruiters never see.</h2>
+<div class="g3"><div class="point hot"><h3>Voice agents that run the first screen</h3><p>Dynamic prompting builds the persona, questions and evaluation in real time. Recruiter screening time is down 80%.</p></div><div class="point"><h3>Answers inside Claude</h3><p>An MCP server tells Sales what the product supports, without a ticket. Turnaround is down 93%.</p><a class="more" href="post.html?p=work-mcp-developer-surface">Read the case study</a></div><div class="point"><h3>Enterprise plumbing</h3><p>SSO, calendar, messaging and 40+ ATS partners, delivered inside a 12-week turnaround.</p></div></div>
+</div></section>
+<section class="sec" id="career"><div class="wrap">
+<p class="kicker">Career</p><h2 class="h2">Role by role.</h2>
+<ul class="rows career"><li><div class="when"><span>Since Jul 2026</span><i>, </i><span>HireEZ</span></div><div><h3>Senior Product Manager</h3><div class="det"><ul><li>Rebuilt dynamic voice-agent prompting, cutting recruiter screening time <b>80%</b> and scaling to thousands of automated interviews.</li><li>Built a custom MCP server for Sales and Account Management, cutting feature-support turnaround <b>93%</b>.</li><li>Delivered SSO, calendar, SendGrid, SMS, AI scheduling, Zapier and <b>40+</b> ATS integrations.</li><li>Managed 3–4 enterprise ATS implementations a month across a <b>$100K+ MRR</b> portfolio.</li></ul></div></div><span class="go"></span></li>
+<li><div class="when"><span>Mar 2025 – Jul 2026</span><i>, </i><span>VYBD.AI, formerly BulkMagic</span></div><div><h3>Founding Product Manager</h3><div class="det"><ul><li>Led a multi-agent market research agent: decisions in 8 weeks, down from 6 months, at <b>85%</b> accuracy.</li><li>Ran a micro-warehousing platform covering supplier onboarding, KYC and shipment tracking. Vendor onboarding time fell <b>60%</b>.</li><li>Owned the AI roadmap for catalog automation, cutting manual operational gaps <b>40%</b>.</li></ul></div></div><span class="go"></span></li>
+<li><div class="when"><span>May – Aug 2023</span><i>, </i><span>Carrier</span></div><div><h3>Product Manager, Data Science Center of Excellence</h3><div class="det"><ul><li>Shipped ML-powered sales and orders reporting with <b>85+</b> stakeholders: 23% less manual effort, fully adopted in 8 weeks.</li><li>Defined architecture and delivery order with AWS for Connected Cold Chain, cutting overhead <b>20%</b>.</li></ul></div></div><span class="go"></span></li>
+<li><div class="when"><span>Jan 2021 – Jul 2022</span><i>, </i><span>ICICI Lombard</span></div><div><h3>Technical Product Manager</h3><div class="det"><ul><li>Launched one insurance app for health, motor and travel: <b>500K+</b> users in 6 months, conversion up 22%.</li><li>Rebuilt the payment gateway: issuance time down <b>40%</b>, failed transactions down 18%.</li><li>Ran go-to-market for three features: adoption up <b>30%</b>, NPS up 3 points.</li></ul></div></div><span class="go"></span></li>
+<li><div class="when"><span>Jan 2020 – Jan 2021</span><i>, </i><span>Snap-On Tools</span></div><div><h3>Data Analysis Intern</h3><div class="det"><ul><li>Unified eight customer databases into one warehouse, a <b>92%</b> performance gain.</li></ul></div></div><span class="go"></span></li></ul>
+<a class="more" href="../about/#education">Education and certifications</a>
+</div></section>
+<section class="sec" id="decisions"><div class="wrap">
+<p class="kicker">Judgment</p><h2 class="h2">Decisions I'd make again.</h2>
+<div class="g3"><div class="point"><h3>Fix payments before features</h3><p>At ICICI Lombard the first fix was the payment gateway. It is not a visible feature, but it is where an insurance app earns or loses trust.</p></div><div class="point"><h3>Ship in phases, not one big launch</h3><p>A product handling live policies and claims went out in steps, and each step was tested instead of assumed.</p></div><div class="point"><h3>Fix retrieval, not documentation</h3><p>The answers Sales needed already existed at HireEZ. The work was making them reachable, not writing more of them.</p></div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2 class="h2">What it's like to work with me.</h2>
+<div class="g3"><figure class="quote"><blockquote>Pulin operates seamlessly across roles, leading product strategy, driving program execution, and stepping into Founder's Office responsibilities to ensure alignment and velocity across teams.</blockquote><figcaption><b>Ken Chester Jr</b>Founder, VYBD</figcaption></figure><figure class="quote"><blockquote>He consistently demonstrated ownership, cross-functional leadership, and execution excellence.</blockquote><figcaption><b>Mahesh Patel</b>Director of Data Platforms, Carrier</figcaption></figure><figure class="quote"><blockquote>He is ready to deal with difficult situations and solve the problems on time.</blockquote><figcaption><b>Samson Dsouza</b>Vice President, Digital Platforms, ICICI Lombard</figcaption></figure></div>
+</div></section>
+</main>
+
+<footer class="site-footer reveal">
+  <div class="wrap footer-grid">
+    <div class="footer-col footer-col-main">
+      <h2 class="footer-headline">Let's talk about what's next.</h2>
+      <div class="footer-contact">
+        <a href="mailto:pulinpprabhu@gmail.com">pulinpprabhu@gmail.com</a>
+        <a href="tel:+19793448376">+1 (979) 344-8376</a>
+        <span>Sunnyvale, CA</span>
+      </div>
+    </div>
+    <nav class="footer-col footer-nav" aria-label="Footer">
+      <a href="../work/">Work</a>
+      <a href="../art/">Art</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="footer-col footer-col-end">
+      <div>
+        <div class="footer-label">Résumé</div>
+        <a class="footer-resume" href="https://drive.google.com/file/d/13S4RebOj6an3I0DSTXd2G1W-MsrJAPIr/view?usp=sharing" target="_blank" rel="noopener">Download ↓</a>
+      </div>
+      <div>
+        <div class="footer-label">Elsewhere</div>
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/in/pulinprabhu/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://medium.com/@pulinprabhu02" target="_blank" rel="noopener">Medium</a>
+          <a href="https://www.instagram.com/pulinprabhu/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/pulinprabhu02/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-sign">
+    <pre class="footer-ascii" aria-hidden="true"></pre>
+    <div class="footer-sign-text">
+      <span class="footer-tagline">Let's build what's next.</span>
+    </div>
+  </div>
+
+  <div class="footer-mark-wrap" aria-hidden="true"><span class="footer-mark">PULIN</span></div>
+
+  <div class="footer-status">
+    <div class="footer-status-left">
+      <span class="footer-status-item"><span class="footer-dot" aria-hidden="true"></span>Open to new opportunities.</span>
+      <span class="footer-status-item"><span class="footer-dot" aria-hidden="true"></span>Based in Sunnyvale, CA.</span>
+    </div>
+    <span class="footer-legal">© 2026 Pulin Prabhu · // last shipped 19 sep 2026</span>
+  </div>
+</footer>
+</div>
+
+<div id="machineView" class="machine-view wrap" hidden>
+  <div class="eyebrow">Machine</div>
+  <div class="machine-doc" id="machineDoc"></div>
+</div>
+
+<div id="chatView" class="chat-view" hidden>
+  <aside class="chat-sidebar" id="chatSidebar">
+    <button type="button" class="cs-new" id="chatNewBtn">+ New chat</button>
+    <div class="cs-label">Pages</div>
+    <nav class="cs-list" id="csList" aria-label="Pages">
+      <button type="button" class="cs-item" data-target="work/">Work</button>
+      <button type="button" class="cs-item" data-target="speaking/">Speaking</button>
+      <button type="button" class="cs-item" data-target="leadership/">Leadership</button>
+      <button type="button" class="cs-item" data-target="writing/">Writing</button>
+      <button type="button" class="cs-item" data-target="art/">Art</button>
+      <button type="button" class="cs-item" data-target="about/">About</button>
+      <button type="button" class="cs-item" data-target="contact/">Contact</button>
+    </nav>
+  </aside>
+
+  <div class="chat-main">
+    <button type="button" class="chat-menu-btn" id="chatMenuBtn" aria-label="Toggle sidebar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div id="chatThread">
+      <div class="chat-empty" id="chatEmpty">
+        <h1 class="chat-greeting">What do you want to know about Pulin?</h1>
+        <p class="chat-greeting-sub">Answered live by Claude, grounded only in what's actually on this site. Runs on your own Claude account, so the first question will ask permission.</p>
+        <div class="chat-suggestions">
+          <button type="button" class="suggest-chip">What did he build at HireEZ?</button>
+          <button type="button" class="suggest-chip">Walk me through the zero-to-one insurance launch</button>
+          <button type="button" class="suggest-chip">What's the research record?</button>
+          <button type="button" class="suggest-chip">What's he shipped most recently?</button>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-wrap">
+      <form class="chat-input-row" id="chatForm">
+        <input type="text" id="chatInput" class="chat-input" aria-label="Your question" placeholder="Ask about Pulin…" autocomplete="off" maxlength="300">
+        <button type="submit" class="chat-send" id="chatSend" aria-label="Send">↑</button>
+      </form>
+      <div class="chat-note" id="chatNote"></div>
+    </div>
+  </div>
+</div>
+
+<div id="cmdkOverlay" class="cmdk-overlay" hidden>
+  <div class="cmdk-modal" role="dialog" aria-modal="true" aria-label="Command menu">
+    <div class="cmdk-input-row">
+      <span class="cmdk-prompt">❯</span>
+      <input type="text" id="cmdkInput" aria-label="Command or question" class="cmdk-input" placeholder="Type a command, or ask a question…" autocomplete="off">
+      <kbd class="cmdk-esc">esc</kbd>
+    </div>
+    <div class="cmdk-results" id="cmdkResults"></div>
+    <div class="cmdk-footer">
+      <span class="hints"><span><kbd>↑↓</kbd>navigate</span><span><kbd>↵</kbd>select</span><span><kbd>esc</kbd>close</span></span>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/footer.js?v=20261223d"></script>
+<script src="../assets/js/kb.js?v=20261223d"></script>
+<script src="../assets/js/mode-switch.js?v=20261223d"></script>
+<script src="../assets/js/mode-transition.js?v=20261223d"></script>
+<script src="../assets/js/chat-widget.js?v=20261223d"></script>
+<script src="../assets/js/palette.js?v=20261223d"></script>
+<script src="../assets/js/events.js?v=20261223d"></script>
+<script src="../assets/js/site.js?v=20261223d"></script>
+<script src="../assets/js/page-machine.js?v=20261223d"></script>
+</body>
+</html>

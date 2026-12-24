@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Pulin Prabhu's personal portfolio site, deployed via GitHub Pages to the custom domain `pulinpprabhu.com` (see `CNAME`). Pure static HTML/CSS/JS — no build step, no bundler, no package manager, no test suite.
+Pulin Prabhu's personal portfolio site, served at `pulinpprabhu.com`. Pure static HTML/CSS/JS — no build step, no bundler, no package manager, no test suite.
 
-**Two generations of the site currently coexist:**
-- `index.html` — the **live, currently-deployed** site (jQuery/ion-icons vCard template with a portfolio grid + modal galleries).
-- `index-new.html` — the **work-in-progress redesign** (branch `redesign-sept`), not yet promoted to `index.html`. This is where active development happens. Do not confuse the two — check which one the user means before editing.
+The site is `index.html` plus `work/`, `speaking/`, `judging/`, `leadership/`, `writing/`, `art/`, `about/` and `contact/` (each an `index.html`), and `work/post.html` for articles. The older single-page site is in git history before December 2026.
+
+**Hosting:** Cloudflare Workers static assets, configured in `wrangler.jsonc`. `.assetsignore` lists repository files that are not published. Deploy with `npx wrangler deploy`. DNS for the domain is also on Cloudflare; `calendar.pulinpprabhu.com` (Vercel) and the mail records are separate and must not be touched.
 
 ## Local development
 
@@ -16,7 +16,7 @@ There is no dev server script or build command. To preview changes:
 
 ```bash
 python3 -m http.server 8000
-# then open http://localhost:8000/index-new.html
+# then open http://localhost:8000/index.html
 ```
 
 Serving over HTTP is **required**, not optional: `work/post.html` and the Machine-mode renderer use `fetch()` to load markdown files, which fails silently under `file://`.
@@ -29,31 +29,30 @@ There's no linter or test runner configured. The verification pattern used throu
 - **Resource/route smoke test**: run the local server above and `curl -s -o /dev/null -w "%{http_code}"` each changed path.
 - **Content correctness** (for `work/posts/*.md`): run the front-matter parser and `marked.parse()` logic against real files in Node to confirm they render without silently swallowing content.
 
-## Architecture: index-new.html
+## Architecture: the redesign
 
-A single HTML file with inline `<style>` for the design system: CSS custom properties (`--paper`, `--ink`, `--accent`, etc.) on `:root`, redefined under both `prefers-color-scheme: dark` and an explicit `data-theme="dark"` override. Fonts are Fraunces (serif headings), Archivo (body), IBM Plex Mono (labels/eyebrows/mono UI).
+Multi-page static site. The header and footer markup is **repeated in every page** (no build step), so a menu or footer change must be made in all eleven page files. Each page sets `window.SITE_BASE` (`''` on the homepage, `'../'` elsewhere) in its `<head>`.
 
-Sections (each a `<section id="...">`, scroll-spied by the nav): `about`, `experience`, `work` (Selected work), `publications`, `writing`, `toolkit`, `credentials`, `archive`, `contact`.
+Every local script and stylesheet link carries `?v=...`. After changing any file in `assets/js/` or `assets/css/`, change that value in all eleven pages, or returning visitors keep the old copy (a stale `covers.js` shows as blank drawings).
 
-**Three view modes**, toggled by a fixed bottom-bar (`.bb-mode` buttons) without ever re-fetching content — switching modes only toggles which of `#siteView` / `#machineView` / `#chatView` is visible:
-- **Human** — the normal styled page.
-- **Machine** — a raw, monochrome, literal-markdown dump of the whole site (`buildMachineMarkdown()` in `index-new.html`'s own inline script), meant to be read by AI agents, not humans. Literal `#`/`##`/`**`/`[text](url)` markdown syntax is deliberately left visible and unstyled — that's intentional, not a rendering bug. Link URLs render at reduced opacity next to the label.
-- **Chat** — an "Ask about Pulin" chat UI backed by `window.claude.use('sample')` (runs on the visitor's own Claude account), grounded only in the KB (see below). Answers come back as `{answer, cardIds}` JSON; `cardIds` become clickable citation chips.
+**Styles** (`assets/css/`)
+- `site.css` — design tokens on `:root` (light, system dark, and `data-theme="dark"`; keep the two dark blocks in sync) and all page styles. Fonts: Funnel Display (headings), Funnel Sans (body). Main breakpoints: 1020px (menu collapses) and 760px (single column).
+- `footer.css` — the footer, deliberately kept in its own older look (Fraunces, Archivo, IBM Plex Mono, Unbounded, orange ASCII hands). The owner wants that look kept, but aligned to the page's 1200px column (last block of the file).
+- `modes.css` — Machine and Chat views and the floating Human/Machine/Chat island, also kept in their original look with their own tokens (last block of the file). The owner asked for the original here too.
 
-A command palette (⌘K / Ctrl+K / `/`) is **homepage-only** — it is not wired into `work/post.html`.
-
-## Architecture: shared modules (`assets/js/`, `assets/css/`)
-
-Both `index-new.html` and `work/post.html` load the same three scripts (`<script src>`, not modules — everything is a real global on `window`) plus one shared stylesheet:
-
-- **`assets/js/kb.js`** — the single source of truth `KB` array (every About/Experience/Selected-work/Publication/Writing/Toolkit/Credential/Archive entry as one flat list of `{id, type, tag, title, body, link, ...}` records), plus `kbById`, the chat system prompt (`RULES`/`KB_TEXT`), and shared helpers: `mdLink()`, `sectionForEntry(e)` (maps a KB id to its homepage anchor), `renderRawMarkdownToHTML()` (the raw-markdown-to-HTML renderer used by Machine mode everywhere).
-- **`assets/js/mode-switch.js`** — generic Human/Machine/Chat toggle. Looks for `#siteView`/`#machineView`/`#chatView` by id; works on any page that defines them, doesn't care what's inside them.
-- **`assets/js/chat-widget.js`** — the Ask-chat behavior (message list, `sample.json()` calls, citation chips). `flashSection(target)` is context-aware: if the target section exists on the current page it scrolls to it in place; if not (e.g. called from a `work/post.html` page, which has no `#about` etc.), it navigates to `../index-new.html#target` instead.
-- **`assets/css/modes.css`** — bottom-bar, `.machine-doc`, and `.chat-view`/`.chat-sidebar` styling, shared by both pages.
-
-Load order matters: `kb.js` → `mode-switch.js` → `chat-widget.js` → each page's own inline script. Page-specific pieces stay inline: `index-new.html` keeps `buildMachineMarkdown()` (whole-site dump) and the command palette; `work/post.html` keeps its own fetch-and-render logic and `buildPostMachineMarkdown()` (single-post dump).
-
-Design tokens (the `:root` custom-property block) are currently **duplicated** verbatim between `index-new.html` and `work/post.html`'s own `<style>` blocks rather than factored into a shared stylesheet — keep both in sync if you change the palette.
+**Scripts** (`assets/js/`, plain globals, not modules)
+- `site.js` — menu, theme, pause motion (`html[data-still]`), Home figure, Writing filters, and rendering of `events.js`.
+- `events.js` — webinar, talks, headshots, judging panels and photos. Anything still holding a `[PLACEHOLDER]` renders only on localhost (marked in orange) and is hidden on the public site; `site.js` does this. Judging joins the public menu once one judging entry is complete. It also holds everything on `leadership/` (roles, events grouped by `kind`), which joins the public menu once three entries are complete. Never add events that did not happen.
+- `covers.js` — animated canvas drawings, `<canvas data-cover="<slug>">`, matched to posts by slug. A new post needs a drawing here.
+- `covers-more.js` — a second drawing per on-site article (`<slug>-2`), loaded only on the Art page. Same helpers, through `Covers.extend()`.
+- `footer.js` — the ASCII hands and the fitted PULIN wordmark.
+- `kb.js` — the `KB` array, single source of truth for Machine and Chat; also `sectionForEntry(e)` (entry to root-relative page path), `goTo(path)` and `renderRawMarkdownToHTML()`. After editing, run `node mcp/export-kb.js`.
+- `mode-switch.js`, `mode-transition.js`, `chat-widget.js` — Human/Machine/Chat, on every page. Load after `kb.js`, in that order. Machine mode shows literal, unstyled markdown on purpose. Chat uses `window.claude.use('sample')` and is grounded only in the KB.
+- `home.js` — homepage only: whole-site Machine text.
+- `forms.js` — the eight contact forms, all on `contact/form.html?for=<key>` (one template, like `work/post.html`). Load before `site.js`. Not hooked up yet: while `ENDPOINT` is empty the button opens the visitor's email app; set it to a form-data POST URL to send directly. A new form needs an entry here and a tile in `contact/index.html`.
+- `palette.js` — the command palette (⌘K, Ctrl+K, `/`), on every page.
+- `page-machine.js` — Machine text for the eight section pages and the contact forms, built from each page's own content. Load after `site.js`.
+- `post.js` — `work/post.html` only: front matter, markdown, read time, next post.
 
 ## Architecture: `work/` (the archive/case-study blog)
 
@@ -67,21 +66,21 @@ title: ...
 dek: ...
 category: ...
 date: ...
-hero: ../assets/images/whatever.png   (optional)
-back: ../index-new.html#work          (optional; defaults to #archive)
+hero: ../assets/images/whatever.png   (not shown in the redesign; posts open with their drawing)
+back: ../index.html#work          (not used in the redesign)
 original_href: <the real external artifact — PDF, Slides, Figma, Drive>
 original_label: ...
 ---
 (markdown body)
 ```
 
-The front-matter parser (inline in `work/post.html`) is hand-rolled, not a real YAML parser: it splits on the first `\n---` after the opening `---` and reads simple `key: value` lines. Markdown body rendering uses `marked.js` (loaded from a pinned CDN version) for Human mode.
+The front-matter parser (in `assets/js/post.js`) is hand-rolled, not a real YAML parser: it splits on the first `\n---` after the opening `---` and reads simple `key: value` lines. Markdown body rendering uses `marked.js` (loaded from a pinned CDN version) for Human mode.
 
 **Content conventions**, if adding or editing a post:
 - Voice is first-person as Pulin, grounded only in the real source material (the linked PDFs in `assets/documents/`, or content fetched from the original Drive/Slides/Figma link) — never invented metrics or claims.
 - Every post ends by linking to the **actual original artifact**, once, via `original_href`/`original_label` — don't also re-link the same URL elsewhere in the body (this was a real bug fixed once already: don't reintroduce duplicate links to the same URL on one page).
 - If a project has multiple original artifacts (e.g. a written report + a Figma prototype), the primary `original_href` should be the fuller/canonical one (the report, the design file), with the secondary artifact linked once inline in the body — not the other way around.
-- New/renamed posts must be kept in sync in three places: the `work/posts/<slug>.md` file itself, the archive/selected-work links in `index-new.html`, and the corresponding `arc-*`/`case-*` entry in the `KB` array in `assets/js/kb.js` (which also drives the Machine-mode whole-site index and the chat's grounding text).
+- New/renamed posts must be kept in sync in four places: the `work/posts/<slug>.md` file itself, the cards in `writing/index.html` and `art/index.html` (and the "46" counts on Home, Writing and the post template), the drawing in `assets/js/covers.js`, and the corresponding `arc-*`/`case-*` entry in the `KB` array in `assets/js/kb.js` (which also drives the Machine-mode whole-site index and the chat's grounding text).
 - `assets/documents/` holds the local PDFs referenced as original sources for some posts (Design Diary entries, a couple of case studies); `assets/images/` holds hero images, largely reused from the old `index.html`'s project gallery.
 
 ## Other files

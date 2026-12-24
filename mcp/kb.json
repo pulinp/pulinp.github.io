@@ -1,14 +1,7 @@
 {
-  "generatedAt": "2026-09-25T06:22:11.451Z",
-  "count": 65,
+  "generatedAt": "2026-12-24T06:07:29.593Z",
+  "count": 67,
   "entries": [
-    {
-      "id": "about",
-      "type": "text",
-      "tag": "About",
-      "title": "About Pulin",
-      "body": "Product manager who started as an engineer — a CS degree from Mumbai, three peer-reviewed machine learning papers, and an MS in Management Information Systems from Texas A&M sit underneath every roadmap. Equally comfortable in Postman and a Bitbucket pipeline as in Figma. Over the last four years: launched a cross-platform insurance app to 500K+ users, architected a multi-agent commerce platform as a founding product manager, and is now rebuilding the prompting and developer-platform layer behind an AI voice-agent product at HireEZ."
-    },
     {
       "id": "stat-hireez-screening",
       "type": "stat",
@@ -176,7 +169,7 @@
     {
       "id": "pub-fraud",
       "type": "text",
-      "tag": "IEEE ICCNT ’21",
+      "tag": "IEEE ICCCNT ’21",
       "title": "A Fraud Detection System Using Machine Learning",
       "body": "Kalbande, D., Prabhu, P., Gharat, A., Rajabally, T. — XGBoost & TensorFlow fraud engine reaching 94% precision, <6% false positives.",
       "link": {
@@ -187,12 +180,12 @@
     {
       "id": "pub-detox",
       "type": "text",
-      "tag": "IEEE ICCNT ’21",
+      "tag": "IEEE ICCCNT ’21",
       "title": "Detox: NLP Based Classification & Euphemistic Text Substitution for Toxic Comments",
-      "body": "Jain, S., Kaushik, G., Prabhu, P., Godbole, A. — LSTM & Word2Vec model scoring 91% F1, with a real-time euphemism engine.",
+      "body": "Jain, S., Kaushik, G., Prabhu, P., Godbole, A. — logistic regression classifier reaching 90.73% accuracy across three labels (hateful, offensive, clean) and 95.38% across two, using 145 features on 41,690 tweets, plus gentler replacements suggested through WordNet. Presented at ICCCNT 2021, IIT Kharagpur. Paper: https://ieeexplore.ieee.org/abstract/document/9579846",
       "link": {
-        "label": "ieeexplore.ieee.org",
-        "href": "https://ieeexplore.ieee.org/abstract/document/9579846"
+        "label": "Read the article",
+        "href": "https://pulinpprabhu.com/work/post.html?p=paper-detox"
       }
     },
     {
@@ -229,32 +222,61 @@
       }
     },
     {
-      "id": "toolkit-product",
+      "id": "lead-tedx",
       "type": "text",
-      "tag": "Toolkit · Product",
-      "title": "Product skills",
-      "body": "Agile/Scrum, Roadmaps, APIs, SaaS, Go-to-Market, Feature Prioritization, Metrics, Customer Insights."
+      "tag": "Leadership · 2019–21",
+      "title": "TEDx SPIT — Licensee and Curator",
+      "body": "Jan 2019 – Jul 2021. Helped line up and onboard speakers including Ayush Mehra, Kaam Bhari, Sumeet Vyas, Aakshaye Rathi and Ali Mustafa Shaikh; on-ground operations and social media with the team. 5M+ total video views.",
+      "link": {
+        "label": "tedx.spit.ac.in",
+        "href": "https://tedx.spit.ac.in"
+      }
     },
     {
-      "id": "toolkit-ai",
+      "id": "lead-council",
       "type": "text",
-      "tag": "Toolkit · AI & Agents",
-      "title": "AI & agent skills",
-      "body": "LLMs, RAG, Agent Design, OpenAI, LangChain."
+      "tag": "Leadership · 2019–20",
+      "title": "S.P.I.T. Student Council — Secretary",
+      "body": "Jul 2019 – Jun 2020. Led a team of 200 students organizing techno-cultural and sports events, raising funds to help provide artificial limbs with the Ratna Nidhi Charitable Trust. Led the creative and cinematography team and designed the website, app and branding for Oculus, the college fest."
     },
     {
-      "id": "toolkit-technical",
+      "id": "lead-buddy",
       "type": "text",
-      "tag": "Toolkit · Technical",
-      "title": "Technical skills",
-      "body": "Python, Java, Swift, JavaScript, SQL, JSON, ETL, CI/CD, OCR, AWS, Azure."
+      "tag": "Leadership · 2023–24",
+      "title": "Buddy Connect, Texas A&M — Vice President of Operations",
+      "body": "One of two operations VPs for a program that pairs incoming students with returning ones."
     },
     {
-      "id": "toolkit-tools",
+      "id": "lead-events",
       "type": "text",
-      "tag": "Toolkit · Tools & Platforms",
-      "title": "Tools & platforms",
-      "body": "Jira, Confluence, Notion, Asana, Slack, Salesforce, Snowflake, Figma, Miro, Lucid Charts, Photoshop, Tableau, Power BI, Amplitude, Postman, Bitbucket."
+      "tag": "Leadership · Events",
+      "title": "Student events",
+      "body": "Head of Event for the Virtual Stock Market at Oculus (500+ students over two days, with CtrlS Datacenters); organizer of the S.P.I.T. Marathon 2019, a 5 km run for animal welfare with 700+ participants, handling Mumbai Police permissions and cinematography; coordinated a 24-hour hackathon for 100+ participants with CSI-SPIT; organized workshops, a treasure hunt, a trek to Karnala and a trip to Rajasthan as Technical and Creative Head of FACE, S.P.I.T."
+    },
+    {
+      "id": "lead-teaching",
+      "type": "text",
+      "tag": "Leadership · Teaching",
+      "title": "S.P.I.T. — Research and Teaching Assistant",
+      "body": "Jul 2019 – Jun 2020. Managed a research team, created assignments, ran doubt-solving sessions, and led the curriculum move online in 30 days during COVID-19."
+    },
+    {
+      "id": "lead-unep",
+      "type": "text",
+      "tag": "Volunteering · 2018–19",
+      "title": "UN Environment Programme — Volunteer",
+      "body": "Nov 2018 – Oct 2019. Weekly clean-ups and awareness activities at Dana Pani Beach, Versova Beach and the Mithi River in Mumbai, assisting Advocate Afroz Shah; World Environment Day campaigns to reduce single-use plastic."
+    },
+    {
+      "id": "talk-agents",
+      "type": "text",
+      "tag": "Speaking · Dec 2026",
+      "title": "Agents That Act — webinar for AllianceTek",
+      "body": "Presented 4 December 2026 at the AllianceTek webinar \"Agentic AI Powered Digital Transformation\". Covers how LLMs work, RAG and enterprise RAG, MCP building blocks, the agent loop, enterprise MCP architecture, risk and human-first agents. Guardrails-first playbook: scope, approve, gate, log, ship. Takeaways: ground every answer in your own data with RAG; treat MCP servers like production code; keep a human on every action.",
+      "link": {
+        "label": "Slides",
+        "href": "https://claude.ai/artifact/1skRzxkPPqswqGP435bzGE"
+      }
     },
     {
       "id": "credentials",
@@ -275,10 +297,10 @@
       "type": "text",
       "tag": "Archive",
       "title": "Archive — more work",
-      "body": "Sits directly after Selected work on the page, as the wider body of work those four case studies are drawn from. 37 files from undergrad and grad school, filed rather than deleted — each one now a short write-up of what it actually is, not just a link out: 11 product write-ups, one case study each for Hertz App Redesign, Apollo Urgent Care and EventVol, 13 presentations, and 10 Design Diary UX-teardown essays. The 37 individual entries immediately follow this one in the machine index below.",
+      "body": "Lives on the Writing page, as the wider body of work the four selected case studies are drawn from. 37 files from undergrad and grad school, filed rather than deleted — each one now a short write-up of what it actually is, not just a link out: 11 product write-ups, one case study each for Hertz App Redesign, Apollo Urgent Care and EventVol, 13 presentations, and 10 Design Diary UX-teardown essays. The 37 individual entries immediately follow this one in the machine index below.",
       "link": {
         "label": "View archive",
-        "href": "https://pulinpprabhu.com/#archive"
+        "href": "https://pulinpprabhu.com/writing/#archive"
       }
     },
     {

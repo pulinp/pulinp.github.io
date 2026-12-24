@@ -1,4 +1,4 @@
-// Shared knowledge base + chat/machine-view helpers, used by index-new.html and work/post.html.
+// Shared knowledge base + chat/machine-view helpers, used by index.html and work/post.html.
 // Loaded as a plain (non-module) script — everything here becomes a real global,
 // which is the whole point: other shared scripts (mode-switch.js, chat-widget.js)
 // and each page's own inline script read window.KB / window.RULES / etc. directly.
@@ -61,12 +61,12 @@
     { id:'pub-irrigation', type:'text', tag:'Springer · 2022', title:'A Machine Learning Approach for Automated Irrigation Management System',
       body:'Prabhu, P. et al. — Machine Intelligence and Smart Systems, Algorithms for Intelligent Systems, Springer Singapore. First-author chapter, 673+ chapter accesses.',
       link:{ label:'doi.org/10.1007/978-981-16-9650-3_38', href:'https://doi.org/10.1007/978-981-16-9650-3_38' } },
-    { id:'pub-fraud', type:'text', tag:'IEEE ICCNT ’21', title:'A Fraud Detection System Using Machine Learning',
+    { id:'pub-fraud', type:'text', tag:'IEEE ICCCNT ’21', title:'A Fraud Detection System Using Machine Learning',
       body:'Kalbande, D., Prabhu, P., Gharat, A., Rajabally, T. — XGBoost & TensorFlow fraud engine reaching 94% precision, <6% false positives.',
       link:{ label:'ieeexplore.ieee.org', href:'https://ieeexplore.ieee.org/abstract/document/9580102' } },
-    { id:'pub-detox', type:'text', tag:'IEEE ICCNT ’21', title:'Detox: NLP Based Classification & Euphemistic Text Substitution for Toxic Comments',
-      body:'Jain, S., Kaushik, G., Prabhu, P., Godbole, A. — LSTM & Word2Vec model scoring 91% F1, with a real-time euphemism engine.',
-      link:{ label:'ieeexplore.ieee.org', href:'https://ieeexplore.ieee.org/abstract/document/9579846' } },
+    { id:'pub-detox', type:'text', tag:'IEEE ICCCNT ’21', title:'Detox: NLP Based Classification & Euphemistic Text Substitution for Toxic Comments',
+      body:'Jain, S., Kaushik, G., Prabhu, P., Godbole, A. — logistic regression classifier reaching 90.73% accuracy across three labels (hateful, offensive, clean) and 95.38% across two, using 145 features on 41,690 tweets, plus gentler replacements suggested through WordNet. Presented at ICCCNT 2021, IIT Kharagpur. Paper: https://ieeexplore.ieee.org/abstract/document/9579846',
+      link:{ label:'Read the article', href:'https://pulinpprabhu.com/work/post.html?p=paper-detox' } },
 
     { id:'post-instacart', type:'text', tag:'Medium · Mar 2025', title:'Instacart APM Program — My Journey & Learnings',
       body:'On the Instacart Associate Product Manager program, one of the most competitive early-career PM opportunities.',
@@ -78,9 +78,20 @@
       body:'On moving from engineering into product and starting to write about it.',
       link:{ label:'Read on Medium', href:'https://medium.com/@pulinprabhu02/from-code-to-product-my-journey-in-tech-and-why-im-finally-writing-about-it-1cc41c00af86' } },
 
+    { id:'lead-tedx', type:'text', tag:'Leadership · 2019–21', title:'TEDx SPIT — Licensee and Curator', body:'Jan 2019 – Jul 2021. Helped line up and onboard speakers including Ayush Mehra, Kaam Bhari, Sumeet Vyas, Aakshaye Rathi and Ali Mustafa Shaikh; on-ground operations and social media with the team. 5M+ total video views.',
+      link:{ label:'tedx.spit.ac.in', href:'https://tedx.spit.ac.in' } },
+    { id:'lead-council', type:'text', tag:'Leadership · 2019–20', title:'S.P.I.T. Student Council — Secretary', body:'Jul 2019 – Jun 2020. Led a team of 200 students organizing techno-cultural and sports events, raising funds to help provide artificial limbs with the Ratna Nidhi Charitable Trust. Led the creative and cinematography team and designed the website, app and branding for Oculus, the college fest.' },
+    { id:'lead-buddy', type:'text', tag:'Leadership · 2023–24', title:'Buddy Connect, Texas A&M — Vice President of Operations', body:'One of two operations VPs for a program that pairs incoming students with returning ones.' },
+    { id:'lead-events', type:'text', tag:'Leadership · Events', title:'Student events', body:'Head of Event for the Virtual Stock Market at Oculus (500+ students over two days, with CtrlS Datacenters); organizer of the S.P.I.T. Marathon 2019, a 5 km run for animal welfare with 700+ participants, handling Mumbai Police permissions and cinematography; coordinated a 24-hour hackathon for 100+ participants with CSI-SPIT; organized workshops, a treasure hunt, a trek to Karnala and a trip to Rajasthan as Technical and Creative Head of FACE, S.P.I.T.' },
+    { id:'lead-teaching', type:'text', tag:'Leadership · Teaching', title:'S.P.I.T. — Research and Teaching Assistant', body:'Jul 2019 – Jun 2020. Managed a research team, created assignments, ran doubt-solving sessions, and led the curriculum move online in 30 days during COVID-19.' },
+    { id:'lead-unep', type:'text', tag:'Volunteering · 2018–19', title:'UN Environment Programme — Volunteer', body:'Nov 2018 – Oct 2019. Weekly clean-ups and awareness activities at Dana Pani Beach, Versova Beach and the Mithi River in Mumbai, assisting Advocate Afroz Shah; World Environment Day campaigns to reduce single-use plastic.' },
+
+    { id:'talk-agents', type:'text', tag:'Speaking · Dec 2026', title:'Agents That Act — webinar for AllianceTek', body:'Presented 4 December 2026 at the AllianceTek webinar "Agentic AI Powered Digital Transformation". Covers how LLMs work, RAG and enterprise RAG, MCP building blocks, the agent loop, enterprise MCP architecture, risk and human-first agents. Guardrails-first playbook: scope, approve, gate, log, ship. Takeaways: ground every answer in your own data with RAG; treat MCP servers like production code; keep a human on every action.',
+      link:{ label:'Slides', href:'https://claude.ai/artifact/1skRzxkPPqswqGP435bzGE' } },
+
     { id:'credentials', type:'text', tag:'Certifications', title:'Certifications', body:'Gen AI for Product Manager, Certified Scrum Master (CSM), Certified Scrum Product Owner (CSPO), Cybersecurity Specialization.' },
     { id:'education', type:'text', tag:'Education', title:'Education', body:'MS, Management Information Systems, Texas A&M University, GPA 3.9 (2022–2024) — coursework: Human-Computer Interaction, Project Management, Advanced System Analysis & Design, Design & Development Project, Advanced Database Management. B.Tech, Computer Science & Engineering, Sardar Patel Institute of Technology, Mumbai, GPA 3.4 (2017–2021) — coursework: Object Oriented Programming, Technology Entrepreneurship, Design Thinking, Computer Vision.' },
-    { id:'archive', type:'text', tag:'Archive', title:'Archive — more work', body:'Sits directly after Selected work on the page, as the wider body of work those four case studies are drawn from. 37 files from undergrad and grad school, filed rather than deleted — each one now a short write-up of what it actually is, not just a link out: 11 product write-ups, one case study each for Hertz App Redesign, Apollo Urgent Care and EventVol, 13 presentations, and 10 Design Diary UX-teardown essays. The 37 individual entries immediately follow this one in the machine index below.', link:{ label:'View archive', href:'https://pulinpprabhu.com/#archive' } },
+    { id:'archive', type:'text', tag:'Archive', title:'Archive — more work', body:'Lives on the Writing page, as the wider body of work the four selected case studies are drawn from. 37 files from undergrad and grad school, filed rather than deleted — each one now a short write-up of what it actually is, not just a link out: 11 product write-ups, one case study each for Hertz App Redesign, Apollo Urgent Care and EventVol, 13 presentations, and 10 Design Diary UX-teardown essays. The 37 individual entries immediately follow this one in the machine index below.', link:{ label:'View archive', href:'https://pulinpprabhu.com/writing/#archive' } },
 
     // ---- archive: one entry per write-up, grouped Product / Case Studies / Presentations / Design Diary ----
     { id:'arc-easy-bryan', type:'text', tag:'Archive · Product', title:'A product canvas for a downtown that had outgrown its website', body:'Easy Bryan — three personas, ten features, two sprints of story-pointed user stories, built to replace a booking process that couldn’t show real-time availability', link:{ label:'Read →', href:'https://pulinpprabhu.com/work/post.html?p=easy-bryan' } },
@@ -140,18 +151,36 @@
 
   function mdLink(label, href){ return '[' + label + '](' + href + ')'; }
 
-  // Maps a KB entry to the homepage section it lives in, e.g. for chat citation chips
-  // and the command palette. Archive/case entries resolve to their own dedicated pages
-  // elsewhere (via e.link), this is specifically "where on the homepage does this live."
+  // Maps a KB entry to the page it lives on, relative to the site root. Used by chat
+  // citation chips and the command palette. Case studies and archive entries go
+  // straight to their own post.
   function sectionForEntry(e){
-    if (e.id === 'archive' || e.id.indexOf('arc-') === 0) return '#archive';
-    if (e.id.indexOf('stat-') === 0 || e.id.indexOf('exp-') === 0) return '#experience';
-    if (e.id.indexOf('case-') === 0) return '#work';
-    if (e.id.indexOf('pub-') === 0) return '#publications';
-    if (e.id.indexOf('post-') === 0) return '#writing';
-    if (e.id === 'credentials' || e.id === 'education') return '#credentials';
-    if (e.id === 'contact') return '#contact';
-    return '#top';
+    var post = e.link && /work\/post\.html\?p=[\w-]+/.exec(e.link.href);
+    if (post) return post[0];
+    if (e.id === 'archive') return 'writing/#archive';
+    if (e.id.indexOf('stat-') === 0 || e.id.indexOf('exp-') === 0) return 'work/#career';
+    if (e.id.indexOf('pub-') === 0 || e.id.indexOf('post-') === 0) return 'writing/#archive';
+    if (e.id.indexOf('talk-') === 0) return 'speaking/#webinar';
+    if (e.id === 'lead-unep' || e.id === 'lead-events') return 'leadership/#events';
+    if (e.id.indexOf('lead-') === 0) return 'leadership/#roles';
+    if (e.id === 'credentials') return 'about/#certifications';
+    if (e.id === 'education') return 'about/#education';
+    if (e.id === 'contact') return 'contact/';
+    return '';
+  }
+
+  // Follows a root-relative path from any page. window.SITE_BASE is '' on the
+  // homepage and '../' everywhere else.
+  // If that is the page already open, it returns to Human view and scrolls there,
+  // because a link to the same address would not reload it.
+  function goTo(path){
+    var to = new URL((window.SITE_BASE || '') + path, location.href);
+    if (to.pathname !== location.pathname || to.search !== location.search){ location.href = to.href; return; }
+    if (window.setMode) window.setMode('site');
+    setTimeout(function(){
+      var el = to.hash && document.querySelector(to.hash);
+      if (el) el.scrollIntoView({ block:'start' }); else window.scrollTo(0, 0);
+    }, 30);
   }
 
   // Raw-markdown-as-HTML renderer for Machine mode: keeps literal #/##/### and **bold**
@@ -175,5 +204,6 @@
   window.RULES = RULES;
   window.mdLink = mdLink;
   window.sectionForEntry = sectionForEntry;
+  window.goTo = goTo;
   window.renderRawMarkdownToHTML = renderRawMarkdownToHTML;
 })();

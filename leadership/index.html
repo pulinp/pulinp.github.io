@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Before first paint: saved theme and motion choices, so nothing flashes.
+window.SITE_BASE = '../';
+(function(d){
+  d.classList.add('js');
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    if (localStorage.getItem('still') === '1') d.setAttribute('data-still', '');
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<title>Leadership — Pulin Prabhu</title>
+<meta name="description" content="Student programs, events and volunteering that Pulin Prabhu has led or helped run.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Leadership — Pulin Prabhu">
+<meta property="og:description" content="Student programs, events and volunteering that Pulin Prabhu has led or helped run.">
+<meta property="og:url" content="https://pulinpprabhu.com/leadership/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../assets/images/logo.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;700;800&family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@800&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261223d">
+<link rel="stylesheet" href="../assets/css/footer.css?v=20261223d">
+<link rel="stylesheet" href="../assets/css/modes.css?v=20261223d">
+
+<script defer src="../assets/js/covers.js?v=20261223d"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../">Pulin Prabhu</a>
+    <button class="btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <nav class="nav" id="siteNav" aria-label="Main">
+      <a href="../work/">Work</a>
+      <a href="../speaking/">Speaking</a>
+      <a href="../judging/" data-judging-link hidden>Judging</a>
+      <a href="../leadership/" aria-current="page">Leadership</a>
+      <a href="../writing/">Writing</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+      <a class="cv" href="https://drive.google.com/file/d/13S4RebOj6an3I0DSTXd2G1W-MsrJAPIr/view?usp=sharing" target="_blank" rel="noopener">Résumé</a>
+      <span class="tools">
+        <button class="round" id="themeBtn" type="button" aria-label="Switch theme"></button>
+        <button class="round" id="stillBtn" type="button" aria-label="Pause motion"></button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<div class="island" id="island" data-state="collapsed">
+  <div class="island-pill" id="islandPill">
+    <div class="island-modes" role="tablist" aria-label="View mode">
+      <button type="button" class="island-mode active" data-view="site" role="tab" aria-selected="true" title="Human">
+        <span class="dot"></span><span class="lbl">Human</span>
+      </button>
+      <button type="button" class="island-mode" data-view="machine" role="tab" aria-selected="false" title="Machine">
+        <span class="dot"></span><span class="lbl">Machine</span>
+      </button>
+      <button type="button" class="island-mode" data-view="chat" role="tab" aria-selected="false" title="Chat">
+        <span class="dot"></span><span class="lbl">Chat</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="siteView">
+<main id="main">
+<section class="sec first"><div class="wrap">
+<div class="split"><div><p class="kicker">Leadership and volunteering</p><h1 class="h1">Leading outside of work.</h1>
+<p class="lede">A TEDx license, a student council, a marathon and a lot of beach clean-ups.</p>
+<div class="btns"><a class="btn hot" href="mailto:pulinpprabhu@gmail.com?subject=Volunteering">Get in touch</a></div></div>
+<canvas class="cover" data-cover="page-leadership" width="640" height="400" role="img" aria-label="A scattered crowd falls in behind one person"></canvas></div>
+</div></section>
+<section class="sec" id="numbers" aria-label="In numbers"><div class="wrap">
+<dl class="stats four"><div><dt>200</dt><dd>students led, S.P.I.T. Student Council</dd></div><div><dt>700+</dt><dd>runners at a marathon for animal welfare</dd></div><div><dt>500+</dt><dd>students at the Virtual Stock Market</dd></div><div><dt>5M+</dt><dd>video views, TEDx SPIT</dd></div></dl>
+</div></section>
+<section class="sec" id="roles" hidden><div class="wrap">
+<p class="kicker">Roles</p><h2 class="h2">Teams I helped run.</h2>
+<ul class="rows career" id="rolesList"></ul>
+</div></section>
+<section class="sec" id="events" hidden><div class="wrap">
+<p class="kicker">Events</p><h2 class="h2">Events I helped put on.</h2>
+<div id="eventGroups"></div>
+<div class="talks-panel" id="tedxTalks" data-more hidden>
+<p class="kicker">TEDx SPIT 2019, Illuminate Excellence</p>
+<div class="gallery talks">
+<article class="card small"><img class="cover talk" src="../assets/images/tedx/ayush-mehra.jpg" width="720" height="405" loading="lazy" alt="Ayush Mehra on the TEDx SPIT stage"><p class="meta">Ayush Mehra</p><h3><a href="https://www.youtube.com/watch?v=le6eNngljto" target="_blank" rel="noopener">Enjoy the Journey</a></h3></article>
+<article class="card small"><img class="cover talk" src="../assets/images/tedx/kaam-bhari.jpg" width="720" height="405" loading="lazy" alt="Kaam Bhari on the TEDx SPIT stage"><p class="meta">Kaam Bhari</p><h3><a href="https://www.youtube.com/watch?v=lGJoaVHYifU" target="_blank" rel="noopener">Living Life One Verse at a Time</a></h3></article>
+<article class="card small"><img class="cover talk" src="../assets/images/tedx/sumeet-vyas.jpg" width="720" height="405" loading="lazy" alt="Sumeet Vyas on the TEDx SPIT stage"><p class="meta">Sumeet Vyas</p><h3><a href="https://www.youtube.com/watch?v=aWCDFi2tZiY" target="_blank" rel="noopener">Find Your Fuel</a></h3></article>
+<article class="card small"><img class="cover talk" src="../assets/images/tedx/eisha-chopra.jpg" width="720" height="405" loading="lazy" alt="Eisha Chopra on the TEDx SPIT stage"><p class="meta">Eisha Chopra</p><h3><a href="https://www.youtube.com/watch?v=zX-6UFQuiXk" target="_blank" rel="noopener">The Power of an Audience to Change Society</a></h3></article>
+<article class="card small"><img class="cover talk" src="../assets/images/tedx/kavish-sinha.jpg" width="720" height="405" loading="lazy" alt="Kavish Sinha on the TEDx SPIT stage"><p class="meta">Kavish Sinha</p><h3><a href="https://www.youtube.com/watch?v=eEknyfpLdLI" target="_blank" rel="noopener">Passion, What?</a></h3></article>
+<article class="card small"><img class="cover talk" src="../assets/images/tedx/ameya-kanawade.jpg" width="720" height="405" loading="lazy" alt="Ameya Kanawade on the TEDx SPIT stage"><p class="meta">Ameya Kanawade</p><h3><a href="https://www.youtube.com/watch?v=xrXHYaUUNGU" target="_blank" rel="noopener">Fumbling My Way to Fluency, How I Got Over My Stutter</a></h3></article>
+<article class="card small"><img class="cover talk" src="../assets/images/tedx/aakshaye-rathi.jpg" width="720" height="405" loading="lazy" alt="Aakshaye Rathi on the TEDx SPIT stage"><p class="meta">Aakshaye Rathi</p><h3><a href="https://www.youtube.com/watch?v=f8ppJS210RA" target="_blank" rel="noopener">The Impact of OTT Platforms on Cinema</a></h3></article>
+<article class="card small"><img class="cover talk" src="../assets/images/tedx/ali-mustafa-shaikh.jpg" width="720" height="405" loading="lazy" alt="Ali Mustafa Shaikh on the TEDx SPIT stage"><p class="meta">Ali Mustafa Shaikh</p><h3><a href="https://www.youtube.com/watch?v=wwZKOmoNxMo" target="_blank" rel="noopener">Crowd-sourcing Data for Machine Learning</a></h3></article>
+</div>
+</div>
+</div></section>
+</main>
+
+<footer class="site-footer reveal">
+  <div class="wrap footer-grid">
+    <div class="footer-col footer-col-main">
+      <h2 class="footer-headline">Let's talk about what's next.</h2>
+      <div class="footer-contact">
+        <a href="mailto:pulinpprabhu@gmail.com">pulinpprabhu@gmail.com</a>
+        <a href="tel:+19793448376">+1 (979) 344-8376</a>
+        <span>Sunnyvale, CA</span>
+      </div>
+    </div>
+    <nav class="footer-col footer-nav" aria-label="Footer">
+      <a href="../work/">Work</a>
+      <a href="../art/">Art</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="footer-col footer-col-end">
+      <div>
+        <div class="footer-label">Résumé</div>
+        <a class="footer-resume" href="https://drive.google.com/file/d/13S4RebOj6an3I0DSTXd2G1W-MsrJAPIr/view?usp=sharing" target="_blank" rel="noopener">Download ↓</a>
+      </div>
+      <div>
+        <div class="footer-label">Elsewhere</div>
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/in/pulinprabhu/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://medium.com/@pulinprabhu02" target="_blank" rel="noopener">Medium</a>
+          <a href="https://www.instagram.com/pulinprabhu/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/pulinprabhu02/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-sign">
+    <pre class="footer-ascii" aria-hidden="true"></pre>
+    <div class="footer-sign-text">
+      <span class="footer-tagline">Let's build what's next.</span>
+    </div>
+  </div>
+
+  <div class="footer-mark-wrap" aria-hidden="true"><span class="footer-mark">PULIN</span></div>
+
+  <div class="footer-status">
+    <div class="footer-status-left">
+      <span class="footer-status-item"><span class="footer-dot" aria-hidden="true"></span>Open to new opportunities.</span>
+      <span class="footer-status-item"><span class="footer-dot" aria-hidden="true"></span>Based in Sunnyvale, CA.</span>
+    </div>
+    <span class="footer-legal">© 2026 Pulin Prabhu · // last shipped 19 sep 2026</span>
+  </div>
+</footer>
+</div>
+
+<div id="machineView" class="machine-view wrap" hidden>
+  <div class="eyebrow">Machine</div>
+  <div class="machine-doc" id="machineDoc"></div>
+</div>
+
+<div id="chatView" class="chat-view" hidden>
+  <aside class="chat-sidebar" id="chatSidebar">
+    <button type="button" class="cs-new" id="chatNewBtn">+ New chat</button>
+    <div class="cs-label">Pages</div>
+    <nav class="cs-list" id="csList" aria-label="Pages">
+      <button type="button" class="cs-item" data-target="work/">Work</button>
+      <button type="button" class="cs-item" data-target="speaking/">Speaking</button>
+      <button type="button" class="cs-item" data-target="leadership/">Leadership</button>
+      <button type="button" class="cs-item" data-target="writing/">Writing</button>
+      <button type="button" class="cs-item" data-target="art/">Art</button>
+      <button type="button" class="cs-item" data-target="about/">About</button>
+      <button type="button" class="cs-item" data-target="contact/">Contact</button>
+    </nav>
+  </aside>
+
+  <div class="chat-main">
+    <button type="button" class="chat-menu-btn" id="chatMenuBtn" aria-label="Toggle sidebar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div id="chatThread">
+      <div class="chat-empty" id="chatEmpty">
+        <h1 class="chat-greeting">What do you want to know about Pulin?</h1>
+        <p class="chat-greeting-sub">Answered live by Claude, grounded only in what's actually on this site. Runs on your own Claude account, so the first question will ask permission.</p>
+        <div class="chat-suggestions">
+          <button type="button" class="suggest-chip">What did he build at HireEZ?</button>
+          <button type="button" class="suggest-chip">Walk me through the zero-to-one insurance launch</button>
+          <button type="button" class="suggest-chip">What's the research record?</button>
+          <button type="button" class="suggest-chip">What's he shipped most recently?</button>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-wrap">
+      <form class="chat-input-row" id="chatForm">
+        <input type="text" id="chatInput" class="chat-input" aria-label="Your question" placeholder="Ask about Pulin…" autocomplete="off" maxlength="300">
+        <button type="submit" class="chat-send" id="chatSend" aria-label="Send">↑</button>
+      </form>
+      <div class="chat-note" id="chatNote"></div>
+    </div>
+  </div>
+</div>
+
+<div id="cmdkOverlay" class="cmdk-overlay" hidden>
+  <div class="cmdk-modal" role="dialog" aria-modal="true" aria-label="Command menu">
+    <div class="cmdk-input-row">
+      <span class="cmdk-prompt">❯</span>
+      <input type="text" id="cmdkInput" aria-label="Command or question" class="cmdk-input" placeholder="Type a command, or ask a question…" autocomplete="off">
+      <kbd class="cmdk-esc">esc</kbd>
+    </div>
+    <div class="cmdk-results" id="cmdkResults"></div>
+    <div class="cmdk-footer">
+      <span class="hints"><span><kbd>↑↓</kbd>navigate</span><span><kbd>↵</kbd>select</span><span><kbd>esc</kbd>close</span></span>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/footer.js?v=20261223d"></script>
+<script src="../assets/js/kb.js?v=20261223d"></script>
+<script src="../assets/js/mode-switch.js?v=20261223d"></script>
+<script src="../assets/js/mode-transition.js?v=20261223d"></script>
+<script src="../assets/js/chat-widget.js?v=20261223d"></script>
+<script src="../assets/js/palette.js?v=20261223d"></script>
+<script src="../assets/js/events.js?v=20261223d"></script>
+<script src="../assets/js/site.js?v=20261223d"></script>
+<script src="../assets/js/page-machine.js?v=20261223d"></script>
+</body>
+</html>

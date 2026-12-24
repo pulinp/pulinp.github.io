@@ -2,7 +2,7 @@
 // layered on top of mode-switch.js's instant setMode(). Built on Motion
 // (motion.dev), the same framework-free engine behind Framer Motion, loaded
 // from the same pinned CDN version already used for the hero micro-interactions
-// in index-new.html. Purely additive: mode-switch.js only calls
+// in index.html. Purely additive: mode-switch.js only calls
 // window.animateModeSwitch if it exists, so a failed/blocked CDN import, or
 // prefers-reduced-motion, both fall back to the plain instant swap untouched.
 (function(){

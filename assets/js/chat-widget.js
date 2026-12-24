@@ -1,6 +1,6 @@
 // The "Ask" chat, shared by every page. Grounded in the same site-wide KB regardless of
 // which page it's opened from, so a visitor reading one archive post can still ask about
-// anything else on the site. Depends on window.KB/kbById/RULES/sectionForEntry (kb.js)
+// anything else on the site. Depends on window.KB/kbById/RULES/sectionForEntry/goTo (kb.js)
 // and window.setMode (mode-switch.js), both of which must load before this file.
 (function(){
   var chatThread = document.getElementById('chatThread');
@@ -17,24 +17,6 @@
   var turns = [{ role:'user', content: window.RULES }];
   var chatDisabled = false;
   var sample = null;
-
-  // Home is always one level up from any page that isn't the homepage itself — every
-  // page that includes this widget other than index-new.html lives at work/<file>.html.
-  var HOME_HREF = '../index-new.html';
-
-  function flashSection(target){
-    var t = document.querySelector(target);
-    if (t){
-      if (window.setMode) window.setMode('site');
-      setTimeout(function(){
-        t.scrollIntoView({ behavior:'smooth', block:'start' });
-        t.classList.add('flash');
-        setTimeout(function(){ t.classList.remove('flash'); }, 1600);
-      }, 30);
-    } else {
-      window.location.href = HOME_HREF + target;
-    }
-  }
 
   function addMessage(role, text){
     chatEmpty.hidden = true;
@@ -58,7 +40,7 @@
       var chip = document.createElement('button');
       chip.type = 'button'; chip.className = 'ref-chip';
       chip.textContent = e.tag || e.title;
-      chip.addEventListener('click', function(){ flashSection(window.sectionForEntry(e)); });
+      chip.addEventListener('click', function(){ window.goTo(window.sectionForEntry(e)); });
       refs.appendChild(chip);
     });
     afterEl.insertAdjacentElement('afterend', refs);
@@ -78,7 +60,7 @@
   if (chatNewBtn) chatNewBtn.addEventListener('click', resetChat);
   if (chatMenuBtn) chatMenuBtn.addEventListener('click', function(){ chatSidebar.classList.toggle('open'); });
   document.querySelectorAll('.cs-item[data-target]').forEach(function(btn){
-    btn.addEventListener('click', function(){ flashSection(btn.dataset.target); });
+    btn.addEventListener('click', function(){ window.goTo(btn.dataset.target); });
   });
 
   function setNote(text){ chatNote.textContent = text || ''; }
@@ -143,7 +125,6 @@
   }
 
   window.ask = ask;
-  window.flashSection = flashSection;
 })();
 
 // Suggestion chips in empty state
