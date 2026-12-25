@@ -1,25 +1,46 @@
 ---
-title: How CouchDB commits — ACID, MVCC, and a two-step write
-dek: A technical walkthrough of CouchDB's document model, its two-step commit process, and how it resolves conflicts without giving up availability.
+title: CouchDB writes its header twice, so a crash cannot take both
+dek: How one database keeps its data safe by never overwriting anything, explained for a class.
 category: Presentations · Databases
-date: Coursework
-hero: ../assets/images/project-15.png
+date: ISTM 622, Texas A&M, Fall 2022
 original_href: https://docs.google.com/presentation/d/1nBECI42JrufiD6jdS3kxvzFVrMRkErzFda9Q-IJPLGM/edit?usp=sharing
 original_label: View the original presentation
 ---
 
-CouchDB is an open-source, document-oriented database that stores everything as JSON and is accessed entirely through a RESTful HTTP API — no custom driver or query protocol to learn, just HTTP calls. It was created by Damien Katz in April 2005, written in Erlang with a distributed architecture built for easy replication from the start; Katz later left the project to focus on Couchbase Server, and the Apache Software Foundation took over CouchDB in 2008. This presentation was a technical walkthrough of how it actually delivers its consistency guarantees under the hood, ending in a live demo of installing it, creating a database, and building documents and views.
+The power goes out while a database is saving. Half the record is written. What does the database believe when it wakes up?
 
-## Getting ACID guarantees from an append-only file
+Gopala Kala, Eswar Chaturvedula and I presented a technical walkthrough of CouchDB, and its answer to that question is the part worth keeping. CouchDB is an open-source database that stores documents as JSON and talks over ordinary web requests. Damien Katz started it in 2005, and it became an Apache project in 2008. Our session ended with a live demo: install it, create a database, add documents and views.
 
-CouchDB's approach to ACID compliance starts with an append-only write strategy: updates never overwrite data in place, they get appended, and document updates are serialized rather than applied concurrently. Every revision gets its own sequence ID (`_rev`), which is what makes multi-version concurrency control (MVCC) possible — readers can keep reading a consistent snapshot of the data without ever having to wait on an in-progress write.
+## Never overwrite
 
-That append-only guarantee is backed by a specific two-step commit process on disk. In step one, the document data and any associated index updates are flushed to disk by appending to the file. In step two, the database's header is rewritten into two identical, consecutive 4-kilobyte chunks at the start of the file. That redundancy is the safety net: if a crash happens mid-write, any partially flushed update is simply ignored, and whichever of the two header copies survived intact is the one CouchDB uses to recover.
+CouchDB does not change a record in place. It adds the new version at the end of the file. Each revision has its own ID, called `_rev`.
 
-## Compaction and distributed writes
+That gives readers something useful. Someone who started reading before a change can finish with a steady copy, without waiting for the writer. The formal name is multi-version concurrency control.
 
-Because nothing is overwritten in place, CouchDB accumulates redundant data over time — compaction is the cleanup step, cloning the live data to a new file and discarding what's stale, running automatically and without requiring any downtime. Distributed updates and aggregation both run through JavaScript map-reduce functions, applied incrementally as new documents arrive rather than recomputed against the whole dataset each time — which is also how CouchDB handles reporting-style queries without a separate analytics layer bolted on.
+## Save in two steps
 
-## Conflicts are resolved locally, not centrally
+As the CouchDB documentation describes it, a save has two steps.
 
-CouchDB's consistency model is built around local consistency rather than a single global lock: conflicting writes across replicas get surfaced as conflicts instead of one silently overwriting the other. Validation runs through JavaScript functions that receive context about the incoming change and can explicitly approve or deny it — giving CouchDB a programmable layer for enforcing rules before a write is accepted, rather than only after the fact.
+1. The document and its index updates are added to the file and flushed to disk.
+2. The header, which tells the database where everything is, is written twice, in two identical chunks that together fill the first 4 kilobytes of the file.
+
+If a crash happens in step one, the partial update is ignored on restart. If it happens in step two, a surviving copy of the previous header is used. Either way, the database opens to something whole.
+
+<figure class="post-fig">
+<canvas class="cover" data-cover="couchdb-2" width="640" height="400" role="img" aria-label="Two copies of a file header; one breaks and the other restores the file"></canvas>
+<figcaption>The header is written twice. When one copy breaks, the other recovers the file.</figcaption>
+</figure>
+
+## The bill for never deleting
+
+A file that only grows will fill up. CouchDB clears it with compaction: it copies the live data to a new file and drops what is stale. The database stays available while it runs.
+
+Summaries follow the same idea. A view takes in only the documents that changed, so it does not start again from the beginning each time.
+
+## When two copies disagree
+
+CouchDB can run as several copies that sync later. If two of them change the same document, it does not quietly let one win and forget the other. It marks a conflict, so that someone can settle it.
+
+You can also give the database a small function that looks at each change and accepts or refuses it before it is saved.
+
+The other half of the same subject is what happens when two people write at the same moment: [making concurrent transactions behave as if they ran one at a time](post.html?p=two-phase-locking).

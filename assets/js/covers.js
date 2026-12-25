@@ -57,11 +57,11 @@
     }
     rect(322, 172, 56, 56, C.accent, null, 10);
   }];
-  // One question fans out to agents; six months of work shrinks to eight weeks.
+  // One question goes to two agents; six months of work shrinks to eight weeks.
   A['work-ai-agent-marketplace'] = [9, function (p) {
     var out = up(p, .05, .3), back = up(p, .4, .65), i;
-    for (i = 0; i < 6; i++) {
-      var y = 60 + i * 42, a = bez(120, 165, 320, y), b = bez(320, y, 520, 165);
+    for (i = 0; i < 2; i++) {
+      var y = 95 + i * 140, a = bez(120, 165, 320, y), b = bez(320, y, 520, 165);
       line(a); line(b); line(part(a, out), C.ink); line(part(b, back), C.accent, 2);
       rect(309, y - 11, 22, 22, out > .95 ? C.ink : C.paper, C.ink, 5);
       if (out > 0 && out < 1) { var q = at(a, out); dot(q[0], q[1], 5, C.accent); }
@@ -92,6 +92,53 @@
       c.save(); c.translate(lerp(x0, x1, g) + 10, lerp(y0, y1, g) + 10); c.rotate((rnd(i + 9) - .5) * 1.2 * (1 - g));
       rect(-10, -10, 20, 20, j === 1 ? C.accent : (j ? C.ink : C.faint), null, 2); c.restore();
     }
+  }];
+
+  // ======== Added December 2026
+  // Requests run down a line. Safe ones pass; the one that cannot be undone waits for a person.
+  A['agents-that-act'] = [9, function (p) {
+    line([[50, 200], [590, 200]], C.line, 2); rect(300, 140, 40, 120, C.paper, C.ink, 8, 2.5); dot(320, 105, 13);
+    var ok = up(p, .5, .58);
+    for (var i = 0; i < 5; i++) {
+      var hot = i === 2, u = hot ? seg(p, .1, .35) * .46 + seg(p, .62, .85) * .54 : (p * 1.4 + i * .23) % 1, y = 200 + (hot ? 0 : (i % 2 ? 34 : -34)), x = lerp(50, 590, u);
+      if (hot) rect(x - 13, y - 13, 26, 26, C.accent, null, 5); else fade(sin(u * PI) * 3, function () { dot(x, y, 6, C.faint); });
+    }
+    ring(320, 105, 24, ok > .5 ? C.accent : C.line, 3); if (ok > 0) line(part([[310, 330], [318, 340], [336, 318]], ok), C.accent, 5);
+  }];
+  // The airport bar ends in October 1993. The baggage bar, on the same sheet, runs past it.
+  A['denver-schedule-said-no'] = [9, function (p) {
+    var a = up(p, .05, .35), b = up(p, .2, .65), f = up(p, .66, .74);
+    for (var i = 0; i < 9; i++) line([[70 + i * 62, 70], [70 + i * 62, 330]]);
+    rect(70, 120, 310, 44, null, C.line, 6); rect(70, 120, 310 * a, 44, C.ink, null, 6);
+    rect(132, 220, 430, 44, null, C.line, 6); rect(132, 220, 430 * b, 44, C.ink, null, 6);
+    if (b * 430 > 248) rect(380, 220, b * 430 - 248, 44, C.accent, null, 6);
+    c.setLineDash([8, 7]); line([[380, 60], [380, 340]], f > .5 ? C.accent : C.ink, 2.5); c.setLineDash([]); dot(380, 56, 7, f > .5 ? C.accent : C.ink);
+  }];
+  // The box fills itself in with where you are. The trip starts at the other dot.
+  A['the-helpful-default'] = [9, function (p) {
+    var g = up(p, .08, .3), w = up(p, .45, .6), t = up(p, .62, .85), r = bez(440, 130, 200, 290);
+    rect(60, 60, 220, 56, C.paper, C.ink, 10, 2); rect(78, 80, 120 * g, 16, w > .5 ? C.accent : C.ink, null, 4);
+    line(r, C.line, 2); dot(200, 290, 11, C.ink); ring(200, 290, 11 + 14 * ((p * 3) % 1), C.faint, 1.5); ring(440, 130, 11, C.ink, 2.5);
+    c.setLineDash([5, 7]); line([[170, 118], [196, 272]], C.faint, 1.5); c.setLineDash([]);
+    if (w > 0) fade(w, function () { ring(440, 130, 22, C.accent, 3); });
+    if (t > 0) { line(part(r, t), C.accent, 3.5); var q = at(r, t); dot(q[0], q[1], 7, C.accent); }
+  }];
+  // Two bars. The top of the second is only an outline: 18 points it had not learned.
+  A['heard-93-understood-75'] = [9, function (p) {
+    var a = up(p, .05, .35), b = up(p, .3, .6), k = up(p, .62, .72), i;
+    line([[60, 340], [580, 340]], C.ink, 2);
+    rect(150, 340 - 279 * a, 120, 279 * a, C.ink, null, 5); rect(370, 340 - 225 * b, 120, 225 * b, C.ink, null, 5);
+    if (k > 0) fade(k, function () { c.setLineDash([8, 6]); rect(370, 61, 120, 50, null, C.accent, 5, 3); line([[270, 61], [370, 61]], C.accent, 2); c.setLineDash([]); });
+    for (i = 0; i < 11; i++) { var h = 6 + 16 * Math.abs(sin(p * TAU * 2 + i * .8)); line([[158 + i * 10.4, 366 - h / 2], [158 + i * 10.4, 366 + h / 2]], C.faint, 3); }
+  }];
+  // Five days of questions come first. The timeline waits outside the week.
+  A['first-week-of-a-program'] = [10, function (p) {
+    for (var i = 0; i < 5; i++) {
+      var x = 50 + i * 108, u = up(p, .04 + i * .12, .14 + i * .12); rect(x, 80, 94, 130, C.paper, C.ink, 9, 2);
+      for (var k = 0; k < 3; k++) { var v = clamp(u * 3 - k); line([[x + 16, 112 + k * 32], [x + 16 + 62, 112 + k * 32]], C.line, 3); if (v > 0) line([[x + 16, 112 + k * 32], [x + 16 + 62 * v, 112 + k * 32]], i === 3 ? C.accent : C.ink, 5); }
+    }
+    var t = up(p, .7, .88); c.setLineDash([9, 8]); [[60, 220], [160, 260], [300, 280]].forEach(function (b, j) { rect(b[0], 252 + j * 34, b[1], 18, null, C.line, 4, 2); }); c.setLineDash([]);
+    [[60, 220], [160, 260], [300, 280]].forEach(function (b, j) { rect(b[0], 252 + j * 34, b[1] * t, 18, C.faint, null, 4); });
   }];
 
   // ======== Product

@@ -1,31 +1,52 @@
 ---
-title: What a progress report actually has to answer, artifact by artifact
-dek: A project-management coursework exercise — costing, scheduling, and risk-managing a moving company's relocation project in Microsoft Project, one required deliverable at a time
+title: Ten documents to plan one system for thirty-one companies
+dek: A class project in planning an IT consolidation. A moving company buys 30 others, and four of us work out what it would take to run them on one website and one schedule.
 category: Project Management · Coursework
-date: Coursework
-hero: ../assets/images/project-28.png
+date: ISTM 630, Texas A&M, Fall 2022
 original_href: https://drive.google.com/drive/folders/1D4YHNQmhgR5IqmFUNXvXZPKMFh3lE6X9?usp=sharing
-original_label: View the original progress reports (Drive folder)
+original_label: View the original project documents (Drive folder)
 ---
 
-This one was a project-management coursework exercise built around Thompson Discount Mover, a moving company, using Microsoft Project to produce the kind of progress report a real project manager would hand a client or a steering committee. The assignment wasn't "describe the company" — it was "build the artifacts a functioning PM discipline actually requires," and each of those artifacts does a specific job that the others can't substitute for.
+When one company buys thirty others, it also buys thirty ways of taking a booking. Someone has to decide which one survives.
 
-## Costs and the Work Breakdown Schedule
+That was the case we were given in a project management class. A moving company had made the purchases in 2017. It needed one website for customers and one back-office system for scheduling jobs. The case was simulated, and our job was the plan. We did not build the system.
 
-Before you can schedule or budget anything, you need the Work Breakdown Schedule: the project broken into the smallest pieces of work that can actually be assigned, estimated, and tracked. Everything downstream — the costs, the Gantt chart, the budget — inherits its structure from the WBS. Get the breakdown wrong (too coarse, and nothing is trackable; too granular, and the overhead of managing it swamps the work itself) and every other artifact inherits that mistake.
+We were a group of four: Brandon Le, Mehul Sah, MadhuMitha Kuna and me. We wrote ten documents, from the charter to the vendor evaluation.
 
-## Stakeholder analysis
+<dl class="stats four">
+<div><dt>$270,000</dt><dd>the most the project could cost</dd></div>
+<div><dt>$198,929</dt><dd>what our budget sheet says</dd></div>
+<div><dt>103</dt><dd>working days in the schedule</dd></div>
+<div><dt>19</dt><dd>risks in the register</dd></div>
+</dl>
 
-A moving company project touches people with very different stakes in the outcome — the people whose belongings are being moved, the crews doing the physical work, whoever's paying for it, whoever's approving the budget. Stakeholder analysis exists to make those differences explicit before they become conflicts: who needs to be consulted, who just needs to be informed, and whose objection can actually stop the project versus whose can't.
+## Decide what gives way first
 
-## Gantt chart and PERT chart
+The charter ranks the three things every project trades between. We put scope first, schedule second and budget third. That order matters when something slips, because it tells the team what to protect without another meeting.
 
-These two look similar and get confused for each other, but they answer different questions. The Gantt chart is a timeline — what's happening when, and how tasks overlap, which is what makes it legible to a client glancing at a progress report. The PERT chart is a dependency map — which tasks can't start until another finishes, which is what actually determines the project's critical path and how much slack exists before a delay in one task becomes a delay in the delivery date. A report with only a Gantt chart tells you the schedule; a report with a PERT chart underneath it tells you why that schedule is defensible.
+The charter also lists what we would not do. Retiring the old systems was out. So were new features. Writing down a no is harder than writing down a yes, and it is the part people come back to.
 
-## Budget allocation and risk and change management
+## Two pictures of the same schedule
 
-Maintaining budget allocation means tracking planned spend against actual spend by WBS category as the project runs, not just estimating once at the start. Risk management is the deliberate exercise of naming what could go wrong — a vehicle breakdown, a scheduling conflict, a damaged item — and having a response ready before it happens rather than improvising in the moment. Change management is the formal process for handling the scope changes that come up mid-project (a client adding a location, a timeline moving) without letting them quietly blow up the budget or the schedule that the WBS and Gantt chart were built around.
+A Gantt chart shows when each task happens. A PERT chart shows which task is waiting for which. We made both in Microsoft Project.
 
-## Why bother with all eight
+The second one matters more when a date is at risk. It shows the critical path, the chain of tasks where one lost day moves the finish line.
 
-None of these artifacts is impressive on its own — a Gantt chart is just a timeline, a stakeholder analysis is just a list of names and interests. What the exercise actually teaches is that a progress report is only as trustworthy as the discipline behind it: costs that trace back to a real WBS, a schedule that accounts for real dependencies, and a risk plan that was written before the risk happened rather than after. That's the whole point of practicing it on something as unglamorous as a moving company — the discipline doesn't care whether the project is dramatic.
+<figure class="post-fig">
+<canvas class="cover" data-cover="thompson-discount-mover-2" width="640" height="400" role="img" aria-label="Linked tasks with the longest chain highlighted"></canvas>
+<figcaption>The longest chain of tasks sets the delivery date.</figcaption>
+</figure>
+
+## One person answers for each thing
+
+Our responsibility chart had a simple rule: only one person is accountable for a task. Others can do the work, advise or be told. If two people are accountable, each can assume the other has it. One row of our chart broke the rule and named two.
+
+The communication plan was just as practical. An email that needs more than three round trips becomes a meeting. A high-priority issue gets a response within an hour and a fix within two days.
+
+## Risks about people
+
+The register named 19 risks. Few were purely technical. Teams might not talk to each other. Employees might not adopt the new system. The old systems might be poorly documented. Each risk had a response and someone accountable for it.
+
+## Where the plan falls short
+
+A plan is one argument told in ten documents. If the scope changes in one, it has to change in all of them. Ours do not fully agree with each other.

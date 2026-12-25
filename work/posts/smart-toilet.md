@@ -1,30 +1,44 @@
 ---
-title: Designing a smarter toilet, one design-thinking framework at a time
-dek: Applying the AEIOU observation framework — and a genuinely thought-through feature set — to the unglamorous problem of water waste in the bathroom
+title: A toilet that decides how much water to use
+dek: Eight students, one everyday object, and a design exercise that asked us to watch before inventing.
 category: Design Thinking · Coursework
-date: Coursework
-hero: ../assets/images/project-19.png
+date: Design thinking team project, S.P.I.T.
 original_href: https://docs.google.com/presentation/d/1mXniK1aH95ygzN0tBowddgpzdQUr9AyDB227k_4wAts/edit?usp=sharing
 original_label: View the original presentation
 ---
 
-This design-thinking exercise starts from a fact most people never think about: flushing is the single biggest water draw in an average household, according to the Bournemouth Water UK data the exercise opens with. From there it names three concrete problems worth designing for — water wastage from flushing, unhygienic conditions when a toilet area isn't kept clean, and clogging, which leads to overflow and the spread of germs. None of these are glamorous, which is rather the point of picking them.
+An ordinary flush uses the same amount of water whatever it has to do. According to the Bournemouth Water figures we started from, flushing uses more water than anything else in an average home.
 
-## Observing before inventing: the AEIOU pass
+This was a team project. Eight of us worked on it at S.P.I.T., under the name BuddyWisers. We named three problems: wasted water, dirty shared toilets, and clogging, which leads to overflow and germs.
 
-Before jumping to solutions, the framework forces a structured look at the problem space across five lenses — Activities, Environments, Interactions, Objects, and Users. Applied here, the activities are flushing, hand-washing, and using a jet spray, and the environments span household washrooms, public restrooms, and portable toilets. The objects worth noting are the commode, the seat, and the flush mechanism; the users, deliberately, are everyone — plus municipal corporations as an institutional stakeholder with their own interest in water infrastructure. The interactions lens comes back almost empty, and that's an honest, useful observation in itself: a toilet is one of the few designed objects built around having essentially no interpersonal interaction at all.
+## Watch first
 
-## What already exists, and exactly where it falls short
+The exercise used a framework called AEIOU. You look at activities, environments, interactions, objects and users before you suggest anything.
 
-The exercise doesn't skip past prior art. Low-flow toilets offer multiple flush settings — a half-flush for liquid waste, full for solid — but their weaker water force sometimes fails to fully clear the bowl, forcing a second flush that erases the water savings the feature was built for. Composting waterless toilets rely on natural decomposition and evaporation instead of water at all, but they demand real household maintenance discipline, and get unhygienic fast if that maintenance or the installation itself isn't done properly. Both are genuine trade-offs, not strawmen to wave away.
+The activities were flushing, washing hands and using a jet spray. The environments were homes, public restrooms and portable toilets. The objects were the bowl, the seat and the flush. The users were everyone, plus the city bodies that look after the water supply.
 
-## Four features, built against the two problems that matter most
+The interactions column came back almost empty. People do not deal with each other much around a toilet. That is useful to know. If something goes wrong, there may be nobody there to help.
 
-- **Controlled flush length** — bowl-displacement sensors, combined with how much toilet paper was dispensed, tune the flush's volume and duration to what's actually needed rather than a fixed amount every time.
-- **Blockage detection** — a sensor along the U-bend halts flushing automatically before the bowl overflows, addressing the clogging problem directly rather than leaving it to a plunger after the fact.
-- **Self-cleaning** — timers paired with weight sensors trigger a cleaning cycle between uses, aimed squarely at public restrooms where upkeep is inconsistent and largely out of any one person's control.
-- **Fragrance** — an automatic post-use spray, framed as an incentive to make public restrooms more appealing to use rather than avoid.
+## What already existed
 
-## Being honest about the limits
+Low-flow toilets offer a half flush and a full flush. The weaker flush sometimes fails to clear the bowl, so people flush twice and the saving is gone.
 
-The exercise doesn't oversell the concept. Installation cost is real and upfront, offset only gradually by water savings over time, and every one of the four features depends on electricity — a single failure mode that a purely mechanical toilet simply doesn't have. The future scope stays modest too: if adopted broadly across public restrooms and households, it could meaningfully cut water consumption, which was always the actual point, not the sensors themselves.
+Composting toilets use no water. They need steady care, and they become unhygienic quickly without it.
+
+## Four ideas
+
+- **A flush that fits.** Sensors in the bowl, and a measure of how much paper was used, set the amount of water.
+- **Blockage detection.** A sensor on the U-bend stops the flush before the bowl overflows.
+- **Self-cleaning.** Timers and weight sensors start a cleaning cycle between uses. This was aimed at public restrooms, where upkeep is uneven.
+- **Fragrance.** A spray after each use, to make a shared toilet less unpleasant.
+
+<figure class="post-fig">
+<canvas class="cover" data-cover="smart-toilet-2" width="640" height="400" role="img" aria-label="A sensor on the bend of a pipe stops the water before it overflows"></canvas>
+<figcaption>Blockage detection: the sensor on the U-bend stops the flush before the bowl overflows.</figcaption>
+</figure>
+
+## What it would cost
+
+This was a concept. We did not build it or test it with anyone.
+
+It would cost more to install, and the water saved would pay that back only slowly. All four ideas also need electricity. An ordinary toilet works in a power cut, and ours might not. Adding a sensor adds a way to fail, and that belongs on the same slide as the benefit.

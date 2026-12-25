@@ -17,7 +17,7 @@
   var FORMS = {
     role: {
       title:'What\u2019s the role?', cover:'page-about',
-      lede:'Product work on agents, platforms and integrations. A job description is the quickest way in.',
+      lede:'I work on AI agents, platforms and integrations. A link to the job description answers most of my first questions.',
       links:[['../work/', 'See my work']],
       fields:[
         ['company', 'Company', { need:1, auto:'organization' }],
@@ -25,26 +25,26 @@
         ['location', 'Location', { hint:'City, hybrid or remote.' }],
         ['posting', 'Link to the job description', { mode:'url' }]
       ],
-      message:'What the team is building, and the problem this person would own.'
+      message:'What is the team building, and which problem would this person own?'
     },
     speaking: {
       title:'What\u2019s the event?', cover:'page-speaking',
-      lede:'Early plans are fine. If the date or the format is still moving, say so and we can work it out.',
-      links:[['../speaking/', 'Topics and past talks'], ['../speaking/#kit', 'Short bio']],
+      lede:'Early plans are fine. Leave blank whatever is not decided yet.',
+      links:[['../speaking/', 'See the topics'], ['../speaking/#kit', 'Copy a bio']],
       fields:[
         ORG,
         ['event', 'Event name', { need:1 }],
         ['format', 'Format', { pick:['Talk', 'Panel', 'Webinar', 'Workshop', 'Not sure yet'], wide:1 }],
         ['date', 'When', { hint:'A month is enough.' }],
         ['place', 'Where', { hint:'City, or online.' }],
-        ['audience', 'Audience', { hint:'Their roles, and a rough headcount.', wide:1 }]
+        ['audience', 'Audience', { hint:'What they do, and roughly how many.', wide:1 }]
       ],
-      message:'What you want people to leave with, and the topic if you have one.'
+      message:'What should people be able to do afterward? Add a topic if you have one.'
     },
     judging: {
       title:'What needs judging?', cover:'page-judging',
-      lede:'Hackathons, product competitions, awards and review committees.',
-      links:[['../judging/', 'What I look for', 'data-judging-link hidden']],
+      lede:'Product and software entries suit me best. Tell me the hours it takes and I will tell you if I have them.',
+      links:[['../judging/', 'See what I would ask teams']],
       fields:[
         ORG,
         ['event', 'Event or program', { need:1 }],
@@ -53,57 +53,57 @@
         ['entries', 'Number of entries', { hint:'A guess is fine.' }],
         ['time', 'Time needed', { hint:'Hours or days, start to finish.' }]
       ],
-      message:'Who enters, how entries are scored, and what you need from a judge.'
+      message:'Who can enter, how is it scored, and will the judges be named in public?'
     },
     podcast: {
       title:'What\u2019s the show?', cover:'page-webinar',
-      lede:'Audio, video or live. Send an episode you\u2019re proud of and I\u2019ll listen before we talk.',
-      links:[['../speaking/', 'Topics I speak on']],
+      lede:'Send one episode you are proud of. It helps me understand the show before we talk.',
+      links:[['../speaking/', 'See the topics']],
       fields:[
         ['show', 'Show name', { need:1 }],
         ['episode', 'Link to an episode', { mode:'url' }],
-        ['format', 'Recorded', { pick:['Remote', 'In person', 'Live'], wide:1 }],
+        ['format', 'How you record', { pick:['Remote', 'In person', 'Live'], wide:1 }],
         ['date', 'Recording date', { hint:'A rough window works.', wide:1 }]
       ],
-      message:'What you\u2019d like to get into, and who tunes in.'
+      message:'What would you like to talk about, and who listens?'
     },
     press: {
       title:'What\u2019s the story?', cover:'page-leadership',
-      lede:'Give me the deadline first. If I\u2019m not the right source, I\u2019ll tell you quickly.',
-      links:[['../speaking/#kit', 'Bio for print']],
+      lede:'Start with the deadline. If I am the wrong person to ask, I will say so. I speak for myself and not for my employer.',
+      links:[['../speaking/#kit', 'Copy a bio']],
       fields:[
         ['outlet', 'Outlet', { need:1 }],
         ['deadline', 'Deadline', { hint:'Date, time and time zone.' }],
         ['need', 'What you need', { pick:['A quote', 'Background', 'An interview'], wide:1 }]
       ],
-      message:'The story so far, and the questions you\u2019d like answered.'
+      message:'What do you know so far, and what do you want to ask?'
     },
     writing: {
       title:'What should I write?', cover:'page-contact',
-      lede:'Guest posts, essays and reviews on AI products, agents and design.',
-      links:[['../writing/', 'Read my writing']],
+      lede:'I write about AI and product decisions for people who do not build software. Tell me who is reading.',
+      links:[['../writing/', 'Read a few pieces first']],
       fields:[
         ['publication', 'Publication', { need:1 }],
         ['deadline', 'Due date'],
         ['kind', 'Type of piece', { pick:['Guest post', 'Essay', 'Review', 'Something else'], wide:1 }],
         ['length', 'Length', { hint:'A word count, or a link to a similar piece.', wide:1 }]
       ],
-      message:'The idea, your readers, and what they already know about it.'
+      message:'What is the idea, and what do your readers already know about it?'
     },
     advisory: {
       title:'What are you building?', cover:'page-webinar',
-      lede:'For teams putting AI agents into real products. Start with the part that worries you.',
+      lede:'Start with the part that worries you. Please leave out anything confidential.',
       links:[['../work/', 'See my work']],
       fields:[
         ['company', 'Company or project', { auto:'organization' }],
         ['website', 'Website', { mode:'url' }],
         ['stage', 'Where it is today', { pick:['Idea', 'Prototype', 'Pilot', 'In production'], wide:1 }]
       ],
-      message:'What the product does, the decision you\u2019re stuck on, and how much time you have in mind.'
+      message:'What does it do, which decision are you stuck on, and how much of my time do you have in mind?'
     },
     other: {
       title:'What\u2019s on your mind?', cover:'page-contact',
-      lede:'Questions, ideas, corrections or a hello.',
+      lede:'If you found a mistake on this site, I would like to know. Anything else is welcome too.',
       links:[],
       fields:[['subject', 'Subject', { wide:1 }]],
       message:''
@@ -118,7 +118,7 @@
   function $(id){ return document.getElementById(id); }
 
   // ---- heading, links and drawing
-  document.title = F.title + ' \u2014 Pulin Prabhu';
+  document.title = F.title + ', Pulin P Prabhu';
   $('formTitle').textContent = F.title;
   $('formLede').textContent = F.lede;
   $('formLinks').insertAdjacentHTML('afterbegin', F.links.map(function(l){
@@ -141,15 +141,15 @@
   }
   var fields = [
     ['name', 'Your name', { need:1, auto:'name' }],
-    ['email', 'Email', { need:1, auto:'email', type:'email' }]
+    ['email', 'Your email', { need:1, auto:'email', type:'email' }]
   ].concat(F.fields, [['message', 'Message', { need:1, area:1, wide:1, hint:F.message }]]);
   $('formFields').innerHTML = fields.map(field).join('');
 
   var send = $('formSend'), note = $('formNote'), status = $('formStatus'), copy = $('formCopy');
-  var idle = ENDPOINT ? 'Send' : 'Continue in email';
+  var idle = ENDPOINT ? 'Send to Pulin' : 'Continue in email';
   send.textContent = idle;
-  note.textContent = ENDPOINT ? 'Your details are only used to answer you.'
-    : 'This opens your email app with everything filled in. Nothing is sent until you send it there.';
+  note.textContent = ENDPOINT ? 'I use your details to answer you, and for nothing else.'
+    : 'This opens your email app with your answers filled in. Nothing is sent until you press send there.';
 
   // ---- sending
   function written(){
@@ -173,22 +173,22 @@
     if (!ENDPOINT){
       var about = form.elements.event || form.elements.role || form.elements.show || form.elements.outlet || form.elements.publication || form.elements.company || form.elements.subject;
       var kind = key === 'other' ? '' : key.charAt(0).toUpperCase() + key.slice(1);
-      var subject = [kind, about && about.value].filter(Boolean).join(': ') || 'Hello';
-      say('Your email app should be open now. If it isn\u2019t, copy your message and send it to ' + EMAIL + '.', true);
+      var subject = [kind, about && about.value].filter(Boolean).join(': ') || 'Hello from your website';
+      say('Your email app should be open. If nothing happened, copy your message below and send it to ' + EMAIL + '.', true);
       location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(written().replace(/\n/g, '\r\n'));
       return;
     }
     send.disabled = true; send.textContent = 'Sending\u2026'; say('');
     fetch(ENDPOINT, { method:'POST', body:new FormData(form), headers:{ Accept:'application/json' } }).then(function(r){
       if (!r.ok) throw new Error(r.status);
-      form.reset(); say('Sent. Thank you, I\u2019ll reply by email.');
+      form.reset(); say('Your message has arrived. I will reply by email.');
     }).catch(function(){
-      say('That didn\u2019t go through. Your message is still here: try again, or copy it and send it to ' + EMAIL + '.', true);
+      say('That did not send, and your answers are still here. Try again, or copy them and write to ' + EMAIL + '.', true);
     }).then(function(){ send.disabled = false; send.textContent = idle; });
   });
   copy.addEventListener('click', function(){
     navigator.clipboard.writeText(written()).then(
-      function(){ copy.textContent = 'Copied'; }, function(){ copy.textContent = 'Couldn\u2019t copy'; });
+      function(){ copy.textContent = 'Copied'; }, function(){ copy.textContent = 'Copying was blocked. Please select the text yourself.'; });
   });
   form.elements.topic.value = key;
 })();

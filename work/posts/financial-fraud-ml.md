@@ -1,27 +1,49 @@
 ---
-title: Presenting a fraud detection system at ICCCNT 2021
-dek: Conference slides for a machine learning approach to catching fraud across two very different transaction datasets
-category: Presentations · Data Science
-date: Coursework
-hero: ../assets/images/project-24.png
-original_href: https://docs.google.com/presentation/d/1Clgv-yKCBgQ2GsWi4rtnBdxpe1OBtnv-6hQ8o-kvoY8/edit?usp=sharing
-original_label: View the original presentation
+title: Two kinds of fraud, two different models
+dek: A published paper on spotting fraud in online payments and in card transactions, and why one method did not fit both.
+category: Published Paper · Machine Learning · Fraud
+date: ICCCNT 2021, IEEE
+original_href: https://ieeexplore.ieee.org/abstract/document/9580102
+original_label: Read the paper on IEEE Xplore
 ---
 
-These are the slides for "A Fraud Detection System Using Machine Learning," presented at the 12th ICCCNT 2021 conference at IIT Kharagpur, co-authored with Dr. Dhananjay Kalbande, Tania Rajabally, and Anisha Gharat. The starting problem is a real operational one: manual fraud review doesn't scale. Studies cited in the presentation suggest 93% of merchants manually review only 1–10% of orders for fraud, which is slow, costly, and still leaves plenty of false negatives slipping through. The objective was to build a machine learning model that could score transactions as fraudulent or genuine in real time, closer to an automated moderator than a manual audit process.
+A fake transfer and a stolen card number are both fraud. They leave different traces. A system trained to see one may walk past the other.
 
-## Two datasets, two different fraud problems
+"A Fraud Detection System Using Machine Learning" was published at the 12th ICCCNT conference in July 2021. The authors are Dr. Dhananjay Kalbande, me, Anisha Gharat and Tania Rajabally. The paper treats the two kinds of fraud as separate problems, with separate data, preparation and models.
 
-The work splits into two separate transaction domains, because "fraud" doesn't look the same in each one.
+## Online payments
 
-**Online payment transactions**, using the PaySim simulated dataset, went through a fairly standard pipeline: cleaning data types and missing values, binary-encoding the fraud label, and analyzing transaction patterns before modeling. Two of those patterns were genuinely telling red flags rather than generic features — transactions where both the sender's old and new account balances were zero despite a non-zero transferred amount, and the same pattern on the recipient's side. Those aren't subtle statistical signals; they're basically accounting inconsistencies that a rules engine alone might miss but that jump out once you're looking at balance deltas directly. Because fraud is a small minority of transactions, the analysis also had to account for that skew directly, using AUPRC (area under the precision-recall curve, which behaves better than accuracy on imbalanced classes) alongside the confusion matrix, precision, recall, and the bias-variance tradeoff for the XGBoost classifier specifically.
+The payments data is simulated. It comes from a public set called PaySim, so nothing here says how the model would do at a bank.
 
-**Credit card transactions**, using the standard "Creditcard" fraud dataset, needed a different set of tools: SMOTE (Synthetic Minority Over-sampling) to address the same class-imbalance problem from a different angle, feature scaling, dimensionality reduction, hyperparameter tuning, and testing across several ML algorithms while evaluating with ROC curves.
+Fraud is rare in it: about 0.3% of the transactions in the paper's detailed results.
 
-## Results
+### The red flag
 
-On the online payment dataset, XGBoost was the top performer, reaching 99.99% accuracy. On the credit card dataset, an LGBM (LightGBM) classifier performed best, at 97.63% accuracy. The presentation backs both results with confusion matrices and per-algorithm comparison tables rather than reporting a single headline number in isolation — worth noting given how easy it is for a fraud model to post a misleadingly high accuracy simply by predicting "not fraud" on a heavily imbalanced dataset. The team also built a results dashboard using IBM Watson to visualize the output, turning the model's predictions into something a non-technical stakeholder could actually read.
+One pattern stood out. In about half of the fraudulent transactions, the recipient's balance was zero before and after money supposedly arrived. That was true of only 0.06% of genuine ones.
 
-## Why two datasets instead of one
+The same pattern on the sender's side meant the opposite. It was common in genuine transactions and rare in fraud. So the useful question is where the money was meant to land.
 
-The more interesting design choice, in retrospect, is treating online payment fraud and credit card fraud as genuinely separate problems rather than forcing one pipeline to cover both. They share a goal — flag the fraudulent transaction before it clears — but the feature engineering, the class-imbalance handling, and even the winning algorithm differ between them. That's a fair reflection of fraud detection in practice: the signal that catches a fabricated balance transfer isn't the same signal that catches a stolen credit card number, and a system that pretends otherwise is likely to underperform on at least one of the two.
+### The result
+
+The paper compared XGBoost with a single decision tree.
+
+| Model | Accuracy | AUPRC |
+|---|---|---|
+| XGBoost | 99.99% | 0.9967 |
+| Decision tree | 99.96% | 0.7450 |
+
+On accuracy the two look alike. AUPRC, which measures how well a model finds the rare class without raising false alarms, pulls them apart. A perfect score is 1.
+
+In the detailed results, 92% of the payments that XGBoost flagged were fraud, and it caught 99.7% of the fraud there was. Our slides also show a dashboard, built in IBM Watson, that put the results where someone who does not read code could follow them.
+
+## Card transactions
+
+The card data needed other tools. It is just as lopsided, so the training set was balanced with SMOTE, a method that creates extra examples of the rare class. Several models were then tuned and compared. LightGBM came out ahead, at 97.41% accuracy.
+
+That number cannot be set beside the 99.99%. The data, the preparation and the balance between classes are all different.
+
+## Why keep them apart
+
+One model for everything is easier to explain and easier to run. But the clue in the payments data, an account that stays empty, says nothing about a stolen card. The goal was shared. The evidence was not.
+
+The same year we worked on a harder judgment, toxic comments: [Detox](post.html?p=paper-detox). Our slides for this paper are [here](https://docs.google.com/presentation/d/1Clgv-yKCBgQ2GsWi4rtnBdxpe1OBtnv-6hQ8o-kvoY8/edit?usp=sharing).

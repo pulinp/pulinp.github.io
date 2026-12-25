@@ -39,7 +39,7 @@
       var e = window.kbById[id]; if (!e) return;
       var chip = document.createElement('button');
       chip.type = 'button'; chip.className = 'ref-chip';
-      chip.textContent = e.tag || e.title;
+      chip.textContent = 'Read: ' + e.title;
       chip.addEventListener('click', function(){ window.goTo(window.sectionForEntry(e)); });
       refs.appendChild(chip);
     });
@@ -65,18 +65,30 @@
 
   function setNote(text){ chatNote.textContent = text || ''; }
 
+  // Outside Claude the chat cannot answer yet. Say so plainly and point to the pages.
+  function turnOff(){
+    document.querySelector('.chat-greeting').textContent = 'Chat only runs inside Claude for now.';
+    document.querySelector('.chat-greeting-sub').textContent = 'These pages answer the questions people are most likely to have.';
+    var pages = [['What do you work on?', 'work/'], ['Where should I start reading?', 'writing/'], ['Could you speak at our event?', 'speaking/'], ['How do I reach you?', 'contact/']];
+    document.querySelectorAll('.suggest-chip').forEach(function(b, i){
+      var c = b.cloneNode(false); c.textContent = pages[i][0];
+      c.addEventListener('click', function(){ window.goTo(pages[i][1]); }); b.replaceWith(c);
+    });
+    setNote(''); chatDisabled = true; chatForm.hidden = true;
+  }
+
   function ask(question){
     if (!sample || chatDisabled || !question) return;
     chatInput.value = '';
     chatSend.disabled = true; chatInput.disabled = true;
     addMessage('user', question);
     turns.push({ role:'user', content: question });
-    var thinking = addMessage('assistant', 'Thinking…');
+    var thinking = addMessage('assistant', 'Looking through the site…');
     thinking.classList.add('thinking');
     setNote('');
     sample.json(turns, { modelTier:'quick', cache:false }).then(function(data){
       thinking.classList.remove('thinking');
-      thinking.textContent = (data && data.answer) ? data.answer : 'Not sure how to answer that from what’s on this page.';
+      thinking.textContent = (data && data.answer) ? data.answer : 'The site does not answer that. You can ask me directly at pulinpprabhu@gmail.com.';
       turns.push({ role:'assistant', content: (data && data.answer) || '' });
       if (turns.length > 13) turns = [turns[0]].concat(turns.slice(-10));
       var ids = (data && Array.isArray(data.cardIds)) ? data.cardIds.filter(function(id){ return window.kbById[id]; }).slice(0,3) : [];
@@ -85,14 +97,14 @@
       thinking.classList.remove('thinking');
       var code = err && err.code;
       if (['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].indexOf(code) !== -1){
-        thinking.textContent = 'Chat isn’t available in this context — use the Human tab to browse everything directly.';
+        thinking.textContent = 'Chat needs your permission to run. You can still read everything in the Human view.';
         chatDisabled = true;
       } else if (code === 'rate_limited'){
-        thinking.textContent = 'Too many questions at once — give it a moment and try again.';
+        thinking.textContent = 'Too many questions at once. Wait a minute, then ask again.';
       } else if (code === 'invalid_json' || code === 'empty_completion'){
-        thinking.textContent = 'Didn’t get a clean answer there — try rephrasing?';
+        thinking.textContent = 'That answer did not come through. Try asking it another way.';
       } else {
-        thinking.textContent = (err && err.text) ? err.text : 'Something went wrong answering that — try again.';
+        thinking.textContent = (err && err.text) ? err.text : 'Something went wrong. Please ask again.';
       }
     }).finally(function(){
       chatSend.disabled = false; chatInput.disabled = false;
@@ -111,17 +123,13 @@
     window.claude.use('sample').then(function(s){
       sample = s;
       if (!sample){
-        setNote('Chat needs to run inside a Claude viewer to talk to Claude — use the Human tab to browse everything directly.');
-        chatInput.disabled = true; chatSend.disabled = true;
-        document.querySelectorAll('.suggest-chip').forEach(function(b){ b.disabled = true; });
+        turnOff();
       }
     }).catch(function(){
-      setNote('Chat isn’t available here — use the Human tab to browse everything directly.');
-      chatInput.disabled = true; chatSend.disabled = true;
+      turnOff();
     });
   } else {
-    setNote('Chat needs to run inside a Claude viewer to talk to Claude — use the Human tab to browse everything directly.');
-    chatInput.disabled = true; chatSend.disabled = true;
+    turnOff();
   }
 
   window.ask = ask;

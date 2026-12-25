@@ -74,7 +74,7 @@
     var parts = (c || '').split('·').map(function(s){ return s.trim(); }).filter(function(s){ return s && s !== 'Selected Work'; });
     return parts.join(', ').replace(/([ -])([A-Z])(?=[a-z])/g, function(m, gap, c, i, all){
       return all[i - 1] === ',' ? m : gap + c.toLowerCase();
-    }) || 'Archive';
+    }) || 'The rest of the record';
   }
 
   // Reading order follows the KB: selected work first, then the archive.
@@ -95,7 +95,7 @@
     .then(function(res){ if (!res.ok) throw new Error('not found'); return res.text(); })
     .then(function(raw){
       var parsed = parseFrontMatter(raw), fm = parsed.fm;
-      document.title = (fm.title || 'Writing') + ' — Pulin Prabhu';
+      document.title = (fm.title || 'Writing') + ', Pulin P Prabhu';
       $('postCategory').textContent = tidyCategory(fm.category);
       $('postTitle').textContent = fm.title || 'Untitled';
       var mins = Math.max(1, Math.round(raw.trim().split(/\s+/).length / 222));
@@ -105,9 +105,9 @@
 
       if (fm.original_href){
         var a = $('originalLink'), mail = fm.original_href.indexOf('mailto:') === 0;
-        $('originalTitle').textContent = fm.original_label || 'View the original';
+        $('originalTitle').textContent = fm.original_label || 'See the original document';
         a.href = fm.original_href;
-        a.textContent = mail ? 'Email Pulin' : 'Open';
+        a.textContent = mail ? 'Email me' : 'Open the original';
         if (!mail){ a.target = '_blank'; a.rel = 'noopener'; }
         $('originalCta').hidden = false;
       }

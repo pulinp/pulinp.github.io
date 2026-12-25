@@ -1,40 +1,45 @@
 ---
-title: A product canvas for a downtown that had outgrown its website
-dek: Easy Bryan — three personas, ten features, two sprints of story-pointed user stories, built to replace a booking process that couldn't show real-time availability
+title: The table was free, and nobody could see it
+dek: A product canvas for downtown Bryan, Texas, built around one gap: a booking site that could not show what was open right now.
 category: Product Canvas · Coursework
-date: Coursework
-hero: ../assets/images/project-11.png
+date: ISTM 624, Texas A&M, Fall 2022
 original_href: https://docs.google.com/presentation/d/1OVU8U3CqyZqptJM2qa7oAxb8Glfsbac1/edit?usp=sharing
 original_label: View the original product canvas (Slides)
 ---
 
-Downtown Bryan Association runs the website that's supposed to connect visitors to the restaurants, clubs, and hotels in downtown Bryan, Texas — and it wasn't doing the job. This exercise takes on a full product canvas for "Easy Bryan," a rebuild aimed at one specific gap: nobody in the system, from a visitor trying to book a table to the association's own manager, could see real-time availability. The vision statement keeps it plain: *Easy Bryan aims to improve tourism by promoting local businesses and preserving culture and heritage.*
+A restaurant table empties. On the booking site it still looks taken, so the next booking never comes.
 
-## Three people, three different reasons the current site fails them
+Prathmesh Talekar and I built a class project around that gap. The Downtown Bryan Association runs the website that connects visitors to restaurants, clubs and hotels in downtown Bryan, Texas. In our canvas, called Easy Bryan, the main fault was that nobody could see live availability: a visitor, a business owner or the association.
 
-- **Samantha Sharp**, 33, works remotely for a fintech startup and lives in Bryan. She's into live music and has clients who ask her about places to stay — she's tried to book restaurant tables and hotel rooms through the current system and found the process unintuitive, and she can't reliably find out when a show is scheduled. She's also the kind of user who'd pay for a membership if it got her priority booking.
-- **Smith Reed**, 41, a business owner who's run restaurants in several U.S. cities before landing in Bryan. His problem is structural: the system doesn't show real-time table status, so seats that have emptied don't show as available, which is a direct loss of business, and he has no easy way to invite frequent visitors back.
-- **Juan Porrello**, 31, the Easy Bryan manager with an MBA from University of Washington. He's stuck presenting crowd-volume and profit data to stakeholders without a dashboard, and as downtown's popularity grows week over week, he needs a way to actually manage a VIP membership program rather than track it informally.
+## Three people, one missing fact
 
-## Ten features, two sprints, two developers
+We wrote three personas.
 
-The canvas ties every feature back to one of those three people — visitor login and real-time availability for Samantha, seat management and discount coupons for Smith, daily summary reports and VIP-list tools for Juan. With only two developers on the project, the ten features split into two 15-working-day sprints:
+- **Samantha** lives in Bryan, loves live music and gets asked by clients where to stay. She cannot tell when a show is on.
+- **Smith** owns a restaurant. When a table empties, the site does not know, and he loses the next booking.
+- **Juan** is the Easy Bryan manager, who has an MBA. He has to explain crowds and profit to stakeholders without a dashboard.
 
-| Sprint | Persona | User story | Priority | Points |
-|---|---|---|---|---|
-| 1 (Nov 7–25) | Visitor | Log in to manage personal bookings | High | 8 |
-| 1 | Visitor | See real-time table/ticket availability | High | 10 |
-| 1 | Visitor | Access the site on a phone | Low | 8 |
-| 1 | Business owner | View business data to manage seating | Medium | 8 |
-| 1 | Manager | See daily summary and visitor predictions | Medium | 14 |
-| 2 (Nov 28–Dec 16) | Visitor | Purchase a membership | Medium | 8 |
-| 2 | Business owner | Send discount coupons to loyalty members | High | 10 |
-| 2 | Business owner | Send an in-app message to the manager | Low | 10 |
-| 2 | Manager | Send newsletters and VIP invites to top members | High | 8 |
-| 2 | Manager | Push update notifications to business owners | Medium | 14 |
+They look like three problems. All three are waiting for the same fact: what is happening downtown right now.
 
-The split isn't arbitrary — sprint one ships the features that make the system usable at all (login, live availability, a manager dashboard); sprint two layers on the retention and communication tools (membership, coupons, messaging) that only matter once the basics work.
+<figure class="post-fig">
+<canvas class="cover" data-cover="easy-bryan-2" width="640" height="400" role="img" aria-label="A restaurant table empties and a phone shows it as free"></canvas>
+<figcaption>What Smith's restaurant is missing: a table empties, and the phone knows at the same moment.</figcaption>
+</figure>
 
-## Success metrics that keep the canvas honest
+## The order we chose
 
-The canvas sets five explicit targets rather than a vague "improve tourism": a 30% increase in tourist volume over a year, a 20% lift in customer satisfaction within six months, 50% more website traffic in a year, $100K in net financial gain, and the ability to handle 300% of regular traffic during peak season without degrading. Every wireframe that follows — login, home, restaurant detail, booking, analytics, profile — exists to move one of those five numbers, which is the actual point of building the canvas before touching a single screen.
+We had ten features and planned for two developers, so we split them into two sprints. The first held login, live availability, a phone version, seating data for owners and a daily summary for the manager. The second held memberships, coupons, messages and newsletters.
+
+The split puts the basics first. A coupon that sends people to a site they cannot trust makes things worse. Show what is true first, then invite people in.
+
+## Five targets
+
+We set five targets before drawing any screens: 30% more visitors in a year, 20% higher satisfaction in six months, 50% more web traffic, $100,000 in net gain, and a site that could take three times its usual traffic in peak season.
+
+These were targets for a class project. Nothing was launched, so none was measured.
+
+## What I would check first today
+
+We planned 98 story points for two developers, and never tested that against a real pace. Sprint one's 15 working days also included Thanksgiving. I would ask what two people had finished in the last two weeks, and plan from that.
+
+In the same class I specified another booking system. There the hard question was how long to hold a seat nobody had paid for: [The useful rules live in the path where something goes wrong](post.html?p=understanding-use-cases).

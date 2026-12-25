@@ -1,32 +1,47 @@
 ---
-title: Wireframing Build My Bot, an e-commerce storefront for robot kits
-dek: A System Analysis and Design assignment — use cases, user flow, and seven full-screen mockups for a fictional robot-kit retailer.
-category: Presentations · Systems
-date: ISTM 624, System Analysis and Design, Texas A&M
-hero: ../assets/images/project-12.png
-original_href: https://drive.google.com/file/d/1OlN6b3aIV0qhLenvX7OJZ1C-hG3dxwwV/view?usp=drive_link
+title: Seven pages, redrawn while redrawing was cheap
+dek: Wireframes, then a clickable mockup, for a shop that sells robot kits. The best decision came before the first page.
+category: Systems Design · Coursework
+date: ISTM 624, Texas A&M, Fall 2022
+original_href: ../assets/documents/Build_My_Bot.pdf
 original_label: View the original presentation
 ---
 
-Despite what the name suggests, "Build My Bot" is a mockup assignment for ISTM 624, System Analysis and Design, not a chatbot project, and the deliverable was a full set of screens for a fictional e-commerce site that sells robot kits — full assembled bots, individual components, classroom kits for teachers, and larger hobbyist builds. The point of the assignment wasn't the robots at all; it was practicing the discipline of going from a use case to a user flow to an actual clickable interface before any of it gets built.
+Move a filter panel in a drawing and it takes a minute. Move it in a finished website and everything built around it has to move too.
 
-## The use case behind the screens
+That is the case for drawing first, and I had a class assignment to practice it on. Build My Bot is a made-up online shop that sells whole robots, parts, classroom kits and larger kits for hobbyists. I drew it twice: first as [plain wireframes](../assets/documents/Wireframes.pdf), then as a clickable mockup in Figma.
 
-Before sketching a single page, the assignment starts with why a customer would come to the site at all: buying something new, reviewing past orders, updating a payment method, leaving feedback, replacing a damaged item, claiming a warranty, or tracking a shipment. That list matters because it sets the design priority — since the customer is the system's most important user, every screen has to reduce friction toward those specific actions rather than just looking clean.
+## Agree on the corners first
 
-## Seven screens, one flow
+Two rules came before any page. The logo sits in the same corner on every page, at the same wide shape. And every place that will hold a photo gets the same gray placeholder.
 
-The mockups walk the full path a returning or first-time shopper would take:
+They sound too small to write down. Without them, seven pages drift into seven styles, and each fix has to be made seven times.
 
-- **Landing page** — the entry point, built around a hero banner for the featured product, promotional tiles for bundles, and a product grid pulling in bestsellers.
-- **Login and Sign-up** — standard email/password forms, each with a Google one-click sign-on option so returning users aren't forced to re-enter credentials.
-- **Shop/Products** — a filterable grid (category, brand, price, specs) with sort options for price, feature, and top sellers, so someone browsing "classroom kits" isn't wading through hobbyist gear.
-- **Product Details** — a carousel of product images, social proof (how many people bought it), and add-to-cart / add-to-wishlist actions.
-- **Shopping Cart** — line items with quantity and color selection, a running order total, and a recommended add-on pulled from the current cart and past order history.
-- **Track Order** — a map view of the shipment, delivery status, hub location, and carrier contact info, with the option to cancel or keep shopping from the same screen.
+<figure class="post-fig">
+<canvas class="cover" data-cover="understanding-wireframes-2" width="640" height="400" role="img" aria-label="Page wireframes with the logo in the same corner on each"></canvas>
+<figcaption>Seven pages, one agreed corner: the logo never moves.</figcaption>
+</figure>
 
-The full flow is clickable — I built it as a working Figma prototype rather than static frames, so the handoffs between screens (login → shop → cart → checkout → tracking) actually behave like a site instead of a set of pictures.
+## Start with why people come
 
-## Why mock up at all
+The other thing to settle before drawing is why anyone would visit: buy something, check an old order, change a payment method, replace a damaged item, claim a warranty, track a delivery. Only the first of these is shopping. A design that thinks only about the sale forgets the rest.
 
-The assignment's real lesson shows up in its own conclusion: mockups are cheap to iterate on and expensive to skip. Nailing down layout, color, and interaction before development starts means changes that would be costly once a product is in build — moving a filter panel, rethinking the cart's recommendation slot — cost almost nothing at the mockup stage. That's the actual argument of the exercise: not that this particular robot-kit storefront needed building, but that the mockup step is where a system's design gets cheap to change, right before it stops being cheap.
+## Where the pages had to decide
+
+Most of the seven pages follow habits people already have: a landing page, login, sign-up. Four of them needed a choice.
+
+- **Shop.** The catalog runs from a whole robot to a single part, so one way of narrowing it is not enough. There is a filter panel, a sort menu and a search box for filters.
+- **Product.** The filters that brought you here stay visible, so going back does not lose your place.
+- **Cart.** It suggests one more item, based on what is in the cart and what you bought before. That is the only page that asks for an algorithm.
+- **Track order.** It shows a map, the last stop and a phone number for the carrier. You can cancel from the same page.
+
+## Then make it click
+
+In the mockup the pages are joined, so you can go from login to shop to cart to tracking. A gap between two pages is hard to see in separate drawings. It is obvious when you click and nothing sensible happens.
+
+<figure class="post-fig">
+<canvas class="cover" data-cover="build-my-bot-2" width="640" height="400" role="img" aria-label="Seven screens joined into one path"></canvas>
+<figcaption>Seven screens joined into one path you can click through.</figcaption>
+</figure>
+
+The shop was never built, and it was never meant to be. The point was to find out where a design is still cheap to change, and to do the arguing there.

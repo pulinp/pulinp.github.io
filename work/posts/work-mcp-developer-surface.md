@@ -1,27 +1,49 @@
 ---
-title: Turning a wiki nobody read into an MCP server that answers itself
-dek: How a 93% cut in feature-support turnaround removed Product and Engineering as a bottleneck
+title: Sales did not need another wiki. They needed to ask the source
+dek: The answers existed. An MCP server made them reachable from the tool Sales already used.
 category: Selected Work · Developer Platforms · AI
-date: HireEZ, Senior Product Manager
-back: ../index-new.html#work
+date: HireEZ, 2026
 original_href: mailto:pulinpprabhu@gmail.com?subject=Walkthrough%3A%20MCP%20developer%20surface
 original_label: Ask for a walkthrough
 ---
 
-At HireEZ, Sales GTM and Account Management had a question they needed to answer dozens of times a week: *does the product support X?* The honest answer usually lived somewhere between the master feature database and a set of markdown docs that Engineering kept current on every release — but neither was built for a salesperson to search under time pressure. So the question routed through Product and Engineering instead, every time, turning a lookup into a ticket.
+A salesperson is talking to a customer, and the customer asks: does the product support this? The answer exists. The salesperson cannot get to it, so they ask Product and wait.
 
-## The bottleneck was retrieval, not information
+At HireEZ, Sales and Account Management needed answers like that often. The facts lived in two places: a master database of features, and a set of documents that Engineering keeps current with each release. Neither was built for someone to search in the middle of a conversation.
 
-The information Sales needed already existed, sitting in a structured database and a set of maintained docs — not undocumented, not tribal knowledge locked in someone's head. The bottleneck was that neither of those sources was queryable by the people who needed answers fastest, in the format they needed them in, at the moment a prospect or customer was asking. Every "does it support X" question became a Slack message to Product, which became a context-switch for someone who wasn't the actual source of truth either, just a faster router to it.
+So the question became a message to Product. Product was not the source either. It was a faster way to reach the source.
 
-## Building the surface Sales actually needed
+## The information was there
 
-The fix was a custom MCP server sitting on top of the internal integration dashboard, not a new wiki or a better search bar bolted onto an existing tool. It queries the master database and the markdown docs directly, and surfaces live feature-support answers natively inside Claude. That distinction matters: instead of asking Sales to learn a new internal tool, the answer showed up inside a tool they were already using to think through a deal or draft a customer response.
+It is easy to see a problem like this and decide to write more documentation. That would have added a third place to look. Nothing was missing. It was out of reach of the people who needed it first.
 
-## Why this was the right lever to pull
+That changes the job. You do not have to create an answer. You have to let more people ask for it.
 
-There were other ways to attack this problem — better internal search, a dedicated FAQ, a Slack bot with canned responses. Most of those would have added a new surface for someone to maintain and Sales to remember to check. An MCP server sidesteps that: it doesn't duplicate the data, it queries the systems Engineering already keeps current, which means the answers stay accurate without anyone taking on a second job updating a parallel source of truth.
+## Put the answer where the question is
 
-## The result
+I built an MCP server on top of the internal integration dashboard. MCP, the Model Context Protocol, is [an open standard for connecting AI applications to other systems](https://modelcontextprotocol.io/docs/getting-started/intro). The server queries the feature database and the documents, and the answer appears inside Claude.
 
-Turnaround on feature-support questions cut 93%, and Product and Engineering stopped being a bottleneck for GTM entirely for this category of question. The bigger shift goes beyond speed: a question that used to require a human router now resolves at the moment someone's actually having the conversation where it matters.
+Sales already used Claude to think through a deal or draft a reply. There was no new tool to learn.
+
+<figure class="post-fig">
+<canvas class="cover" data-cover="work-mcp-developer-surface-2" width="640" height="400" role="img" aria-label="A question travels through two people on the old route, and straight to the source on the new one"></canvas>
+<figcaption>The old route went through two people. The new one goes straight to the source.</figcaption>
+</figure>
+
+## What we did not build
+
+There were other options: better internal search, a list of common questions, a Slack bot with prepared replies. Most of them would have been one more thing for somebody to keep up to date, and one more place for Sales to remember.
+
+The server makes no second copy. It draws on the same source Engineering keeps current. When a document changes, the next answer can change with it.
+
+## What to watch
+
+A server like this is only as good as two things: the source, and the model's reading of it. If a document is out of date, the answer will be wrong and will still sound sure.
+
+So any team building one has questions to settle first. Who may see which data? Does the answer say where it came from? What does it say when it finds nothing?
+
+## What changed
+
+Sales had to ask Product whether a feature existed. Now they can ask Claude, which reads the live source.
+
+Making a source easy to ask raises a harder question: what should it say when the source is empty?

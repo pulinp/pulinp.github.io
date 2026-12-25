@@ -1,31 +1,59 @@
 ---
-title: Running DoorDash through Aaron Walter's hierarchy of user needs
-dek: Functional, reliable, usable, pleasurable — how one delivery app clears all four bars
+title: Delight only works on top of the boring parts
+dek: DoorDash, Duolingo and GoodNotes, read with one framework: useful first, then reliable, then easy, then a pleasure.
 category: Design Diary · UX Teardown
-date: ISTM 680, Texas A&M
-hero: ../assets/images/article-3.png
+date: ISTM 680, Texas A&M, Fall 2023
 original_href: ../assets/documents/Design_Diary_Part_3.pdf
 original_label: Read the original design diary entry (PDF)
 ---
 
-My first DoorDash order was actually for someone else — sending a birthday cake to a friend back in the US while I was still in India. Once I started my master's at Texas A&M, it became a weekly habit. For this design diary entry, right as I was about to place an order, it occurred to me that DoorDash was a good candidate to walk through Aaron Walter's hierarchy of user needs — the idea that a product has to clear functional, reliable, usable, and pleasurable bars, roughly in that order, before it earns real loyalty.
+For a dollar or two, a DoorDash driver who is already coming to your door will take your FedEx or UPS package away with them. It surprised me, in a good way. It only works because the driver is reliable enough to be sent for dinner in the first place.
 
-## Level 1 — Functional
+Aaron Walter describes four things a product has to be, in order: functional, reliable, usable and pleasurable. For a design diary in my Human-Computer Interaction class, I used that order to read three apps I use for very different reasons.
 
-The core job is simple to state: let people order food from a wide range of restaurants for delivery or pickup, all from one place. DoorDash clears this cleanly. Having every nearby restaurant under one roof — rather than juggling five different restaurant apps — is the entire value proposition, and it delivers on it without friction.
+<figure class="post-fig">
+<canvas class="cover" data-cover="design-diary-doordash-2" width="640" height="400" role="img" aria-label="Four stacked layers with delight on top"></canvas>
+<figcaption>Four needs, stacked. Delight only stands because of what is under it.</figcaption>
+</figure>
 
-## Level 2 — Reliable
+## Does it do the job?
 
-Reliability shows up as accurate orders, on-time delivery, and payments that just work. DoorDash backs this with real-time order tracking, delivery time estimates, and a two-sided rating system for drivers and restaurants — all of which build a visible layer of trust on top of the transaction. I've had orders arrive late or with the wrong item; both times, DoorDash resolved it with a refund and the option to get the correct item redelivered. That recovery path is arguably more important to trust than never having a problem in the first place.
+All three pass quickly. DoorDash puts nearby restaurants in one place. Duolingo offers a real course with short lessons. GoodNotes holds handwriting, typing and images, and makes them searchable.
 
-## Level 3 — Usable
+The interesting differences start one level up.
 
-Usability here is about how little friction sits between "I'm hungry" and "food is on the way." Saved addresses, one-tap reorder, and photo-backed reviews and menu items all reduce the number of decisions and re-entries required. I tried the desktop site for this exercise specifically to compare, and it's not close — the mobile app is clearly the primary surface the product team optimizes for, and it shows.
+## Reliable means three different things
 
-## Level 4 — Pleasurable
+**On DoorDash, it means putting things right.** I have had an order arrive late and one with the wrong item. Both times I got a refund and the option of having the right item sent. A good repair can build more trust than an order where nothing went wrong.
 
-This is the level that's easiest to skip and hardest to fake. DoorDash gets there through personalized recommendations based on order history and loyalty perks, but the detail that actually surprised me into a moment of delight was the package handoff feature — for a dollar or two, a driver already headed your way will drop off a FedEx or UPS package alongside your food. It's a small feature, but it's the kind of thing that turns "this app works" into "this app thought about my day."
+**On Duolingo, it means judging you correctly.** The app brings back the words you missed, so you can check yourself against your own mistakes. If it praised you for things you did not know, the streak would mean nothing.
 
-## The takeaway
+<figure class="post-fig">
+<canvas class="cover" data-cover="design-diary-duolingo-2" width="640" height="400" role="img" aria-label="Words moving along a line; the missed ones loop back and return"></canvas>
+<figcaption>The words you missed come round again until they stick.</figcaption>
+</figure>
 
-What makes this framework useful is less DoorDash's score on all four levels — plenty of apps clear those bars — and more how the levels build on each other: reliability doesn't matter if the core function doesn't work, and no amount of delight covers for an app that's unreliable. DoorDash's package-handoff feature only lands as delightful *because* the functional and reliable layers underneath it are already solid.
+**On GoodNotes, it means not losing anything.** Notes sync between my iPad, phone and laptop. They work offline, and older versions are kept. Class notes cannot be ordered again.
+
+<figure class="post-fig">
+<canvas class="cover" data-cover="design-diary-goodnotes-2" width="640" height="400" role="img" aria-label="Handwriting on a tablet appears on a phone and a laptop"></canvas>
+<figcaption>Written once on the tablet, there on the phone and the laptop.</figcaption>
+</figure>
+
+## Easy is about where you start
+
+DoorDash saves your address and lets you reorder in one tap. Duolingo lets you choose your starting level, because a beginner and someone brushing up need different first lessons. GoodNotes gives you notebooks, tags and search, so that a note can be found again.
+
+Each one removes a step that a returning user should not have to repeat.
+
+## Then the fun part
+
+On Duolingo it is the small celebration at the end of a lesson, with a buzz from the phone. On DoorDash it was the package pickup. On GoodNotes it is the pencil: writing feels natural enough for real notes.
+
+## What wins a user is not what keeps one
+
+The pencil is why I installed GoodNotes. What makes it worth keeping is quieter: sync that does not lose notes, and search that finds them. The part people talk about is the way in. The part nobody mentions is the reason to stay.
+
+Some products turn this order around, because a feeling is the whole point. The last entry is about one of them: [Headspace](post.html?p=design-diary-headspace).
+
+The original entries for the other two apps: [Duolingo (PDF)](../assets/documents/Design_Diary_Part_8.pdf) and [GoodNotes (PDF)](../assets/documents/Design_Diary_Part_9.pdf).

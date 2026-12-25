@@ -31,13 +31,13 @@ There's no linter or test runner configured. The verification pattern used throu
 
 ## Architecture: the redesign
 
-Multi-page static site. The header and footer markup is **repeated in every page** (no build step), so a menu or footer change must be made in all eleven page files. Each page sets `window.SITE_BASE` (`''` on the homepage, `'../'` elsewhere) in its `<head>`.
+Multi-page static site. The header and footer markup is **repeated in every page** (no build step), so a menu or footer change must be made in all eleven page files and `404.html`. Each page sets `window.SITE_BASE` (`''` on the homepage, `'../'` elsewhere) in its `<head>`.
 
 Every local script and stylesheet link carries `?v=...`. After changing any file in `assets/js/` or `assets/css/`, change that value in all eleven pages, or returning visitors keep the old copy (a stale `covers.js` shows as blank drawings).
 
 **Styles** (`assets/css/`)
-- `site.css` — design tokens on `:root` (light, system dark, and `data-theme="dark"`; keep the two dark blocks in sync) and all page styles. Fonts: Funnel Display (headings), Funnel Sans (body). Main breakpoints: 1020px (menu collapses) and 760px (single column).
-- `footer.css` — the footer, deliberately kept in its own older look (Fraunces, Archivo, IBM Plex Mono, Unbounded, orange ASCII hands). The owner wants that look kept, but aligned to the page's 1200px column (last block of the file).
+- `site.css` — design tokens on `:root` (light, system dark, and `data-theme="dark"`; keep the two dark blocks in sync) and all page styles. Fonts: Archivo at 125% width (headings; `expanded` in the `font` shorthand), Funnel Sans (body). Main breakpoints: 1020px (menu collapses) and 760px (single column).
+- `footer.css` — the footer, deliberately kept in its own older look (Fraunces, Archivo, IBM Plex Mono, Unbounded, orange ASCII hands). The owner wants that look kept. Four layers on the page's 1200px column: headline and links, hands, wordmark, status line.
 - `modes.css` — Machine and Chat views and the floating Human/Machine/Chat island, also kept in their original look with their own tokens (last block of the file). The owner asked for the original here too.
 
 **Scripts** (`assets/js/`, plain globals, not modules)
@@ -80,10 +80,14 @@ The front-matter parser (in `assets/js/post.js`) is hand-rolled, not a real YAML
 - Voice is first-person as Pulin, grounded only in the real source material (the linked PDFs in `assets/documents/`, or content fetched from the original Drive/Slides/Figma link) — never invented metrics or claims.
 - Every post ends by linking to the **actual original artifact**, once, via `original_href`/`original_label` — don't also re-link the same URL elsewhere in the body (this was a real bug fixed once already: don't reintroduce duplicate links to the same URL on one page).
 - If a project has multiple original artifacts (e.g. a written report + a Figma prototype), the primary `original_href` should be the fuller/canonical one (the report, the design file), with the secondary artifact linked once inline in the body — not the other way around.
-- New/renamed posts must be kept in sync in four places: the `work/posts/<slug>.md` file itself, the cards in `writing/index.html` and `art/index.html` (and the "46" counts on Home, Writing and the post template), the drawing in `assets/js/covers.js`, and the corresponding `arc-*`/`case-*` entry in the `KB` array in `assets/js/kb.js` (which also drives the Machine-mode whole-site index and the chat's grounding text).
-- `assets/documents/` holds the local PDFs referenced as original sources for some posts (Design Diary entries, a couple of case studies); `assets/images/` holds hero images, largely reused from the old `index.html`'s project gallery.
+- New/renamed posts must be kept in sync in four places: the `work/posts/<slug>.md` file itself, the cards in `writing/index.html` and `art/index.html` (no totals are typed by hand; the chapter goes in `data-cat`), the drawing in `assets/js/covers.js`, and the corresponding `arc-*`/`case-*` entry in the `KB` array in `assets/js/kb.js` (which also drives the Machine-mode whole-site index, the chat's grounding text and the "Next" link: entries are in reading order, chapter by chapter).
+- `assets/documents/` holds the local PDFs referenced as original sources for some posts (Design Diary entries, a couple of case studies); `assets/images/logos/companies.svg` holds the one-color company logos in the homepage row (one `<symbol>` each, colored by the text color); `assets/images/` holds hero images, largely reused from the old `index.html`'s project gallery.
+
+## Facts to keep consistent
+
+Name in print: Pulin P Prabhu, referred to by name and without a pronoun. Titles: Technical Program Manager III at HireEZ; Founding Product and Program Manager at VYBD.AI; Product Management Intern at Carrier. ICICI Lombard: IL TakeCare has 2M+ users and iPartner Pro 200K. Six merged articles stay as short pointers so old links work; they have no card.
 
 ## Other files
 
 - `animated-avatar.html` — a standalone, unrelated experiment; not linked from the main site.
-- `index.txt` — leftover placeholder copy from the original template scaffold; not used by any page.
+- `404.html` — the not-found page (`not_found_handling` in `wrangler.jsonc`). Its links start with `/`, because it can be served from any address. It repeats the header and footer too.

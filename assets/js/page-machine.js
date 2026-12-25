@@ -33,12 +33,12 @@
       if (el.hidden && !card && !el.hasAttribute('data-more')) return; // cards hidden by a filter still belong here
       if (card){
         var a = el.querySelector('h3 a'), sum = text(el.querySelector('.sum')), meta = text(el.querySelector('.meta'));
-        out.push('- ' + link(a) + (meta ? ' — ' + meta : '') + (sum ? '. ' + sum : ''));
+        out.push('- ' + link(a) + (meta ? ': ' + meta : '') + (sum ? '. ' + sum : ''));
         if (!el.nextElementSibling) out.push('');
         return;
       }
       if (el.classList.contains('tile')){
-        out.push('- ' + link(el, el.querySelector('b').textContent) + ' — ' + text(el.querySelector('span')));
+        out.push('- ' + link(el, el.querySelector('b').textContent) + ': ' + text(el.querySelector('span')));
         if (!el.nextElementSibling) out.push('');
         return;
       }
@@ -46,7 +46,7 @@
       if (el.classList.contains('rows')){
         Array.prototype.forEach.call(el.children, function(li){
           var when = text(li.querySelector('.when')), go = li.querySelector('.go a'), det = li.querySelector('.det');
-          add('### ' + text(li.querySelector('h3')) + (when ? ' — ' + when : ''));
+          add('### ' + text(li.querySelector('h3')) + (when ? ' (' + when + ')' : ''));
           if (det){ var ul = det.querySelector('ul'); ul ? list(ul) : add(inline(det)); }
           if (go) add(link(go));
         });
@@ -62,7 +62,7 @@
         case 'A': add(link(el)); return;
         case 'DL': add(Array.prototype.map.call(el.children, function(d){ return '- **' + text(d.querySelector('dt')) + '** ' + text(d.querySelector('dd')); }).join('\n')); return;
         case 'BLOCKQUOTE': add('> ' + text(el)); return;
-        case 'FIGCAPTION': add('— ' + Array.prototype.map.call(el.childNodes, function(n){ return clean(n.textContent); }).filter(Boolean).join(', ')); return;
+        case 'FIGCAPTION': add('By ' + Array.prototype.map.call(el.childNodes, function(n){ return clean(n.textContent); }).filter(Boolean).join(', ')); return;
         case 'FORM': // contact/form.html: the questions it asks, and where to write instead
           add('## Fields');
           add(Array.prototype.map.call(el.querySelectorAll('.field'), function(f){
@@ -77,7 +77,7 @@
       Array.prototype.forEach.call(el.children, walk);
     }
     walk(main);
-    out.push('---', '', 'The whole site as one document: Machine view on ' + mdLink('the homepage', SITE) + '.');
+    out.push('---', '', 'For the whole site in one document, open the plain text version of ' + mdLink('the home page', SITE) + '.');
     return out.join('\n');
   }
   doc.innerHTML = renderRawMarkdownToHTML(build());

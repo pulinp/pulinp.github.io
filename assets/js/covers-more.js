@@ -22,25 +22,22 @@ window.Covers.extend(function (h) {
   }
 
   // ======== Selected case studies
-  // The old route went through two people. The new one goes straight to the source, 14 trips to one.
+  // The old route went through two people. The new one goes straight to the source.
   A['work-mcp-developer-surface'] = [10, function (p, c, C) {
-    var old = [[90, 230], [90, 90], [230, 90], [410, 90], [550, 90], [550, 230]], q = at(old, p), t = (p * 14) % 1, u = t < .5 ? ease(t * 2) : ease(2 - t * 2);
+    var old = [[90, 230], [90, 90], [230, 90], [410, 90], [550, 90], [550, 230]], q = at(old, p), t = (p * 6) % 1, u = t < .5 ? ease(t * 2) : ease(2 - t * 2);
     dashed(c, [6, 8], function () { line(old, C.faint, 2); });
     line([[90, 262], [550, 262]], C.accent, 3);
     [230, 410].forEach(function (x) { rect(x - 32, 58, 64, 64, C.paper, C.ink, 32, 2); dot(x, 81, 9); c.fillStyle = C.ink; c.beginPath(); c.arc(x, 112, 17, PI, TAU); c.fill(); });
     dot(90, 248, 24); [0, 1, 2].forEach(function (i) { rect(516, 214 + i * 25, 68, 20, C.ink, C.paper, 6, 2); });
     dot(q[0], q[1], 9, C.faint); dot(lerp(122, 508, u), 262, 10, C.accent);
-    for (var i = 0; i < 14; i++) rect(166 + i * 23, 330, 14, 14, i < p * 14 ? C.accent : C.line, null, 3);
   }];
-  // One agent fails. The others keep the research moving while it is fixed.
+  // Two agents, one after the other. A gap in the report stays empty and gets a label.
   A['work-ai-agent-marketplace'] = [9, function (p, c, C) {
-    var bad = p > .22 && p < .7;
-    for (var i = 0; i < 5; i++) {
-      var y = 64 + i * 68, out = i === 2 && bad; line([[70, y], [570, y]], C.line, 2);
-      for (var k = 0; k < 6; k++) { var u = (p * 3 + k / 6 + i * .13) % 1, x = 70 + u * 500; if (out && x > 290 && x < 580) continue; dot(x, y, 5.5, x > 320 ? C.ink : C.faint); }
-      if (out) { rect(290, y - 24, 60, 48, C.paper, null, 9); dashed(c, [7, 6], function () { rect(290, y - 24, 60, 48, null, C.accent, 9, 3); }); line([[310, y - 9], [330, y + 9]], C.accent, 3); line([[330, y - 9], [310, y + 9]], C.accent, 3); }
-      else rect(290, y - 24, 60, 48, i === 2 ? C.accent : C.ink, null, 9);
-    }
+    var a = up(p, .05, .3), b = up(p, .3, .55), g = up(p, .68, .78);
+    line([[90, 110], [550, 110]], C.line, 2); line([[90, 110], [90 + 460 * (a + b) / 2, 110]], C.ink, 3);
+    [[230, a], [410, b]].forEach(function (q) { rect(q[0] - 36, 74, 72, 72, q[1] > .9 ? C.ink : C.paper, C.ink, 12, 2.5); });
+    dot(90, 110, 9); dot(90 + 460 * (a + b) / 2, 110, 8, C.accent);
+    for (var i = 0; i < 8; i++) { var x = 110 + (i % 4) * 110, y = 200 + floor(i / 4) * 74, u = clamp((i < 4 ? a : b) * 4 - i % 4); if (i === 6) { dashed(c, [7, 6], function () { rect(x, y, 90, 54, null, g > .5 ? C.accent : C.line, 7, 3); }); if (g > 0) fade(g, function () { rect(x + 20, y + 23, 50, 8, C.accent, null, 4); }); } else { rect(x, y, 90, 54, null, C.line, 7, 1.5); rect(x, y, 90 * u, 54, C.ink, null, 7); } }
   }];
   // Four releases. Each has to pass its check before the next step appears.
   A['work-icici-zero-to-one'] = [10, function (p, c, C) {
@@ -291,10 +288,10 @@ window.Covers.extend(function (h) {
     for (i = 0; i < 6; i++) { var g = 26 + 62 * clamp((go - .75) * 4), x = 452 + i * 27; line([[x, 250], [x, 250 - g]], C.ink, 3); c.fillStyle = C.ink; [-1, 1].forEach(function (s) { [.55, .85].forEach(function (z) { c.beginPath(); c.ellipse(x + s * Math.min(g * .13, 6), 250 - g * z, Math.min(g * .17, 7.5), Math.min(g * .08, 4), -s * .7, 0, TAU); c.fill(); }); }); }
     if (go > 0 && go < 1) dot(lerp(180, 450, go), 236, 11, C.ink);
   }];
-  // Money moved, yet both balances read zero before and after. That is the red flag.
+  // Money arrives, yet the receiving account still reads zero. That is the red flag.
   A['financial-fraud-ml'] = [8, function (p, c, C) {
     var u = seg(p, .1, .55), f = up(p, .58, .66);
-    [120, 520].forEach(function (x) { line([[x - 58, 130], [x - 58, 300], [x + 58, 300], [x + 58, 130]], C.ink, 4); dashed(c, [6, 7], function () { line([[x - 50, 285], [x + 50, 285]], C.faint, 2); }); c.strokeStyle = f > .5 ? C.accent : C.ink; c.lineWidth = 6; c.beginPath(); c.ellipse(x, 215, 20, 30, 0, 0, TAU); c.stroke(); });
+    [120, 520].forEach(function (x, n) { line([[x - 58, 130], [x - 58, 300], [x + 58, 300], [x + 58, 130]], C.ink, 4); if (!n) { var h = lerp(140, 70, u * (1 - seg(p, .92, 1))); rect(x - 50, 296 - h, 100, h, C.ink, null, 4); return; } dashed(c, [6, 7], function () { line([[x - 50, 285], [x + 50, 285]], C.faint, 2); }); c.strokeStyle = f > .5 ? C.accent : C.ink; c.lineWidth = 6; c.beginPath(); c.ellipse(x, 215, 20, 30, 0, 0, TAU); c.stroke(); });
     var g = curve(function (t) { return [120 + t * 400, 105 - sin(t * PI) * 48]; }, 0, 1, 40); dashed(c, [7, 8], function () { line(g, C.line, 2.5); });
     for (var i = 0; i < 5; i++) { var v = clamp(u * 1.5 - i * .1), q = at(g, v); if (v > 0 && v < 1) dot(q[0], q[1], 17 - i * 2, C.ink); }
     if (f > 0) fade(f, function () { turn(c, 320, 235, 0, function () { c.fillStyle = C.accent; c.beginPath(); c.moveTo(0, -58); c.lineTo(62, 48); c.lineTo(-62, 48); c.closePath(); c.fill(); rect(-5, -22, 10, 38, C.ink, null, 4); dot(0, 32, 6.5); }); });

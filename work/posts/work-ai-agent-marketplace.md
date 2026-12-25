@@ -1,31 +1,52 @@
 ---
-title: Building the infrastructure team a founding PM doesn't have
-dek: How multi-agent architecture compressed a 6-month research cycle into 8 weeks, with no dedicated infra team
+title: At a startup, decide early what the software should not do yet
+dek: What we automated, what we left to a person, and what a product team has to decide early.
 category: Selected Work · AI · Agent Systems
-date: VYBD.AI (formerly BulkMagic), Founding Product Manager
-back: ../index-new.html#work
-original_href: mailto:pulinpprabhu@gmail.com?subject=Walkthrough%3A%20AI%20agent%20marketplace
+date: VYBD.AI (formerly BulkMagic), 2025 to 2026
+original_href: mailto:pulinpprabhu@gmail.com?subject=Walkthrough%3A%20VYBD%20platform
 original_label: Ask for a walkthrough
 ---
 
-As founding product manager at VYBD.AI — then still called BulkMagic — the job was building the process, and the systems underneath it, at the same time, not improving one that already existed, and without a dedicated infrastructure team to hand the hard engineering problems to. Market research that should have taken weeks was taking months, done by hand. Seller operations — onboarding, compliance, logistics — were manual at a scale where manual was already the ceiling.
+A startup can always think of one more thing to automate. The harder question is what to leave to a person, what to leave blank and what to leave for later.
 
-## Three problems that looked separate and weren't
+I was Founding Product and Program Manager at VYBD.AI, which used to be called BulkMagic. Founders were collecting market data, competitor prices and location clues by hand. Supplier onboarding ran on email and took three to four weeks.
 
-Slow research, manual seller operations, and a lack of infrastructure are the same problem at different layers, not three unrelated ones. Research was slow because there was no system doing the first pass automatically. Seller operations were manual because there was no platform coordinating supplier onboarding, KYC, and shipment tracking as one flow instead of three disconnected manual steps. And neither of those could get built by "hiring more people," because there was no infra team to hire into — the systems had to be architected, not staffed around.
+Engineers built the agents. I led product and program work on the research agent, wrote the requirements for matching suppliers to warehouses, and shared ownership of platform and integration with a colleague.
 
-## The AI Market Research Agent
+<dl class="stats">
+<div><dt>8 weeks</dt><dd>for a market decision, down from 6 months</dd></div>
+<div><dt>85%</dt><dd>accuracy from the research agent</dd></div>
+<div><dt>60%</dt><dd>less time to onboard a vendor</dd></div>
+<div><dt>40%</dt><dd>fewer manual gaps in seller operations</dd></div>
+</dl>
 
-Rather than a single monolithic tool, this was built as a multi-agent architecture — discrete agents handling different parts of the research pipeline, orchestrated together rather than one model trying to do everything at once. That architectural choice is what let the system hit 85% accuracy while still compressing the decision timeline from 6 months down to 8 weeks: breaking research into agent-sized subtasks made each piece verifiable and improvable on its own, instead of debugging one large opaque process.
+## Leave a blank
 
-## The micro-warehousing platform
+The research agent took a brand, a niche, a price range and a place, and returned a market report. The team split the work between two agents. One covered the market. The other covered competitors and launch cities.
 
-On the operations side, the fix was orchestrating supplier onboarding, KYC, and shipment tracking as a connected platform rather than three separate manual workflows handed off between people. That connection is what actually moved the needle — vendor onboarding time dropped 60% not because any single step got faster in isolation, but because the handoffs between steps stopped being the bottleneck.
+The split let the team replace one part at a time. Competitor and city results began as fixed samples, and live versions replaced them.
 
-## Governing the roadmap, not just building one feature
+The best page in the specification says what to do when a number cannot be found: leave it out, and say so.
 
-Beyond the two flagship systems, the role included governing the AI roadmap for catalog automation and connected agent workflows more broadly — the ongoing work of deciding which manual seller process got automated next, and in what order, given a small team and a long list of candidates. That prioritization work cut manual operational gaps 40% across seller processes, which is really a measure of how well the roadmap sequencing held up under real constraints, not just how good any one agent was.
+<figure class="post-fig">
+<canvas class="cover" data-cover="work-ai-agent-marketplace-2" width="640" height="400" role="img" aria-label="Two research agents in a row; the second has one missing box, marked as unavailable"></canvas>
+<figcaption>Two agents, one after the other. A gap is labeled, so the reader can see it.</figcaption>
+</figure>
 
-## The founding-PM lesson underneath all of it
+## Leave it to a person
 
-Without a dedicated infra team, every architectural decision was also a product decision — there was no engineering org to absorb a bad choice quietly. Multi-agent architecture won out over a single large system specifically because it degrades gracefully: one agent underperforming doesn't take down the whole research pipeline, it's a discrete piece you can isolate and fix. That's the kind of decision a founding PM has to get right when there's no one downstream to catch the mistake, not just good systems design.
+A later platform design sorted every agent action into one of three levels. Some the agent could do alone. Some a person reviewed afterwards. Some waited for a yes.
+
+## Leave it for the next phase
+
+The supplier platform connected onboarding, document review and shipment tracking. A person would still review each document, and in the first release a person would also match each supplier to a warehouse. The target was a working supplier within 72 hours of approval.
+
+## Stop retrying
+
+By August 2025 the cloud team was overloaded, so adding a system meant choosing between systems. When the referral program could not move, the team stopped retrying and prepared the work that could start later.
+
+## Write the rule down early
+
+Splitting the research made failures easier to locate. It did not make every failure harmless. The specification let a run continue without city rankings, and told it to stop if there was no trusted source for the market data.
+
+Someone has to write that kind of line down before the demo looks good.

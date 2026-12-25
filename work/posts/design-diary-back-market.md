@@ -1,31 +1,57 @@
 ---
-title: Back Market borrows its playbook from fast fashion — for refurbished electronics
-dek: A memory-and-recall teardown of the app that sells trust as much as it sells hardware
+title: Fair, good, excellent: how three shopping apps remember for you
+dek: Back Market, SHEIN and Myntra, read for one thing: how much each app asks you to hold in your head.
 category: Design Diary · UX Teardown
-date: ISTM 680, Texas A&M
-hero: ../assets/images/article-7.png
+date: ISTM 680, Texas A&M, Fall 2023
 original_href: ../assets/documents/Design_Diary_Part_7.pdf
 original_label: Read the original design diary entry (PDF)
 ---
 
-I needed a Windows laptop for grad school not long after moving to the US, and Back Market — a marketplace for certified-refurbished electronics — turned up exactly the deal I was looking for. I've used it since on both mobile and desktop, with a consistent design language across both. For this design diary entry, I applied the same memory-and-recall lens I'd used on SHEIN and Myntra, since Back Market's core interaction — comparing used products you can't physically inspect — puts unusual pressure on how well the interface supports recall and trust.
+Two used laptops cost about the same. One has a longer description. Which is in better condition? Without a common scale, you have to read everything and remember it.
 
-## Placeholders for seamless interaction
+I needed a Windows laptop for graduate school and found one on Back Market, which sells refurbished electronics. It became an entry in the design diary I kept for a Human-Computer Interaction class, next to two fashion apps I knew well: SHEIN and Myntra. I asked the same thing of all three: how much do they make you remember?
 
-Search bars, checkout, address and payment fields all use placeholder text as a guide rail rather than leaving fields blank and ambiguous. For a marketplace where the product itself carries more uncertainty than buying new, reducing uncertainty in the *interface* matters more than usual.
+## Three words do the comparing
 
-## Minimizing memory load
+Every listing on Back Market carries a grade: fair, good or excellent. The words mean the same thing everywhere in the app. You can compare two machines at a glance, without a paragraph of condition notes.
 
-Search history and a curated view of previously browsed items mean a comparison-shopping session — which, for refurbished electronics, can easily span multiple visits — doesn't require you to reconstruct where you left off. Deals surface proactively rather than needing to be tracked down, which matters for a price-sensitive buyer weighing several similar listings.
+<figure class="post-fig">
+<canvas class="cover" data-cover="design-diary-back-market-2" width="640" height="400" role="img" aria-label="Three phones graded fair, good and excellent"></canvas>
+<figcaption>Fair, good, excellent: three plain grades do the work of a paragraph.</figcaption>
+</figure>
 
-## Standard design patterns, plus one Back Market-specific pattern
+Much of the rest is borrowed from other shopping apps, and that is sensible. Back Market added a pattern of its own in the place where a new product and a used one differ: you cannot tell what you are getting.
 
-Login, product display, and information placement all lean on conventions from other e-commerce apps, minimizing the learning curve. But the pattern that stood out as specific to this product is the standardized condition grading — every listing is labeled Fair, Good, or Excellent, consistently, everywhere. It's a purpose-built signifier, more specific than a generic e-commerce pattern, that lets you compare two listings at a glance without reading a paragraph of condition notes.
+## Recognize, do not recall
 
-## Memory aid
+It is easier to recognize a thing than to remember it. All three apps use that.
 
-Password recovery is supported directly in-app or through customer support, and the same conceptual models and feedback patterns that support browsing also carry over to help with account recovery — nothing about the login flow feels like a dead end.
+SHEIN is the clearest case. Its search box suggests queries, so you never face a blank field. At login it completes your email address. You do not have to recall it, only spot it.
 
-## The takeaway
+<figure class="post-fig">
+<canvas class="cover" data-cover="design-diary-shein-2" width="640" height="400" role="img" aria-label="A search field offering suggestions as someone types"></canvas>
+<figcaption>You start to type, and it offers the rest.</figcaption>
+</figure>
 
-What makes Back Market interesting as a design case is how heavily and deliberately it borrows from fast-fashion e-commerce (the same placeholder and recall strategies I found in SHEIN), rather than inventing new patterns of its own. What it *did* build purpose-specific is the condition-grading system, because that's the one place where a generic pattern wouldn't have been enough — refurbished electronics carry a trust problem new products don't, and the interface had to solve for that specifically rather than assume familiarity would cover it.
+All three also keep your recent searches or the items you viewed. That matters most on Back Market, where choosing a laptop can take several visits. And when memory fails completely, each has a way back in through password recovery or support.
+
+## A year away is a good test
+
+I used Myntra often in India. About a year after moving to the US, I opened it again to send a gift home. It felt like a memory test.
+
+Navigation, product pages and checkout were where I had left them. One thing had changed: the home screen, dressed for whatever festival was on.
+
+<figure class="post-fig">
+<canvas class="cover" data-cover="design-diary-myntra-2" width="640" height="400" role="img" aria-label="An outline of the old app slides over the new one; only the banner differs"></canvas>
+<figcaption>The app I remembered, laid over the app today. Only the banner moved.</figcaption>
+</figure>
+
+I like that split. The part meant to be noticed can change every week. The parts people know by habit should stay still.
+
+## What a shopping app is asked to carry
+
+Between opening an app and paying, a shopper holds a lot: a size, a price, an item from yesterday, a password. Each of these patterns takes one thing off the list. Back Market took on the hardest one, which is how good a used thing is.
+
+Saving people effort is one layer. The next entry looks at what has to be in place before an app can be a pleasure: [DoorDash, Duolingo and GoodNotes](post.html?p=design-diary-doordash).
+
+The original entries for the other two apps: [SHEIN (PDF)](../assets/documents/Design_Diary_Part_2.pdf) and [Myntra (PDF)](../assets/documents/Design_Diary_Part_5.pdf).

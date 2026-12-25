@@ -7,24 +7,22 @@
     { title:'Home', slug:'/home', target:'' },
     { title:'Work', slug:'/work', target:'work/' },
     { title:'Speaking', slug:'/speaking', target:'speaking/' },
-    { title:'Judging', slug:'/judging', target:'judging/' },
     { title:'Leadership', slug:'/leadership', target:'leadership/' },
     { title:'Writing', slug:'/writing', target:'writing/' },
     { title:'Art', slug:'/art', target:'art/' },
     { title:'About', slug:'/about', target:'about/' },
     { title:'Contact', slug:'/contact', target:'contact/' }
   ];
-  var ASK_COMMAND = { title:'Ask a question', slug:'/ask', meta:'ACTION', run:function(){ setMode('chat'); } };
+  var ASK_COMMAND = { title:'Ask a question', slug:'/ask', meta:'Action', run:function(){ setMode('chat'); } };
   var COMMANDS = [
     ASK_COMMAND,
-    { title:'Switch to Machine view', slug:'/machine', meta:'ACTION', run:function(){ setMode('machine'); } },
-    { title:'Switch to Human view', slug:'/human', meta:'ACTION', run:function(){ setMode('site'); } },
-    { title:'Download résumé', slug:'/resume', meta:'ACTION', run:function(){ window.open('https://drive.google.com/file/d/13S4RebOj6an3I0DSTXd2G1W-MsrJAPIr/view?usp=sharing','_blank','noopener'); } },
-    { title:'Email pulinpprabhu@gmail.com', slug:'/email', meta:'ACTION', run:function(){ window.location.href = 'mailto:pulinpprabhu@gmail.com'; } },
-    { title:'Open LinkedIn', slug:'/linkedin', meta:'ACTION', run:function(){ window.open('https://www.linkedin.com/in/pulinprabhu/','_blank','noopener'); } }
+    { title:'Show this page as plain text', slug:'/machine', meta:'Action', run:function(){ setMode('machine'); } },
+    { title:'Show the normal page', slug:'/human', meta:'Action', run:function(){ setMode('site'); } },
+    { title:'Email pulinpprabhu@gmail.com', slug:'/email', meta:'Action', run:function(){ window.location.href = 'mailto:pulinpprabhu@gmail.com'; } },
+    { title:'Open LinkedIn', slug:'/linkedin', meta:'Action', run:function(){ window.open('https://www.linkedin.com/in/pulinprabhu/','_blank','noopener'); } }
   ];
   // sectionForEntry(e) comes from kb.js (shared with the chat widget's citation chips)
-  var CMDK_INDEX = NAV_SECTIONS.map(function(n){ return { type:'nav', title:n.title, slug:n.slug, meta:'PAGE', target:n.target }; })
+  var CMDK_INDEX = NAV_SECTIONS.map(function(n){ return { type:'nav', title:n.title, slug:n.slug, meta:'Page', target:n.target }; })
     .concat(KB.map(function(e){ return { type:'kb', title:e.title, slug:'', meta:e.tag || e.type, entry:e }; }))
     .concat(COMMANDS.map(function(c){ return { type:'cmd', title:c.title, slug:c.slug, meta:c.meta, run:c.run }; }));
 
@@ -44,15 +42,15 @@
     var list;
     if (!q){
       list = [{ type:'cmd', title:ASK_COMMAND.title, slug:ASK_COMMAND.slug, meta:ASK_COMMAND.meta, run:ASK_COMMAND.run }]
-        .concat(NAV_SECTIONS.map(function(n){ return { type:'nav', title:n.title, slug:n.slug, meta:'PAGE', target:n.target }; }));
+        .concat(NAV_SECTIONS.map(function(n){ return { type:'nav', title:n.title, slug:n.slug, meta:'Page', target:n.target }; }));
     } else {
       list = CMDK_INDEX.filter(function(it){ return cmdkMatch(it, q); }).slice(0, 30);
-      list.push({ type:'ask', title:'Ask Claude: “' + q.trim() + '”', slug:'/ask', meta:'ASK', query:q.trim() });
+      list.push({ type:'ask', title:'Ask the chat: “' + q.trim() + '”', slug:'/ask', meta:'Ask', query:q.trim() });
     }
     cmdkItems = list;
     cmdkActive = 0;
     if (!list.length){
-      cmdkResults.innerHTML = '<div class="cmdk-empty">No matches — try a different term.</div>';
+      cmdkResults.innerHTML = '<div class="cmdk-empty">Nothing found. Try a company or a topic.</div>';
       return;
     }
     cmdkResults.innerHTML = list.map(function(it, i){

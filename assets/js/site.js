@@ -46,7 +46,7 @@
   function paintStill(){
     var s = root.hasAttribute('data-still');
     stillBtn.innerHTML = s ? PLAY : PAUSE;
-    stillBtn.setAttribute('aria-label', s ? 'Play motion' : 'Pause motion');
+    stillBtn.setAttribute('aria-label', s ? 'Play the drawings' : 'Pause the drawings');
   }
   stillBtn.addEventListener('click', function(){
     var s = !root.hasAttribute('data-still');
@@ -70,13 +70,35 @@
     mode = e.detail.mode; window.scrollTo(0, 0);
   });
 
-  // ---- Home figure
-  $$('.stage-tabs button').forEach(function(b, i, all){
-    b.addEventListener('click', function(){
-      all.forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+  // ---- Home figure: the layers take turns, one full run of the signal each (6s, as .sig
+  // in site.css). Waits while motion is paused, the figure is out of view, or someone is
+  // pointing at it or tabbing through it. A click holds that layer for 5s.
+  // The bar under the current layer fills as its time runs out.
+  var fig = $('.fig'), tabs = $$('.stage-tabs button');
+  if (fig && tabs.length){
+    var TURN = 6000, STEP = 250, HOLD = 5000, total = TURN, left = TURN, layer = 0;
+    var calm = matchMedia('(prefers-reduced-motion: reduce)'), mouse = matchMedia('(hover: hover)');
+    var bar = $('.stage-tabs');
+    var fill = function(n){ bar.style.setProperty('--fill', n); };
+    var showLayer = function(i, time){
+      layer = i; total = left = time; fill(0);
+      tabs.forEach(function(o, n){ o.setAttribute('aria-pressed', n === i ? 'true' : 'false'); });
       $$('[data-stage]').forEach(function(el){ el.hidden = +el.dataset.stage !== i; });
+    };
+    tabs.forEach(function(b, i){
+      b.addEventListener('click', function(){ showLayer(i, HOLD); });
     });
-  });
+    fill(0);
+    setInterval(function(){
+      if (document.hidden || calm.matches || root.hasAttribute('data-still')) return;
+      var r = fig.getBoundingClientRect();
+      if (!r.height || r.bottom < 0 || r.top > innerHeight) return;
+      if ((mouse.matches && fig.matches(':hover')) || $(':focus-visible', fig)) return;
+      left -= STEP;
+      if (left <= 0) showLayer((layer + 1) % tabs.length, TURN);
+      else fill(1 - (left - STEP) / total);   // one step ahead: the bar takes a step to get there
+    }, STEP);
+  }
 
   // ---- Writing filters
   var list = $('#archiveList');
@@ -85,12 +107,12 @@
     var pick = '', open = false, FIRST = 9;
     var filter = function(){
       var t = q.value.trim().toLowerCase();
-      var hit = cards.filter(function(c){ return (!pick || c.dataset.cat === pick) && (!t || c.textContent.toLowerCase().indexOf(t) > -1); });
+      var hit = cards.filter(function(c){ return (!pick || c.dataset.cat.split('|').indexOf(pick) > -1) && (!t || c.textContent.toLowerCase().indexOf(t) > -1); });
       var cut = !open && !pick && !t && hit.length > FIRST;
       cards.forEach(function(c){ c.hidden = true; });
       (cut ? hit.slice(0, FIRST) : hit).forEach(function(c){ c.hidden = false; });
       all.hidden = !cut; $('#noHit').hidden = hit.length > 0;
-      $('#count').textContent = cut ? FIRST + ' of ' + cards.length + ' shown' : hit.length + ' of ' + cards.length;
+      $('#count').textContent = cut ? 'Showing ' + FIRST + ' of ' + cards.length : hit.length === 1 ? '1 piece' : hit.length + ' pieces';
     };
     chips.forEach(function(c){ c.addEventListener('click', function(){
       pick = c.dataset.cat; chips.forEach(function(o){ o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); }); filter();
@@ -99,17 +121,24 @@
     all.addEventListener('click', function(){
       open = true; filter(); $('a', cards[FIRST]).focus({ preventScroll:true });
     });
+    $$('[data-chapter]').forEach(function(a){ a.addEventListener('click', function(e){
+      e.preventDefault(); q.value = '';
+      chips.filter(function(c){ return c.dataset.cat === a.dataset.chapter; })[0].click();
+      $('#archive').scrollIntoView({ block:'start' });
+    }); });
     var type = new URLSearchParams(location.search).get('type');
     var wanted = type && chips.filter(function(c){ return c.dataset.cat.toLowerCase() === type.toLowerCase(); })[0];
     wanted ? wanted.click() : filter();
   }
 
-  // ---- copy bio
-  var copy = $('#copyBio');
-  if (copy) copy.addEventListener('click', function(){
-    navigator.clipboard.writeText($('#bio').textContent.trim()).then(
-      function(){ copy.textContent = 'Copied'; }, function(){ copy.textContent = 'Select the text to copy it'; });
-    setTimeout(function(){ copy.textContent = 'Copy short bio'; }, 2500);
+  // ---- copy a bio
+  $$('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var text = $$('p', $('#' + b.dataset.copy)).map(function(p){ return p.textContent.trim(); }).join('\n\n');
+      navigator.clipboard.writeText(text).then(
+        function(){ b.textContent = 'Copied'; }, function(){ b.textContent = 'Your browser blocked the copy. Select the text instead.'; });
+      setTimeout(function(){ b.textContent = b.dataset.label; }, 2500);
+    });
   });
 
   // ---- talks and judging, from events.js. Entries with a [PLACEHOLDER] left in them are
@@ -166,24 +195,25 @@
   fill(talks, 'upcoming', $('#talksUpcoming')); fill(talks, 'past', $('#talksPast'));
   fill(judging, 'upcoming', $('#judgingUpcoming')); fill(judging, 'past', $('#judgingPast'));
   if ($('#talksHead') && next(talks)){
-    $('#talksHead').textContent = 'Upcoming and past talks.';
+    $('#talksHead').textContent = 'Next talk, and talks so far';
     $('#talksPastLabel').hidden = false;
   }
   if ($('#panels')) $('#panels').hidden = !judging.length;
   if (judging.length){
-    if ($('#judgingMore')) $('#judgingMore').textContent = 'Panels and what I look for';
+    if ($('#judgingMore')) $('#judgingMore').textContent = 'Where I have judged, and what I ask';
     $$('[data-judging-link]').forEach(function(a){ a.hidden = false; });
   }
-  if (pictures(EV.headshots, $('#headshots'), '4 / 5', 'Portrait of Pulin Prabhu')){
-    $('#kitBox').classList.add('split'); $('#kitHead').textContent = 'Bio and headshots.'; $('#kitLink').textContent = 'Media kit';
+  if (pictures(EV.headshots, $('#headshots'), '4 / 5', 'Portrait of Pulin P Prabhu')){
+    $('#kitBox').classList.add('split'); $('#kitHead').textContent = 'Three bios and headshots'; $('#kitLink').textContent = 'Get a bio and photos';
   }
-  pictures(EV.judgingPhotos, $('#judgingPhotos'), '4 / 3', 'Pulin Prabhu at a judging event');
+  pictures(EV.judgingPhotos, $('#judgingPhotos'), '4 / 3', 'Pulin P Prabhu at a judging event');
   if (w && $('#webinar') && show([w.title, w.host, w.date, w.about].join(' '))){
     put($('#webinarTitle'), w.title);
     put($('#webinarAbout'), w.host + ', ' + w.date + '. ' + w.about);
     (w.points || []).forEach(function(t){ $('#webinarPoints').append(el('li', '', t)); });
-    if (show(w.recording)) $('#webinarLinks').append(link('Recording', w.recording, 'btn'));
-    if (show(w.slides)) $('#webinarLinks').append(link('Slides', w.slides, 'btn'));
+    if (w.article) $('#webinarLinks').append(link('Read the written version', w.article, 'btn hot'));
+    if (show(w.recording)) $('#webinarLinks').append(link('Watch the recording', w.recording, 'btn'));
+    if (show(w.slides)) $('#webinarLinks').append(link('See the slides', w.slides, 'btn'));
     $('#webinar').hidden = false;
   }
 

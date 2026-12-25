@@ -1,27 +1,41 @@
 ---
-title: Launching one insurance app for a company that had never had one
-dek: 500K+ users in six months, without risking trust on a product handling live policies and claims
-category: Selected Work · Zero-to-One · Fintech
-date: ICICI Lombard, Technical Product Manager
-back: ../index-new.html#work
-original_href: https://drive.google.com/file/d/13S4RebOj6an3I0DSTXd2G1W-MsrJAPIr/view?usp=sharing
-original_label: View résumé detail
+title: Building insurance apps that had to handle live policies
+dek: What to fix first, and what to leave until later, when an app touches money and coverage.
+category: Selected Work · Insurance · Mobile App
+date: ICICI Lombard, 2021 to 2022
+original_href: https://apps.apple.com/in/app/iltakecare-insurance-app/id1462026635
+original_label: IL TakeCare on the App Store
 ---
 
-Before this project, ICICI Lombard's health, motor, and travel insurance products each lived in their own disconnected legacy flow — separate systems, separate experiences, no single place a customer could manage everything they held with the company. The brief was to unify all of it into one cross-platform digital app. The constraint that made this hard was risk, not technical ambition: this product would handle live policies and active claims for real customers, so there was no room to treat it like a typical consumer app launch where you ship fast and iterate on trust later.
+If a shopping app breaks, someone waits a day for shoes. If an insurance app breaks, someone may not know whether they are covered. That changes what "good enough to launch" means.
 
-## Rebuilding payment before rebuilding anything else
+ICICI Lombard is a general insurance company in India. It already had several apps when I arrived. Motor and health policies ran on separate sales systems, and the company wanted to bring them together on a phone.
 
-The first structural fix was the payment gateway — moving from a fragmented setup into one centralized, policy-linked system with automated reconciliation. This was foundational plumbing, not a visible feature. But it's also where a fintech product either earns or loses trust fastest, because payment failures and reconciliation errors are the failure mode customers actually notice and remember. Getting this right first cut issuance time 40% and transaction failures 18% — both of which mattered less as standalone metrics and more as the precondition for everything built on top of them being trustworthy.
+I worked on two apps. IL TakeCare is for customers, and has more than 2 million users. [iPartner Pro](https://apps.apple.com/in/app/ipartner-pro/id1589043830), now listed as IL Nysa, is for the agents who sell the policies, and has 200,000.
 
-## Shipping features in phases instead of one big launch
+## Where I started
 
-Rather than a single all-at-once rollout, go-to-market was phased per feature — each capability released, measured, and validated before the next one shipped. For a product touching active insurance policies, that phasing was the actual risk-management strategy: a big-bang launch across health, motor, and travel simultaneously would have made it much harder to isolate what was working and what wasn't, or to contain a problem if one showed up.
+I joined in February 2021 as a technology intern, and I was a developer first. My first project was an internal portal.
 
-## Testing before assuming
+Then I moved to the app team and worked on some of its first screens: sign-up, login and the dashboard. By June 2021 those parts existed and the rest was still being built. I stayed with the company full time from that August until July 2022.
 
-Digital insurance cards and push notifications didn't ship on the assumption that customers would want them — they went through behavior-based A/B testing first. That discipline is easy to skip when you're the incumbent with a captive customer base, but it's exactly the muscle that keeps a zero-to-one launch honest: the fact that ICICI Lombard already had millions of policyholders didn't mean every new feature idea was automatically going to land the way it did on a whiteboard. That testing work added $100K+ in quarterly revenue on its own, and the GTM for three new features built on the same phased, tested approach lifted customer adoption 30% and NPS by 3 points.
+## What makes it hard
 
-## The result
+A new consumer app can launch rough and improve in public. An app that sells insurance has less room. A policy is a contract. A payment has to match a policy, and a policy has to be there on the day somebody needs it.
 
-500K+ users onboarded in six months, policy conversion up 22% — an estimated $4.2M+ in new premium revenue — on a product that never had the luxury of "we'll fix it in the next release" for the parts that touched money or coverage. The headline number is the user count, but the harder achievement was getting there without a payment failure or a trust incident along the way, on a product where either one would have cost far more than a slow launch ever could.
+So the first questions are plain ones. Did the money arrive? Is the policy active? Can the customer prove it? None of these makes a good launch slide. Each one can lose a customer for good.
+
+## Release it in steps
+
+With a product like this, I would defend releasing one part at a time. Launch everything on one day and a fault can sit anywhere. Launch one part, check it, and then the next, and you know where to look. A problem also reaches fewer people.
+
+<figure class="post-fig">
+<canvas class="cover" data-cover="work-icici-zero-to-one-2" width="640" height="400" role="img" aria-label="Four steps going up, each appearing only after the one before it is checked"></canvas>
+<figcaption>Each release has to pass its check before the next one appears.</figcaption>
+</figure>
+
+The cost is patience. A stepped release looks slower from outside, and someone always wants the whole thing at once.
+
+## The order I would keep
+
+Money first, proof of coverage second, new things to sell after that.

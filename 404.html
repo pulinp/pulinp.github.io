@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Before first paint: saved theme and motion choices, so nothing flashes.
+window.SITE_BASE = '/';
+(function(d){
+  d.classList.add('js');
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    if (localStorage.getItem('still') === '1') d.setAttribute('data-still', '');
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<title>Page not found, Pulin P Prabhu</title>
+<meta name="description" content="Page not found">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Page not found">
+<meta property="og:description" content="Page not found">
+<meta name="robots" content="noindex">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/assets/images/logo.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Archivo:wdth,wght@100,400;100,500;100,600;100,700;125,300;125,700;125,800&family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@800&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261224k">
+<link rel="stylesheet" href="/assets/css/footer.css?v=20261224k">
+<link rel="stylesheet" href="/assets/css/modes.css?v=20261224k">
+
+<script defer src="/assets/js/covers.js?v=20261224k"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/"><img src="/assets/images/my-avatar.png" width="36" height="36" alt="">Pulin P Prabhu</a>
+    <button class="btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <nav class="nav" id="siteNav" aria-label="Main">
+      <a href="/work/">Work</a>
+      <a href="/speaking/">Speaking</a>
+      <a href="/judging/">Judging</a>
+      <a href="/leadership/" data-leadership-link hidden>Leadership</a>
+      <a href="/writing/">Writing</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <span class="tools">
+        <button class="round" id="themeBtn" type="button" aria-label="Switch theme"></button>
+        <button class="round" id="stillBtn" type="button" aria-label="Pause motion"></button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<div class="island" id="island" data-state="collapsed">
+  <div class="island-pill" id="islandPill">
+    <div class="island-modes" role="tablist" aria-label="Choose a view">
+      <button type="button" class="island-mode active" data-view="site" role="tab" aria-selected="true" title="The normal page">
+        <span class="dot"></span><span class="lbl">Human</span>
+      </button>
+      <button type="button" class="island-mode" data-view="machine" role="tab" aria-selected="false" title="This page as plain text, for AI tools">
+        <span class="dot"></span><span class="lbl">Machine</span>
+      </button>
+      <button type="button" class="island-mode" data-view="chat" role="tab" aria-selected="false" title="Ask a question about Pulin">
+        <span class="dot"></span><span class="lbl">Chat</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="siteView">
+<main id="main">
+<section class="sec first"><div class="wrap">
+<div class="split"><div><p class="kicker">404</p><h1 class="h1">This page cannot be found. You can still ask.</h1>
+<p class="lede">The address may be old, or the article may have joined another one. Try one of these.</p>
+<div class="btns"><a class="btn hot" href="/writing/">Look through the writing</a><a class="btn" href="/">Go to the home page</a></div>
+<p style="margin-top:28px;color:var(--mid)">Followed a link from this site? <a href="/contact/form.html?for=other">Please tell me</a> and I will fix it.</p></div>
+<canvas class="cover" data-cover="page-contact" width="640" height="400" role="img" aria-label="A note crosses over and gets an answer"></canvas></div>
+</div></section>
+</main>
+
+<footer class="site-footer reveal">
+  <div class="wrap footer-grid">
+    <div class="footer-lead">
+      <h2 class="footer-headline">What does your team still have to ask around for?</h2>
+      <a class="footer-email" href="mailto:pulinpprabhu@gmail.com">pulinpprabhu@gmail.com</a>
+    </div>
+    <nav class="footer-col" aria-label="Footer">
+      <div class="footer-label">Explore</div>
+      <a href="/work/">Work</a>
+      <a href="/speaking/">Speaking</a>
+      <a href="/judging/" data-judging-link hidden>Judging</a>
+      <a href="/leadership/" data-leadership-link hidden>Leadership</a>
+      <a href="/writing/">Writing</a>
+      <a href="/art/">Art</a>
+      <a href="/about/">About</a>
+    </nav>
+    <div class="footer-col">
+      <div class="footer-label">Elsewhere</div>
+      <a href="https://www.linkedin.com/in/pulinprabhu/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://medium.com/@pulinprabhu02" target="_blank" rel="noopener">Medium</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-label">Get in touch</div>
+      <a href="/contact/">Write to Pulin</a>
+    </div>
+  </div>
+
+  <div class="footer-sign">
+    <pre class="footer-ascii" aria-hidden="true"></pre>
+    <p class="footer-tagline">The answer is in there somewhere.</p>
+  </div>
+
+  <div class="footer-mark-wrap" aria-hidden="true"><span class="footer-mark">PULIN</span></div>
+
+  <div class="footer-status">
+    <div class="footer-status-left">
+      <span class="footer-status-item"><span class="footer-dot" aria-hidden="true"></span>Open to new opportunities</span>
+      <span class="footer-status-item">San Francisco Bay Area</span>
+    </div>
+    <span class="footer-legal">© 2026 Pulin P Prabhu</span>
+  </div>
+</footer>
+</div>
+
+<div id="machineView" class="machine-view wrap" hidden>
+  <div class="eyebrow">Plain text version</div>
+  <div class="machine-doc" id="machineDoc"></div>
+</div>
+
+<div id="chatView" class="chat-view" hidden>
+  <aside class="chat-sidebar" id="chatSidebar">
+    <button type="button" class="cs-new" id="chatNewBtn">Start a new chat</button>
+    <div class="cs-label">Pages</div>
+    <nav class="cs-list" id="csList" aria-label="Pages">
+      <button type="button" class="cs-item" data-target="work/">Work</button>
+      <button type="button" class="cs-item" data-target="speaking/">Speaking</button>
+      <button type="button" class="cs-item" data-target="leadership/">Leadership</button>
+      <button type="button" class="cs-item" data-target="writing/">Writing</button>
+      <button type="button" class="cs-item" data-target="art/">Art</button>
+      <button type="button" class="cs-item" data-target="about/">About</button>
+      <button type="button" class="cs-item" data-target="contact/">Contact</button>
+    </nav>
+  </aside>
+
+  <div class="chat-main">
+    <button type="button" class="chat-menu-btn" id="chatMenuBtn" aria-label="Show or hide the page list">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div id="chatThread">
+      <div class="chat-empty" id="chatEmpty">
+        <h2 class="chat-greeting">What would you like to know about Pulin’s work?</h2>
+        <p class="chat-greeting-sub">Claude answers from the text of this site and uses your own Claude account. It will ask for permission first. It can make mistakes, so follow the links under each answer.</p>
+        <div class="chat-suggestions">
+          <button type="button" class="suggest-chip">What does Pulin work on at HireEZ?</button>
+          <button type="button" class="suggest-chip">How did Pulin get from engineering to product?</button>
+          <button type="button" class="suggest-chip">What are the three papers about?</button>
+          <button type="button" class="suggest-chip">What does Pulin say about AI agents that act?</button>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-wrap">
+      <form class="chat-input-row" id="chatForm">
+        <input type="text" id="chatInput" class="chat-input" aria-label="Your question" placeholder="Ask a question about Pulin’s work" autocomplete="off" maxlength="300">
+        <button type="submit" class="chat-send" id="chatSend" aria-label="Send">↑</button>
+      </form>
+      <div class="chat-note" id="chatNote"></div>
+    </div>
+  </div>
+</div>
+
+<div id="cmdkOverlay" class="cmdk-overlay" hidden>
+  <div class="cmdk-modal" role="dialog" aria-modal="true" aria-label="Search and commands">
+    <div class="cmdk-input-row">
+      <span class="cmdk-prompt">❯</span>
+      <input type="text" id="cmdkInput" aria-label="Search the site" class="cmdk-input" placeholder="Search a page, a company or a topic, or ask a question" autocomplete="off">
+      <kbd class="cmdk-esc">esc</kbd>
+    </div>
+    <div class="cmdk-results" id="cmdkResults"></div>
+    <div class="cmdk-footer">
+      <span class="hints"><span><kbd>↑↓</kbd>move</span><span><kbd>↵</kbd>open</span><span><kbd>esc</kbd>close</span></span>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/js/footer.js?v=20261224k"></script>
+<script src="/assets/js/kb.js?v=20261224k"></script>
+<script src="/assets/js/mode-switch.js?v=20261224k"></script>
+<script src="/assets/js/mode-transition.js?v=20261224k"></script>
+<script src="/assets/js/chat-widget.js?v=20261224k"></script>
+<script src="/assets/js/palette.js?v=20261224k"></script>
+<script src="/assets/js/events.js?v=20261224k"></script>
+<script src="/assets/js/site.js?v=20261224k"></script>
+<script src="/assets/js/page-machine.js?v=20261224k"></script>
+</body>
+</html>

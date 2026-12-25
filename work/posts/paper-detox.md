@@ -9,13 +9,13 @@ original_label: Read the paper on IEEE Xplore
 
 When a platform removes a toxic comment, the author usually learns nothing. The post is gone, the reason is vague, and any fair point inside it is gone too. Our paper starts from a different question: what if the writer saw the problem, and a better way to say it, before posting?
 
-I presented this work at the 12th ICCCNT conference in July 2021. My co-authors were S. Jain, G. Kaushik and A. Godbole. The system does two jobs that earlier systems kept apart. It detects toxic language, and it suggests a replacement.
+I presented this work at the 12th ICCCNT conference in July 2021. The paper is by Somil Jain, Garima Kaushik, me and Anand Godbole, who guided the project. The system does two jobs that earlier systems kept apart. It detects toxic language, and it suggests a replacement.
 
 <dl class="stats four">
-<div><dt>41,690</dt><dd>labeled tweets, from two public datasets</dd></div>
+<div><dt>41,690</dt><dd>labeled tweets, from the two public datasets in the paper</dd></div>
 <div><dt>145</dt><dd>signals read from each one</dd></div>
-<div><dt>90.7%</dt><dd>accuracy sorting three ways</dd></div>
-<div><dt>95.4%</dt><dd>accuracy sorting two ways</dd></div>
+<div><dt>90.7%</dt><dd>accuracy sorting three ways, as reported</dd></div>
+<div><dt>95.4%</dt><dd>accuracy sorting two ways, as reported</dd></div>
 </dl>
 
 ## Why deleting is not enough
@@ -26,7 +26,7 @@ There is also a quieter cost. A comment can be toxic and still carry a point wor
 
 ## What the model looks at
 
-We combined two public Twitter datasets, one of 24,783 tweets and one of 16,907. Each tweet was labeled hateful, offensive or clean. After removing links and usernames, splitting hashtags into words and reducing words to their roots, we pulled 145 signals from each tweet.
+The paper describes two public Twitter datasets, one of 24,783 tweets and one of 16,907. The results I can trace in our saved code come from the first one. Each tweet was labeled hateful, offensive or clean. After removing links and usernames, splitting hashtags into words and reducing words to their roots, we pulled 145 signals from each tweet.
 
 <figure class="post-fig">
 <canvas class="cover" data-cover="paper-detox-2" width="640" height="400" role="img" aria-label="145 dots in three groups feed one of three labels"></canvas>
@@ -47,7 +47,7 @@ We combined two public Twitter datasets, one of 24,783 tweets and one of 16,907.
 
 ## Three labels are harder than two
 
-We trained several classifiers on 80% of the tweets and tested on the other 20%. The simplest strong option won: logistic regression came out ahead both times.
+We split the tweets 80/20 and compared several classifiers. In the paper, logistic regression came out ahead both times, though several others were close.
 
 <figure class="post-fig">
 <p class="chart-key"><span class="three">Hateful, offensive or clean</span><span class="two">Offensive or clean</span></p>
@@ -60,13 +60,15 @@ We trained several classifiers on 80% of the tweets and tested on the other 20%.
 <g class="two"><circle cx="491.4" cy="74" r="8"><title>Logistic regression, two labels: 95.38%</title></circle><circle cx="464.7" cy="133" r="8"><title>KNN, two labels: 94.49%</title></circle><circle cx="448.2" cy="192" r="8"><title>Random forest, two labels: 93.94%</title></circle></g>
 <g class="vals"><text x="338" y="79" text-anchor="end">90.7%</text><text x="287" y="138" text-anchor="end">89.0%</text><text x="280" y="197" text-anchor="end">88.8%</text><text x="505" y="79">95.4%</text><text x="479" y="138">94.5%</text><text x="462" y="197">93.9%</text></g>
 </svg>
-<figcaption>Accuracy on held-out tweets. The scale starts at 84% so the differences are visible.</figcaption>
+<figcaption>Accuracy as reported in the paper. In our saved code, logistic regression was scored on training tweets and the other two on held-out tweets. Re-run on held-out tweets in 2026, it gave about 90% and 95%. The scale starts at 84% so the differences are visible.</figcaption>
 <details><summary>Show as a table</summary><table><thead><tr><th>Model</th><th>Three labels</th><th>Two labels</th></tr></thead><tbody><tr><td>Logistic regression</td><td>90.73%</td><td>95.38%</td></tr><tr><td>KNN</td><td>89.02%</td><td>94.49%</td></tr><tr><td>Random forest</td><td>88.78%</td><td>93.94%</td></tr></tbody></table></details>
 </figure>
 
 Two labels scored higher, which makes sense: the line between offensive and clean is clearer than the line between offensive and hateful. We still went forward with three. That distinction is where the nuance is, and it matters to the person being judged by it.
 
-For comparison, an earlier study that also combined sentiment, punctuation and word signals reported 78.4% on three labels and 87.4% on two.
+Accuracy hides a weak spot. Hateful tweets were rare in the data, and the three models we reported found about one in five of them at best. Answering "offensive" every time would already score about 77%.
+
+For comparison, an earlier study that also combined sentiment, punctuation and word signals reported 78.4% on three labels and 87.4% on two. The two were not measured on the same test set, so read this as context.
 
 ## Finding the kinder word
 

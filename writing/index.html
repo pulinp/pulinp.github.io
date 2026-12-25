@@ -15,30 +15,30 @@ window.SITE_BASE = '../';
   } catch (e) {}
 })(document.documentElement);
 </script>
-<title>Writing — Pulin Prabhu</title>
-<meta name="description" content="Case studies, published papers, essays and design teardowns by Pulin Prabhu.">
+<title>Writing, Pulin P Prabhu</title>
+<meta name="description" content="Articles, case studies and research by Pulin P Prabhu on finding answers, trusting them and letting AI agents act on them.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Writing — Pulin Prabhu">
-<meta property="og:description" content="Case studies, published papers, essays and design teardowns by Pulin Prabhu.">
+<meta property="og:title" content="Writing, Pulin P Prabhu">
+<meta property="og:description" content="Five chapters. Start with your own question.">
 <meta property="og:url" content="https://pulinpprabhu.com/writing/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
 <link rel="alternate icon" href="../assets/images/logo.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;700;800&family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@800&display=swap">
-<link rel="stylesheet" href="../assets/css/site.css?v=20261223d">
-<link rel="stylesheet" href="../assets/css/footer.css?v=20261223d">
-<link rel="stylesheet" href="../assets/css/modes.css?v=20261223d">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Archivo:wdth,wght@100,400;100,500;100,600;100,700;125,300;125,700;125,800&family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@800&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261224k">
+<link rel="stylesheet" href="../assets/css/footer.css?v=20261224k">
+<link rel="stylesheet" href="../assets/css/modes.css?v=20261224k">
 
-<script defer src="../assets/js/covers.js?v=20261223d"></script>
+<script defer src="../assets/js/covers.js?v=20261224k"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="../">Pulin Prabhu</a>
+    <a class="brand" href="../"><img src="../assets/images/my-avatar.png" width="36" height="36" alt="">Pulin P Prabhu</a>
     <button class="btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
     <nav class="nav" id="siteNav" aria-label="Main">
       <a href="../work/">Work</a>
@@ -48,7 +48,6 @@ window.SITE_BASE = '../';
       <a href="../writing/" aria-current="page">Writing</a>
       <a href="../about/">About</a>
       <a href="../contact/">Contact</a>
-      <a class="cv" href="https://drive.google.com/file/d/13S4RebOj6an3I0DSTXd2G1W-MsrJAPIr/view?usp=sharing" target="_blank" rel="noopener">Résumé</a>
       <span class="tools">
         <button class="round" id="themeBtn" type="button" aria-label="Switch theme"></button>
         <button class="round" id="stillBtn" type="button" aria-label="Pause motion"></button>
@@ -59,14 +58,14 @@ window.SITE_BASE = '../';
 
 <div class="island" id="island" data-state="collapsed">
   <div class="island-pill" id="islandPill">
-    <div class="island-modes" role="tablist" aria-label="View mode">
-      <button type="button" class="island-mode active" data-view="site" role="tab" aria-selected="true" title="Human">
+    <div class="island-modes" role="tablist" aria-label="Choose a view">
+      <button type="button" class="island-mode active" data-view="site" role="tab" aria-selected="true" title="The normal page">
         <span class="dot"></span><span class="lbl">Human</span>
       </button>
-      <button type="button" class="island-mode" data-view="machine" role="tab" aria-selected="false" title="Machine">
+      <button type="button" class="island-mode" data-view="machine" role="tab" aria-selected="false" title="This page as plain text, for AI tools">
         <span class="dot"></span><span class="lbl">Machine</span>
       </button>
-      <button type="button" class="island-mode" data-view="chat" role="tab" aria-selected="false" title="Chat">
+      <button type="button" class="island-mode" data-view="chat" role="tab" aria-selected="false" title="Ask a question about Pulin">
         <span class="dot"></span><span class="lbl">Chat</span>
       </button>
     </div>
@@ -76,125 +75,125 @@ window.SITE_BASE = '../';
 <div id="siteView">
 <main id="main">
 <section class="sec first"><div class="wrap">
-<p class="kicker">Writing</p><div style="max-width:900px"><h1 class="h1">Case studies, papers and teardowns.</h1><p class="lede">46 pieces: how the work got done, three published papers, and ten apps taken apart to see why they hold up.</p><a class="more" href="../art/">See all 87 drawings</a></div>
-<div class="g2"><article class="card big"><canvas class="cover" data-cover="work-mcp-developer-surface" width="640" height="400" aria-hidden="true"></canvas><p class="meta">HireEZ, 2 min read</p><h3><a href="../work/post.html?p=work-mcp-developer-surface">Turning a wiki nobody read into an MCP server that answers itself</a></h3><p class="sum">Feature-support turnaround fell 93%, and Product and Engineering stopped being the bottleneck.</p></article>
-<article class="card big"><canvas class="cover" data-cover="work-ai-agent-marketplace" width="640" height="400" aria-hidden="true"></canvas><p class="meta">VYBD.AI, 3 min read</p><h3><a href="../work/post.html?p=work-ai-agent-marketplace">Building the infrastructure team a founding PM doesn't have</a></h3><p class="sum">Multi-agent architecture took a research cycle from 6 months to 8 weeks.</p></article>
-<article class="card big"><canvas class="cover" data-cover="work-icici-zero-to-one" width="640" height="400" aria-hidden="true"></canvas><p class="meta">ICICI Lombard, 2 min read</p><h3><a href="../work/post.html?p=work-icici-zero-to-one">Launching one insurance app for a company that had never had one</a></h3><p class="sum">500K+ users in six months, on a product handling live policies and claims.</p></article>
-<article class="card big"><canvas class="cover" data-cover="work-eventvol-overview" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Texas A&amp;M, 8 min read</p><h3><a href="../work/post.html?p=work-eventvol-overview">Designing for students who want to help, not search</a></h3><p class="sum">How user research became a working volunteer-matching prototype, start to finish.</p></article></div>
+<p class="kicker">Writing</p><div style="max-width:900px"><h1 class="h1">Read it in order, or start with your own question.</h1><p class="lede">Work projects, class projects, published papers, and everyday apps taken apart.</p><a class="more" href="../art/">See the drawings</a></div>
+<h2 class="h2" style="margin-top:64px">Start here</h2>
+<div class="g2"><article class="card big"><canvas class="cover" data-cover="design-diary-airbnb" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 3 min read</p><h3><a href="../work/post.html?p=design-diary-airbnb">Airbnb explains everything except what it is</a></h3><p class="sum">Five design principles done well, and a sixth that new guests have to work out alone.</p></article>
+<article class="card big"><canvas class="cover" data-cover="usability-accessibility" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Texas A&amp;M, 3 min read</p><h3><a href="../work/post.html?p=usability-accessibility">The plainest page had the most problems</a></h3><p class="sum">Four live websites, two checking tools, and the faults my own eyes missed.</p></article>
+<article class="card big"><canvas class="cover" data-cover="apollo-case-study" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Texas A&amp;M, 3 min read</p><h3><a href="../work/post.html?p=apollo-case-study">An emergency should never wait behind a form</a></h3><p class="sum">A check-in kiosk our team designed in two days, around one question on the second screen.</p></article>
+<article class="card big"><canvas class="cover" data-cover="work-eventvol-overview" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Texas A&amp;M, 4 min read</p><h3><a href="../work/post.html?p=work-eventvol-overview">Designing for students who want to help, not search</a></h3><p class="sum">How five of us went from eight interviews to a prototype for finding volunteer events, with the documents behind each step.</p></article></div>
+</div></section>
+<section class="sec" id="chapters"><div class="wrap">
+<h2 class="h2">Five chapters</h2>
+<div class="g3"><div class="point hot"><h3>1. The answer is in another room</h3><p>A policy number, a stock sheet, a product fact. Somebody had each of these, and somebody else needed it.</p><a class="more" href="?type=1#archive" data-chapter="1">Read chapter 1</a></div><div class="point"><h3>2. Can you believe the answer?</h3><p>Once asking is easy, a wrong answer travels fast. These pieces are about blanks, guesses and scores that look better than they are.</p><a class="more" href="?type=2#archive" data-chapter="2">Read chapter 2</a></div><div class="point"><h3>3. Who is allowed to act?</h3><p>Software can now do something with an answer. Here is how I decide which steps still belong to a person.</p><a class="more" href="?type=3#archive" data-chapter="3">Read chapter 3</a></div><div class="point"><h3>4. Start with the person asking</h3><p>Interviews, use cases and apps taken apart, always from the side of the person holding the phone.</p><a class="more" href="?type=4#archive" data-chapter="4">Read chapter 4</a></div><div class="point"><h3>5. Getting people to one plan</h3><p>Festivals, class projects and what makes a schedule honest.</p><a class="more" href="?type=5#archive" data-chapter="5">Read chapter 5</a></div></div>
 </div></section>
 <section class="sec" id="archive"><div class="wrap">
-<h2 class="h2">Everything else, filed rather than deleted.</h2>
-<div class="chips" role="group" aria-label="Filter by type"><button class="chip" type="button" data-cat="" aria-pressed="true">All</button><button class="chip" type="button" data-cat="Essays" aria-pressed="false">Essays</button><button class="chip" type="button" data-cat="Papers" aria-pressed="false">Papers</button><button class="chip" type="button" data-cat="Product" aria-pressed="false">Product</button><button class="chip" type="button" data-cat="Case studies" aria-pressed="false">Case studies</button><button class="chip" type="button" data-cat="Presentations" aria-pressed="false">Presentations</button><button class="chip" type="button" data-cat="Design diary" aria-pressed="false">Design diary</button></div>
-<div class="finder"><label><span class="sr">Search writing</span><input type="search" id="q" placeholder="Search titles"></label><p id="count" aria-live="polite"></p></div>
+<h2 class="h2">Every piece</h2>
+<div class="chips" role="group" aria-label="Filter by chapter"><button class="chip" type="button" data-cat="" aria-pressed="true">All</button><button class="chip" type="button" data-cat="1" aria-pressed="false">1 Finding answers</button><button class="chip" type="button" data-cat="2" aria-pressed="false">2 Believing them</button><button class="chip" type="button" data-cat="3" aria-pressed="false">3 Acting on them</button><button class="chip" type="button" data-cat="4" aria-pressed="false">4 The person asking</button><button class="chip" type="button" data-cat="5" aria-pressed="false">5 One plan</button><button class="chip" type="button" data-cat="Rest" aria-pressed="false">The rest</button><button class="chip" type="button" data-cat="Papers" aria-pressed="false">Papers</button></div>
+<div class="finder"><label><span class="sr">Search all writing</span><input type="search" id="q" placeholder="Search by title, company or course"></label><p id="count" aria-live="polite"></p></div>
 <div class="g3 archive" id="archiveList">
-<article class="card small" data-cat="Essays"><canvas class="cover" data-cover="essay-instacart-apm" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Medium, Mar 2025</p><h3><a href="https://medium.com/@pulinprabhu02/instacart-apm-program-my-journey-learnings-de9f1d27be9f" target="_blank" rel="noopener">Instacart APM Program: my journey and learnings</a></h3></article>
-<article class="card small" data-cat="Essays"><canvas class="cover" data-cover="essay-user-centered-pm" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Medium, Feb 2025</p><h3><a href="https://medium.com/@pulinprabhu02/the-power-of-user-centered-product-management-lessons-from-steve-jobs-and-beyond-fab45a41a58b" target="_blank" rel="noopener">The power of user-centered product management</a></h3></article>
-<article class="card small" data-cat="Essays"><canvas class="cover" data-cover="essay-code-to-product" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Medium, Feb 2025</p><h3><a href="https://medium.com/@pulinprabhu02/from-code-to-product-my-journey-in-tech-and-why-im-finally-writing-about-it-1cc41c00af86" target="_blank" rel="noopener">From code to product: my journey in tech</a></h3></article>
-<article class="card small" data-cat="Papers"><canvas class="cover" data-cover="paper-irrigation" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Springer, 2022</p><h3><a href="https://doi.org/10.1007/978-981-16-9650-3_38" target="_blank" rel="noopener">A machine learning approach for automated irrigation management</a></h3></article>
-<article class="card small" data-cat="Papers"><canvas class="cover" data-cover="paper-fraud-detection" width="640" height="400" aria-hidden="true"></canvas><p class="meta">IEEE ICCCNT, 2021</p><h3><a href="https://ieeexplore.ieee.org/abstract/document/9580102" target="_blank" rel="noopener">A fraud detection system using machine learning</a></h3></article>
-<article class="card small" data-cat="Papers"><canvas class="cover" data-cover="paper-detox" width="640" height="400" aria-hidden="true"></canvas><p class="meta">IEEE ICCCNT 2021, 4 min read</p><h3><a href="../work/post.html?p=paper-detox">Detox: euphemistic text substitution for toxic comments</a></h3></article>
-<article class="card small" data-cat="Product"><canvas class="cover" data-cover="apm-instacart" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Product, 3 min read</p><h3><a href="../work/post.html?p=apm-instacart">Designing Instacart for business customers, not just households</a></h3></article>
-<article class="card small" data-cat="Product"><canvas class="cover" data-cover="tata-neu" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Product, 4 min read</p><h3><a href="../work/post.html?p=tata-neu">Getting India's first super app into Tier 2 cities</a></h3></article>
-<article class="card small" data-cat="Case studies"><canvas class="cover" data-cover="hertz-case-study" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Case studies, 4 min read</p><h3><a href="../work/post.html?p=hertz-case-study">Redesigning Hertz for the moment a rental actually goes wrong</a></h3></article>
-<article class="card small" data-cat="Case studies"><canvas class="cover" data-cover="apollo-case-study" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Case studies, 3 min read</p><h3><a href="../work/post.html?p=apollo-case-study">Designing a check-in kiosk with a two-day deadline and one load-bearing decision</a></h3></article>
-<article class="card small" data-cat="Design diary"><canvas class="cover" data-cover="design-diary-shazam" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 2 min read</p><h3><a href="../work/post.html?p=design-diary-shazam">Shazam's one button, and everything built to protect it</a></h3></article>
-<article class="card small" data-cat="Product"><canvas class="cover" data-cover="usability-accessibility" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Product, 3 min read</p><h3><a href="../work/post.html?p=usability-accessibility">What AXE and WAVE catch that a first glance misses</a></h3></article>
-<article class="card small" data-cat="Design diary"><canvas class="cover" data-cover="design-diary-airbnb" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 2 min read</p><h3><a href="../work/post.html?p=design-diary-airbnb">Airbnb covers five cognitive-design principles well, and quietly skips a sixth</a></h3></article>
-<article class="card small" data-cat="Presentations"><canvas class="cover" data-cover="vw-emission-scandal" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Presentations, 3 min read</p><h3><a href="../work/post.html?p=vw-emission-scandal">Unpacking the Volkswagen emissions scandal as a corporate ethics case</a></h3></article>
-<article class="card small" data-cat="Product"><canvas class="cover" data-cover="easy-bryan" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Product, 3 min read</p><h3><a href="../work/post.html?p=easy-bryan">A product canvas for a downtown that had outgrown its website</a></h3></article>
-<article class="card small" data-cat="Presentations"><canvas class="cover" data-cover="fake-news-twitter" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Presentations, 3 min read</p><h3><a href="../work/post.html?p=fake-news-twitter">What three different papers on Twitter fake-news detection actually agree on</a></h3></article>
-<article class="card small" data-cat="Design diary"><canvas class="cover" data-cover="design-diary-duolingo" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 2 min read</p><h3><a href="../work/post.html?p=design-diary-duolingo">Duolingo, read through Aaron Walter's hierarchy of user needs</a></h3></article>
-<article class="card small" data-cat="Presentations"><canvas class="cover" data-cover="two-phase-locking" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Presentations, 3 min read</p><h3><a href="../work/post.html?p=two-phase-locking">Making concurrent database transactions behave like serial ones</a></h3></article>
-<article class="card small" data-cat="Product"><canvas class="cover" data-cover="face-mask-detection" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Product, 2 min read</p><h3><a href="../work/post.html?p=face-mask-detection">Building a face mask detector with OpenCV, during the year everyone needed one</a></h3></article>
-<article class="card small" data-cat="Design diary"><canvas class="cover" data-cover="design-diary-headspace" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 2 min read</p><h3><a href="../work/post.html?p=design-diary-headspace">Headspace and the case for designing an emotion on purpose</a></h3></article>
-<article class="card small" data-cat="Product"><canvas class="cover" data-cover="ecommerce-tech-strategy" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Product, 3 min read</p><h3><a href="../work/post.html?p=ecommerce-tech-strategy">Making the case for the unglamorous chapter in a report full of metaverse pitches</a></h3></article>
-<article class="card small" data-cat="Product"><canvas class="cover" data-cover="thompson-discount-mover" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Product, 3 min read</p><h3><a href="../work/post.html?p=thompson-discount-mover">What a progress report actually has to answer, artifact by artifact</a></h3></article>
-<article class="card small" data-cat="Product"><canvas class="cover" data-cover="understanding-use-cases" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Product, 3 min read</p><h3><a href="../work/post.html?p=understanding-use-cases">Writing three use cases before writing a line of code</a></h3></article>
-<article class="card small" data-cat="Product"><canvas class="cover" data-cover="understanding-wireframes" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Product, 3 min read</p><h3><a href="../work/post.html?p=understanding-wireframes">Wireframing a robot-parts retailer, page by page, before any pixels</a></h3></article>
-<article class="card small" data-cat="Product"><canvas class="cover" data-cover="personas-user-stories" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Product, 3 min read</p><h3><a href="../work/post.html?p=personas-user-stories">Four personas, four epics: writing user stories for a box-office system</a></h3></article>
-<article class="card small" data-cat="Product"><canvas class="cover" data-cover="smart-toilet" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Product, 3 min read</p><h3><a href="../work/post.html?p=smart-toilet">Designing a smarter toilet, one design-thinking framework at a time</a></h3></article>
-<article class="card small" data-cat="Presentations"><canvas class="cover" data-cover="build-my-bot" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Presentations, 2 min read</p><h3><a href="../work/post.html?p=build-my-bot">Wireframing Build My Bot, an e-commerce storefront for robot kits</a></h3></article>
-<article class="card small" data-cat="Presentations"><canvas class="cover" data-cover="oculus" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Presentations, 3 min read</p><h3><a href="../work/post.html?p=oculus">Pitching the 2020 vision for Oculus, our college fest</a></h3></article>
-<article class="card small" data-cat="Presentations"><canvas class="cover" data-cover="carrier-case-study" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Presentations, 2 min read</p><h3><a href="../work/post.html?p=carrier-case-study">Reading Carrier Corporation as two businesses in one</a></h3></article>
-<article class="card small" data-cat="Presentations"><canvas class="cover" data-cover="couchdb" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Presentations, 2 min read</p><h3><a href="../work/post.html?p=couchdb">How CouchDB commits: ACID, MVCC, and a two-step write</a></h3></article>
-<article class="card small" data-cat="Presentations"><canvas class="cover" data-cover="buddy-connect" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Presentations, 2 min read</p><h3><a href="../work/post.html?p=buddy-connect">Serving as VP of Operations for Buddy Connect</a></h3></article>
-<article class="card small" data-cat="Presentations"><canvas class="cover" data-cover="software-change-management" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Presentations, 3 min read</p><h3><a href="../work/post.html?p=software-change-management">Why "no matter where you are in the life cycle, the system will change"</a></h3></article>
-<article class="card small" data-cat="Presentations"><canvas class="cover" data-cover="employee-churn-prediction" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Presentations, 3 min read</p><h3><a href="../work/post.html?p=employee-churn-prediction">Three studies, three winning algorithms: what predicting employee churn depends on</a></h3></article>
-<article class="card small" data-cat="Presentations"><canvas class="cover" data-cover="cast-128" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Presentations, 3 min read</p><h3><a href="../work/post.html?p=cast-128">Inside CAST-128, the block cipher quietly running inside PGP</a></h3></article>
-<article class="card small" data-cat="Presentations"><canvas class="cover" data-cover="agro-tech-program" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Presentations, 3 min read</p><h3><a href="../work/post.html?p=agro-tech-program">Reading the fine print on India's agro-technology development scheme</a></h3></article>
-<article class="card small" data-cat="Presentations"><canvas class="cover" data-cover="financial-fraud-ml" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Presentations, 3 min read</p><h3><a href="../work/post.html?p=financial-fraud-ml">Presenting a fraud detection system at ICCCNT 2021</a></h3></article>
-<article class="card small" data-cat="Design diary"><canvas class="cover" data-cover="design-diary-credit-karma" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 3 min read</p><h3><a href="../work/post.html?p=design-diary-credit-karma">What Credit Karma gets right about getting out of your way</a></h3></article>
-<article class="card small" data-cat="Design diary"><canvas class="cover" data-cover="design-diary-shein" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 2 min read</p><h3><a href="../work/post.html?p=design-diary-shein">How SHEIN designs for a brain that's trying to remember its own cart</a></h3></article>
-<article class="card small" data-cat="Design diary"><canvas class="cover" data-cover="design-diary-doordash" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 2 min read</p><h3><a href="../work/post.html?p=design-diary-doordash">Running DoorDash through Aaron Walter's hierarchy of user needs</a></h3></article>
-<article class="card small" data-cat="Design diary"><canvas class="cover" data-cover="design-diary-myntra" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 2 min read</p><h3><a href="../work/post.html?p=design-diary-myntra">Myntra, a year later, and what actually changed</a></h3></article>
-<article class="card small" data-cat="Design diary"><canvas class="cover" data-cover="design-diary-back-market" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 2 min read</p><h3><a href="../work/post.html?p=design-diary-back-market">Back Market borrows its playbook from fast fashion, for refurbished electronics</a></h3></article>
-<article class="card small" data-cat="Design diary"><canvas class="cover" data-cover="design-diary-goodnotes" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 2 min read</p><h3><a href="../work/post.html?p=design-diary-goodnotes">GoodNotes and the hierarchy of needs behind a note-taking app</a></h3></article>
+<article class="card small" data-cat="1"><canvas class="cover" data-cover="work-mcp-developer-surface" width="640" height="400" aria-hidden="true"></canvas><p class="meta">HireEZ, 2 min read</p><h3><a href="../work/post.html?p=work-mcp-developer-surface">Sales did not need another wiki. They needed to ask the source</a></h3></article>
+<article class="card small" data-cat="1"><canvas class="cover" data-cover="work-icici-zero-to-one" width="640" height="400" aria-hidden="true"></canvas><p class="meta">ICICI Lombard, 2 min read</p><h3><a href="../work/post.html?p=work-icici-zero-to-one">Building insurance apps that had to handle live policies</a></h3></article>
+<article class="card small" data-cat="2"><canvas class="cover" data-cover="heard-93-understood-75" width="640" height="400" aria-hidden="true"></canvas><p class="meta">S.P.I.T., 4 min read</p><h3><a href="../work/post.html?p=heard-93-understood-75">Our model heard 93% and understood 75%</a></h3></article>
+<article class="card small" data-cat="2|Papers"><canvas class="cover" data-cover="paper-detox" width="640" height="400" aria-hidden="true"></canvas><p class="meta">IEEE ICCCNT, 2021, 5 min read</p><h3><a href="../work/post.html?p=paper-detox">Detox: finding the harsh word, then offering a kinder one</a></h3></article>
+<article class="card small" data-cat="2|Papers"><canvas class="cover" data-cover="financial-fraud-ml" width="640" height="400" aria-hidden="true"></canvas><p class="meta">IEEE ICCCNT, 2021, 2 min read</p><h3><a href="../work/post.html?p=financial-fraud-ml">Two kinds of fraud, two different models</a></h3></article>
+<article class="card small" data-cat="2|Papers"><canvas class="cover" data-cover="paper-irrigation" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Springer, 2022</p><h3><a href="https://doi.org/10.1007/978-981-16-9650-3_38" target="_blank" rel="noopener">A machine learning approach for automated irrigation management</a></h3></article>
+<article class="card small" data-cat="2|Papers"><canvas class="cover" data-cover="paper-fraud-detection" width="640" height="400" aria-hidden="true"></canvas><p class="meta">IEEE ICCCNT, 2021</p><h3><a href="https://ieeexplore.ieee.org/abstract/document/9580102" target="_blank" rel="noopener">A fraud detection system using machine learning</a></h3></article>
+<article class="card small" data-cat="2"><canvas class="cover" data-cover="fake-news-twitter" width="640" height="400" aria-hidden="true"></canvas><p class="meta">S.P.I.T., 3 min read</p><h3><a href="../work/post.html?p=fake-news-twitter">The best score came from the easiest thing to fake</a></h3></article>
+<article class="card small" data-cat="2"><canvas class="cover" data-cover="usability-accessibility" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Texas A&amp;M, 3 min read</p><h3><a href="../work/post.html?p=usability-accessibility">The plainest page had the most problems</a></h3></article>
+<article class="card small" data-cat="3"><canvas class="cover" data-cover="agents-that-act" width="640" height="400" aria-hidden="true"></canvas><p class="meta">AllianceTek webinar, 3 min read</p><h3><a href="../work/post.html?p=agents-that-act">When an agent can act, a wrong answer becomes a wrong action</a></h3></article>
+<article class="card small" data-cat="3"><canvas class="cover" data-cover="work-ai-agent-marketplace" width="640" height="400" aria-hidden="true"></canvas><p class="meta">VYBD.AI, 2 min read</p><h3><a href="../work/post.html?p=work-ai-agent-marketplace">At a startup, decide early what the software should not do yet</a></h3></article>
+<article class="card small" data-cat="4"><canvas class="cover" data-cover="understanding-use-cases" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Texas A&amp;M, 3 min read</p><h3><a href="../work/post.html?p=understanding-use-cases">The useful rules live in the path where something goes wrong</a></h3></article>
+<article class="card small" data-cat="4"><canvas class="cover" data-cover="work-eventvol-overview" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Texas A&amp;M, 4 min read</p><h3><a href="../work/post.html?p=work-eventvol-overview">Designing for students who want to help, not search</a></h3></article>
+<article class="card small" data-cat="4"><canvas class="cover" data-cover="apollo-case-study" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Texas A&amp;M, 3 min read</p><h3><a href="../work/post.html?p=apollo-case-study">An emergency should never wait behind a form</a></h3></article>
+<article class="card small" data-cat="4"><canvas class="cover" data-cover="hertz-case-study" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Texas A&amp;M, 2 min read</p><h3><a href="../work/post.html?p=hertz-case-study">Redesigning Hertz so every car shows what it emits</a></h3></article>
+<article class="card small" data-cat="4"><canvas class="cover" data-cover="easy-bryan" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Texas A&amp;M, 2 min read</p><h3><a href="../work/post.html?p=easy-bryan">The table was free, and nobody could see it</a></h3></article>
+<article class="card small" data-cat="4"><canvas class="cover" data-cover="apm-instacart" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Product exercise, 3 min read</p><h3><a href="../work/post.html?p=apm-instacart">What Instacart could do for a cafe owner</a></h3></article>
+<article class="card small" data-cat="4"><canvas class="cover" data-cover="the-helpful-default" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 3 min read</p><h3><a href="../work/post.html?p=the-helpful-default">Skyscanner guessed where I was, and I needed to be somewhere else</a></h3></article>
+<article class="card small" data-cat="4"><canvas class="cover" data-cover="design-diary-credit-karma" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 3 min read</p><h3><a href="../work/post.html?p=design-diary-credit-karma">The most important button in Credit Karma does not look like one</a></h3></article>
+<article class="card small" data-cat="4"><canvas class="cover" data-cover="design-diary-shazam" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 2 min read</p><h3><a href="../work/post.html?p=design-diary-shazam">Shazam's one button, and everything built to protect it</a></h3></article>
+<article class="card small" data-cat="4"><canvas class="cover" data-cover="design-diary-airbnb" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 3 min read</p><h3><a href="../work/post.html?p=design-diary-airbnb">Airbnb explains everything except what it is</a></h3></article>
+<article class="card small" data-cat="4"><canvas class="cover" data-cover="design-diary-back-market" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 3 min read</p><h3><a href="../work/post.html?p=design-diary-back-market">Fair, good, excellent: how three shopping apps remember for you</a></h3></article>
+<article class="card small" data-cat="4"><canvas class="cover" data-cover="design-diary-doordash" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 3 min read</p><h3><a href="../work/post.html?p=design-diary-doordash">Delight only works on top of the boring parts</a></h3></article>
+<article class="card small" data-cat="4"><canvas class="cover" data-cover="design-diary-headspace" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Design diary, 2 min read</p><h3><a href="../work/post.html?p=design-diary-headspace">Headspace starts before you tap anything</a></h3></article>
+<article class="card small" data-cat="5"><canvas class="cover" data-cover="first-week-of-a-program" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Working notes, 4 min read</p><h3><a href="../work/post.html?p=first-week-of-a-program">Spend the first week of a program on questions, then on who decides</a></h3></article>
+<article class="card small" data-cat="5"><canvas class="cover" data-cover="oculus" width="640" height="400" aria-hidden="true"></canvas><p class="meta">S.P.I.T., 3 min read</p><h3><a href="../work/post.html?p=oculus">One budget is a hope. This college fest plan had three</a></h3></article>
+<article class="card small" data-cat="5"><canvas class="cover" data-cover="thompson-discount-mover" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Texas A&amp;M, 2 min read</p><h3><a href="../work/post.html?p=thompson-discount-mover">Ten documents to plan one system for thirty-one companies</a></h3></article>
+<article class="card small" data-cat="5"><canvas class="cover" data-cover="denver-schedule-said-no" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Texas A&amp;M, 3 min read</p><h3><a href="../work/post.html?p=denver-schedule-said-no">The Denver baggage schedule had already said no</a></h3></article>
+<article class="card small" data-cat="5"><canvas class="cover" data-cover="ecommerce-tech-strategy" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Texas A&amp;M, 3 min read</p><h3><a href="../work/post.html?p=ecommerce-tech-strategy">Eight chapters on new technology, and mine was the plumbing</a></h3></article>
+<article class="card small" data-cat="5"><canvas class="cover" data-cover="software-change-management" width="640" height="400" aria-hidden="true"></canvas><p class="meta">S.P.I.T., 3 min read</p><h3><a href="../work/post.html?p=software-change-management">One process, seen from four seats</a></h3></article>
+<article class="card small" data-cat="Rest"><canvas class="cover" data-cover="tata-neu" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Product exercise, 4 min read</p><h3><a href="../work/post.html?p=tata-neu">One app, three leaks, three different fixes</a></h3></article>
+<article class="card small" data-cat="Rest"><canvas class="cover" data-cover="vw-emission-scandal" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Case study, 3 min read</p><h3><a href="../work/post.html?p=vw-emission-scandal">The software knew when it was being tested</a></h3></article>
+<article class="card small" data-cat="Rest"><canvas class="cover" data-cover="carrier-case-study" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Case study, 2 min read</p><h3><a href="../work/post.html?p=carrier-case-study">What an air conditioner and a door lock have in common</a></h3></article>
+<article class="card small" data-cat="Rest"><canvas class="cover" data-cover="build-my-bot" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Texas A&amp;M, 2 min read</p><h3><a href="../work/post.html?p=build-my-bot">Seven pages, redrawn while redrawing was cheap</a></h3></article>
+<article class="card small" data-cat="Rest"><canvas class="cover" data-cover="smart-toilet" width="640" height="400" aria-hidden="true"></canvas><p class="meta">S.P.I.T., 2 min read</p><h3><a href="../work/post.html?p=smart-toilet">A toilet that decides how much water to use</a></h3></article>
+<article class="card small" data-cat="Rest"><canvas class="cover" data-cover="face-mask-detection" width="640" height="400" aria-hidden="true"></canvas><p class="meta">S.P.I.T., 2 min read</p><h3><a href="../work/post.html?p=face-mask-detection">A mask detector that does its hard work before the camera turns on</a></h3></article>
+<article class="card small" data-cat="Rest"><canvas class="cover" data-cover="employee-churn-prediction" width="640" height="400" aria-hidden="true"></canvas><p class="meta">S.P.I.T., 3 min read</p><h3><a href="../work/post.html?p=employee-churn-prediction">Who will quit? The best model depends on whose data you use</a></h3></article>
+<article class="card small" data-cat="Rest"><canvas class="cover" data-cover="two-phase-locking" width="640" height="400" aria-hidden="true"></canvas><p class="meta">S.P.I.T., 4 min read</p><h3><a href="../work/post.html?p=two-phase-locking">Two transactions, one record, and a rule about letting go</a></h3></article>
+<article class="card small" data-cat="Rest"><canvas class="cover" data-cover="couchdb" width="640" height="400" aria-hidden="true"></canvas><p class="meta">S.P.I.T., 2 min read</p><h3><a href="../work/post.html?p=couchdb">CouchDB writes its header twice, so a crash cannot take both</a></h3></article>
+<article class="card small" data-cat="Rest"><canvas class="cover" data-cover="cast-128" width="640" height="400" aria-hidden="true"></canvas><p class="meta">S.P.I.T., 3 min read</p><h3><a href="../work/post.html?p=cast-128">The cipher that changes its method every round</a></h3></article>
+<article class="card small" data-cat="Rest"><canvas class="cover" data-cover="agro-tech-program" width="640" height="400" aria-hidden="true"></canvas><p class="meta">S.P.I.T., 3 min read</p><h3><a href="../work/post.html?p=agro-tech-program">Good research often stops at the lab. This fund pays for the rest</a></h3></article>
+<article class="card small" data-cat="Rest"><canvas class="cover" data-cover="buddy-connect" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Texas A&amp;M, 1 min read</p><h3><a href="../work/post.html?p=buddy-connect">A new campus is easier with a second person beside you</a></h3></article>
+<article class="card small" data-cat="Rest"><canvas class="cover" data-cover="essay-instacart-apm" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Medium, Mar 2025</p><h3><a href="https://medium.com/@pulinprabhu02/instacart-apm-program-my-journey-learnings-de9f1d27be9f" target="_blank" rel="noopener">Instacart APM Program: my journey and learnings</a></h3></article>
+<article class="card small" data-cat="Rest"><canvas class="cover" data-cover="essay-user-centered-pm" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Medium, Feb 2025</p><h3><a href="https://medium.com/@pulinprabhu02/the-power-of-user-centered-product-management-lessons-from-steve-jobs-and-beyond-fab45a41a58b" target="_blank" rel="noopener">The power of user-centered product management</a></h3></article>
+<article class="card small" data-cat="Rest"><canvas class="cover" data-cover="essay-code-to-product" width="640" height="400" aria-hidden="true"></canvas><p class="meta">Medium, Feb 2025</p><h3><a href="https://medium.com/@pulinprabhu02/from-code-to-product-my-journey-in-tech-and-why-im-finally-writing-about-it-1cc41c00af86" target="_blank" rel="noopener">From code to product: my journey in tech</a></h3></article>
 </div>
-<p id="noHit" hidden style="margin-top:24px">Nothing matches that. Try a company or a topic.</p>
-<button class="plain" id="showAll" type="button" hidden style="margin-top:36px">Show all 42</button>
+<p id="noHit" hidden style="margin-top:24px">No title matches that. Try one word, such as “Airbnb” or “fraud”.</p>
+<button class="plain" id="showAll" type="button" hidden style="margin-top:36px">Show every piece</button>
 </div></section>
 </main>
 
 <footer class="site-footer reveal">
   <div class="wrap footer-grid">
-    <div class="footer-col footer-col-main">
-      <h2 class="footer-headline">Let's talk about what's next.</h2>
-      <div class="footer-contact">
-        <a href="mailto:pulinpprabhu@gmail.com">pulinpprabhu@gmail.com</a>
-        <a href="tel:+19793448376">+1 (979) 344-8376</a>
-        <span>Sunnyvale, CA</span>
-      </div>
+    <div class="footer-lead">
+      <h2 class="footer-headline">What does your team still have to ask around for?</h2>
+      <a class="footer-email" href="mailto:pulinpprabhu@gmail.com">pulinpprabhu@gmail.com</a>
     </div>
-    <nav class="footer-col footer-nav" aria-label="Footer">
+    <nav class="footer-col" aria-label="Footer">
+      <div class="footer-label">Explore</div>
       <a href="../work/">Work</a>
+      <a href="../speaking/">Speaking</a>
+      <a href="../judging/" data-judging-link hidden>Judging</a>
+      <a href="../leadership/" data-leadership-link hidden>Leadership</a>
+      <a href="../writing/">Writing</a>
       <a href="../art/">Art</a>
       <a href="../about/">About</a>
-      <a href="../contact/">Contact</a>
     </nav>
-    <div class="footer-col footer-col-end">
-      <div>
-        <div class="footer-label">Résumé</div>
-        <a class="footer-resume" href="https://drive.google.com/file/d/13S4RebOj6an3I0DSTXd2G1W-MsrJAPIr/view?usp=sharing" target="_blank" rel="noopener">Download ↓</a>
-      </div>
-      <div>
-        <div class="footer-label">Elsewhere</div>
-        <div class="footer-socials">
-          <a href="https://www.linkedin.com/in/pulinprabhu/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://medium.com/@pulinprabhu02" target="_blank" rel="noopener">Medium</a>
-          <a href="https://www.instagram.com/pulinprabhu/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.facebook.com/pulinprabhu02/" target="_blank" rel="noopener">Facebook</a>
-        </div>
-      </div>
+    <div class="footer-col">
+      <div class="footer-label">Elsewhere</div>
+      <a href="https://www.linkedin.com/in/pulinprabhu/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://medium.com/@pulinprabhu02" target="_blank" rel="noopener">Medium</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-label">Get in touch</div>
+      <a href="../contact/">Write to Pulin</a>
     </div>
   </div>
 
   <div class="footer-sign">
     <pre class="footer-ascii" aria-hidden="true"></pre>
-    <div class="footer-sign-text">
-      <span class="footer-tagline">Let's build what's next.</span>
-    </div>
+    <p class="footer-tagline">The answer is in there somewhere.</p>
   </div>
 
   <div class="footer-mark-wrap" aria-hidden="true"><span class="footer-mark">PULIN</span></div>
 
   <div class="footer-status">
     <div class="footer-status-left">
-      <span class="footer-status-item"><span class="footer-dot" aria-hidden="true"></span>Open to new opportunities.</span>
-      <span class="footer-status-item"><span class="footer-dot" aria-hidden="true"></span>Based in Sunnyvale, CA.</span>
+      <span class="footer-status-item"><span class="footer-dot" aria-hidden="true"></span>Open to new opportunities</span>
+      <span class="footer-status-item">San Francisco Bay Area</span>
     </div>
-    <span class="footer-legal">© 2026 Pulin Prabhu · // last shipped 19 sep 2026</span>
+    <span class="footer-legal">© 2026 Pulin P Prabhu</span>
   </div>
 </footer>
 </div>
 
 <div id="machineView" class="machine-view wrap" hidden>
-  <div class="eyebrow">Machine</div>
+  <div class="eyebrow">Plain text version</div>
   <div class="machine-doc" id="machineDoc"></div>
 </div>
 
 <div id="chatView" class="chat-view" hidden>
   <aside class="chat-sidebar" id="chatSidebar">
-    <button type="button" class="cs-new" id="chatNewBtn">+ New chat</button>
+    <button type="button" class="cs-new" id="chatNewBtn">Start a new chat</button>
     <div class="cs-label">Pages</div>
     <nav class="cs-list" id="csList" aria-label="Pages">
       <button type="button" class="cs-item" data-target="work/">Work</button>
@@ -208,24 +207,24 @@ window.SITE_BASE = '../';
   </aside>
 
   <div class="chat-main">
-    <button type="button" class="chat-menu-btn" id="chatMenuBtn" aria-label="Toggle sidebar">
+    <button type="button" class="chat-menu-btn" id="chatMenuBtn" aria-label="Show or hide the page list">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <div id="chatThread">
       <div class="chat-empty" id="chatEmpty">
-        <h1 class="chat-greeting">What do you want to know about Pulin?</h1>
-        <p class="chat-greeting-sub">Answered live by Claude, grounded only in what's actually on this site. Runs on your own Claude account, so the first question will ask permission.</p>
+        <h2 class="chat-greeting">What would you like to know about Pulin’s work?</h2>
+        <p class="chat-greeting-sub">Claude answers from the text of this site and uses your own Claude account. It will ask for permission first. It can make mistakes, so follow the links under each answer.</p>
         <div class="chat-suggestions">
-          <button type="button" class="suggest-chip">What did he build at HireEZ?</button>
-          <button type="button" class="suggest-chip">Walk me through the zero-to-one insurance launch</button>
-          <button type="button" class="suggest-chip">What's the research record?</button>
-          <button type="button" class="suggest-chip">What's he shipped most recently?</button>
+          <button type="button" class="suggest-chip">What does Pulin work on at HireEZ?</button>
+          <button type="button" class="suggest-chip">How did Pulin get from engineering to product?</button>
+          <button type="button" class="suggest-chip">What are the three papers about?</button>
+          <button type="button" class="suggest-chip">What does Pulin say about AI agents that act?</button>
         </div>
       </div>
     </div>
     <div class="chat-input-wrap">
       <form class="chat-input-row" id="chatForm">
-        <input type="text" id="chatInput" class="chat-input" aria-label="Your question" placeholder="Ask about Pulin…" autocomplete="off" maxlength="300">
+        <input type="text" id="chatInput" class="chat-input" aria-label="Your question" placeholder="Ask a question about Pulin’s work" autocomplete="off" maxlength="300">
         <button type="submit" class="chat-send" id="chatSend" aria-label="Send">↑</button>
       </form>
       <div class="chat-note" id="chatNote"></div>
@@ -234,27 +233,27 @@ window.SITE_BASE = '../';
 </div>
 
 <div id="cmdkOverlay" class="cmdk-overlay" hidden>
-  <div class="cmdk-modal" role="dialog" aria-modal="true" aria-label="Command menu">
+  <div class="cmdk-modal" role="dialog" aria-modal="true" aria-label="Search and commands">
     <div class="cmdk-input-row">
       <span class="cmdk-prompt">❯</span>
-      <input type="text" id="cmdkInput" aria-label="Command or question" class="cmdk-input" placeholder="Type a command, or ask a question…" autocomplete="off">
+      <input type="text" id="cmdkInput" aria-label="Search the site" class="cmdk-input" placeholder="Search a page, a company or a topic, or ask a question" autocomplete="off">
       <kbd class="cmdk-esc">esc</kbd>
     </div>
     <div class="cmdk-results" id="cmdkResults"></div>
     <div class="cmdk-footer">
-      <span class="hints"><span><kbd>↑↓</kbd>navigate</span><span><kbd>↵</kbd>select</span><span><kbd>esc</kbd>close</span></span>
+      <span class="hints"><span><kbd>↑↓</kbd>move</span><span><kbd>↵</kbd>open</span><span><kbd>esc</kbd>close</span></span>
     </div>
   </div>
 </div>
 
-<script src="../assets/js/footer.js?v=20261223d"></script>
-<script src="../assets/js/kb.js?v=20261223d"></script>
-<script src="../assets/js/mode-switch.js?v=20261223d"></script>
-<script src="../assets/js/mode-transition.js?v=20261223d"></script>
-<script src="../assets/js/chat-widget.js?v=20261223d"></script>
-<script src="../assets/js/palette.js?v=20261223d"></script>
-<script src="../assets/js/events.js?v=20261223d"></script>
-<script src="../assets/js/site.js?v=20261223d"></script>
-<script src="../assets/js/page-machine.js?v=20261223d"></script>
+<script src="../assets/js/footer.js?v=20261224k"></script>
+<script src="../assets/js/kb.js?v=20261224k"></script>
+<script src="../assets/js/mode-switch.js?v=20261224k"></script>
+<script src="../assets/js/mode-transition.js?v=20261224k"></script>
+<script src="../assets/js/chat-widget.js?v=20261224k"></script>
+<script src="../assets/js/palette.js?v=20261224k"></script>
+<script src="../assets/js/events.js?v=20261224k"></script>
+<script src="../assets/js/site.js?v=20261224k"></script>
+<script src="../assets/js/page-machine.js?v=20261224k"></script>
 </body>
 </html>

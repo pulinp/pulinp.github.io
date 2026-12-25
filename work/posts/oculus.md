@@ -1,27 +1,51 @@
 ---
-title: Pitching the 2020 vision for Oculus, our college fest
-dek: A fest-committee proposal for S.P.I.T.'s annual techno-cultural festival — theme, team structure, sponsorship plays, and three finance scenarios.
+title: One budget is a hope. This college fest plan had three
+dek: My 2019 proposal for running Oculus at S.P.I.T.: a worst case, an ideal case, a best case, and who runs what in each area.
 category: Presentations · Event Strategy
-date: Oculus 2020 Fest Proposal, S.P.I.T.
-hero: ../assets/images/ppt-1.png
+date: Oculus 2020 proposal, S.P.I.T., July 2019
 original_href: https://drive.google.com/file/d/12pTGuWnXwnGptPVYrEGiCUCVhig6OcFw/view?usp=drive_link
 original_label: View the original presentation
 ---
 
-Oculus is S.P.I.T.'s annual techno-cultural fest, and this deck is the pitch our team put together for running the 2020 edition — theme, team structure, sponsorship strategy, and the numbers behind it. It's less a single idea than a full operating plan: who runs what, how the fest pays for itself, and which new events are worth the risk.
+In July, nobody knows how much sponsorship a January fest will raise. A plan with one budget has to pretend.
 
-## The theme and the team
+Oculus is the annual techno-cultural fest of Sardar Patel Institute of Technology (S.P.I.T.) in Mumbai. I had done creative work for the 2019 edition, and in July 2019 I wrote this proposal for running the next one. It was a pitch, so this is a plan and not a record.
 
-The theme, "A Montage of Nostalgia," wasn't meant to sit on a poster — the plan was to run it through every layer of the fest: cultural and fun events built around it directly, tech events assigned specific nostalgia-adjacent domains, the physical decor and overall fest mood shaped to match, and visibility carried through the app, website, decor, and marketing consistently rather than as an afterthought. Running a fest this size meant a real org chart — separate heads for web, app, decor, graphics, cinematography, digital operations, events (split across cultural, tech, and fun), branding and social PR, operations and logistics, security, hospitality, and marketing, each with their own sub-team.
+## Three budgets
 
-## Sponsorship and PR, beyond the obvious ask
+The money page has three scenarios, rounded here: a worst case of ₹2.7 lakh, an ideal case of ₹13 lakh and a best case of ₹22 lakh. A lakh is 100,000 rupees.
 
-Rather than just chasing sponsorship checks, the plan leaned on partnerships that brought their own audience. "Oculus Cafe" and "Oculus Fun Parks" proposed partnering with cafes and fun parks during slow periods to offer heavily discounted or free access under the Oculus name — cheap for the venue, branding reach for the fest, and exposure to a crowd that might never otherwise hear about it. On the talent side, brand-and-celebrity tie-ins (modeled on past examples like RadioMirchi x Sargam and Terence Lewis) let event winners get mentored or perform alongside recognizable names. PR ran on influencer invites by genre, media-house connections, a campus ambassador program, and a flash mob performed across neighboring colleges and public spots like Nariman Point in the weeks before the fest.
+<figure class="post-fig">
+<canvas class="cover" data-cover="oculus-2" width="640" height="400" role="img" aria-label="Three budget bars of rising height"></canvas>
+<figcaption>Three budgets, not one hopeful number: 2.7, 13 and 22 lakh rupees.</figcaption>
+</figure>
 
-## New events worth trying
+One number invites everyone to hope. Three make you say what gets cut if the money does not come. The plan treated risk the same way. Emergency contacts, crowd control, first aid, noise and waste were listed as requirements from the start.
 
-Alongside the returning lineup (Pro Nites, Codatron, Street Dance, SPIT MUN, hackathons, Robo Soccer, and more), the pitch proposed several new additions: an **Army Expo** bringing in the Army, Air Force (HAL), and DRDO to display equipment and technology; **Ideate**, an ideation competition built around problem statements from government bodies; **Flea**, a food-and-culture market built on partnerships with media pages and outside food brands; and industry-connect events like a virtual placement drive and internship expo run with the college's placement office and incubators. A CSR track, "Oculus for a Cause," proposed donating 10–20% of fest revenue to NGOs alongside book, clothing, and eyewear donation drives.
+## What had gone wrong the year before
 
-## The numbers and the risk
+Security and operations had belonged to no team in particular, so the last days were chaotic, and nobody had a clear count of supplies.
 
-The financial plan laid out three explicit scenarios — a worst case of ₹2,70,000, an ideal case of ₹13,00,000, and a best case of ₹22,00,000 — rather than a single optimistic target. Risk management got the same treatment: emergency contacts, crowd and parking control, first-aid provisions, noise limits, and waste management were all called out as standing requirements, not contingencies to figure out later. Running an event at this scale means the fun parts — theme, talent, new events — only work if the unglamorous logistics underneath them hold up.
+The plan turned each gap into a job. Operations and logistics, security, and hospitality would each have a head, and the three would work together. Every event would have its own written document. The schedule would have room for delays.
+
+## One theme, many teams
+
+The theme was "A Montage of Nostalgia". The plan carried it through the events, the decor, the app, the website and the marketing, so that it would be more than a line on a poster.
+
+Each area would have its own head: web, app, decor, graphics, cinematography, events, branding, marketing, and the operations roles above. That sounds like a lot of titles. After a year in which some jobs belonged to nobody, it was the point.
+
+## Partners who bring people
+
+Sponsorship usually means asking for a check. The plan also asked for things that cost a partner little.
+
+"Oculus Cafe" and "Oculus Fun Parks" would offer discounts or free entry in slow periods. The venue fills empty seats, and the fest reaches people who had never heard of it. Winners of some events could be mentored by, or perform beside, a known name. The deck gives RadioMirchi x Sargam and Terence Lewis as examples.
+
+## New events, and a share for charity
+
+Beside the returning events, the plan proposed an expo with the armed forces, an ideas competition built on problems set by government bodies, a food and culture market, and a virtual placement drive with the college's placement office.
+
+It also proposed giving 10 to 20% of the fest's revenue to charities, along with drives for books, clothes and eyewear.
+
+## The dates
+
+The plan came with a timeline, from team interviews in early August to a final concert night on January 19. The fest itself took place from February 7 to 9, 2020.

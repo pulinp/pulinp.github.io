@@ -1,27 +1,60 @@
 ---
-title: Writing three use cases before writing a line of code
-dek: A systems-analysis exercise in formal use-case writing — actors, triggers, and alternate courses — for a box-office ticketing system
+title: The useful rules live in the path where something goes wrong
+dek: Three use cases and twelve user stories for a theater box office, and what each format made me notice.
 category: Systems Design · Coursework
-date: ISTM 624, Texas A&M
-hero: ../assets/images/project-2.png
-original_href: https://drive.google.com/file/d/1PV5CYrmVjLoryxxGY2rpwDnEubDycJ69/view?usp=drive_link
+date: ISTM 624, Texas A&M, Fall 2022
+original_href: ../assets/documents/Use_Cases.pdf
 original_label: View the original use case document (PDF)
 ---
 
-A user story tells you what someone wants and how you'll know it's done. A use case forces you to go further: actor, trigger, preconditions, a normal course of numbered steps, one or more alternative courses for when something doesn't go to plan, postconditions, and a table tracing every input and output back to its source and destination. For ISTM 624's systems analysis and design course, the assignment was to write three of these for a ticketed-show booking system, one per actor, and the value of the exercise is almost entirely in the alternate courses — the parts a looser spec would skip.
+A caller wants two seats and wants to pay cash. They are on the phone, so they cannot pay now. Do you hold the seats? For how long?
 
-## Telephone sales representative: booking around a caller who can't see the screen
+A description of a normal sale never gets that far.
 
-The rep's use case is built around the fact that the customer is on the phone, not looking at the system themselves. The normal course walks through entering caller details, pulling real-time seat availability, checking for a special offer code, and generating an invoice — but the alternate courses are where the design work actually happens. If no tickets are available at the requested time, the rep redirects the caller to a different showtime rather than dead-ending the call. If a discount code doesn't update the cost, the rep tries a different code rather than the transaction just failing silently. And if the customer wants to pay cash, the system issues a partial ticket that blocks the seat for a four-day window — a real business rule about how long a seat can be held without payment, made explicit instead of left as an assumption.
+In a systems analysis class I specified a theater booking system twice, in two formats. The first was use cases. A use case names a person, what starts the task, the normal steps, and then the alternative steps for when something goes wrong. That last part held most of the value.
 
-## Patron: the self-service path, with its own failure modes
+## On the phone
 
-The patron's use case follows someone browsing shows directly: pick a show, pick a date, pick a time and seat count, see availability, review cost, pay. Its alternate courses mirror the rep's — no tickets at the chosen time sends the patron back to pick a different time or a different show entirely, and a failed payment lets them retry with different details rather than restarting the whole booking. The postconditions close the loop deliberately: the seat is blocked in the backend and reflected across other systems, and the patron is notified — data consistency and confirmation aren't afterthoughts, they're part of what "done" means for this use case.
+The first use case belongs to a sales representative. The customer cannot see the screen, so the representative has to see for them: live seats, offers, an invoice.
 
-## Manager: reporting instead of booking
+Three things can go wrong, and each needs an answer.
 
-The third actor doesn't book anything — the manager's use case is about turning the same underlying sales and production data into a decision. Visit the reports tab, pick a timeline, see the data, choose from the visualization types the portal offers, and download. The alternate courses are about iteration: changing the requested timeline without starting over, or generating a second visualization from the same underlying data rather than re-pulling it.
+- There are no seats at that time. Offer another show, and keep the caller.
+- The discount code does not change the price. Try another code.
+- The caller wants to pay cash. Hold the seat with a partial ticket for four days, then let it go.
 
-## Why the structure matters more than the specific system
+<figure class="post-fig">
+<canvas class="cover" data-cover="understanding-use-cases-2" width="640" height="400" role="img" aria-label="A seat held for four days, then released"></canvas>
+<figcaption>A seat to be paid for in cash is held for four days, then let go.</figcaption>
+</figure>
 
-What ties the three together is the same shared preconditions every use case relies on (authenticated login, a real-time-connected backend) and the same discipline of specifying what happens when the happy path breaks — not the ticketing domain itself. That's the actual skill the assignment is testing: a requirements document that only describes success is a document that hasn't been stress-tested yet.
+Four days is a business rule. It affects income, staff and other customers. It would have been easy to leave it as something everyone assumed.
+
+## On the website, and in the office
+
+The second use case is the customer booking alone. If a payment fails, they can try other details without starting again.
+
+The third is the manager, who books nothing. They pick a period, look at sales, choose a chart and download it.
+
+I made a mistake in that one. I copied the results from the customer's use case, so mine says the manager ends up with a ticket. The format has a box for "what is true at the end", and a box can be filled in without thinking.
+
+## The same system, as stories
+
+Later in the course I wrote the same kind of system as [user stories](../assets/documents/Personas_User_Stories.pdf): twelve of them, for a manager, two kinds of representative and a customer. Each got an estimate in points.
+
+The largest was not booking a seat. That was 6 points. Finding and downloading old receipts was 8.
+
+<figure class="post-fig">
+<canvas class="cover" data-cover="personas-user-stories-2" width="640" height="400" role="img" aria-label="Two story sizes compared: receipts at 8 points and booking at 6"></canvas>
+<figcaption>Finding old receipts, at 8 points, outweighs booking the seat, at 6.</figcaption>
+</figure>
+
+Booking uses live data that the system needs anyway. A receipt has to be stored, found again and turned into a document, and nothing else on the list shares that work. The waitlist for performers also scored 6, for a similar reason: somebody has to keep it up to date.
+
+When I moved these stories into a backlog, I changed six of the twelve estimates. A first estimate is a guess, and it should be easy to change.
+
+## What each format is for
+
+Stories are quick to write and easy to put in order. Use cases are slow, and they make you walk through the bad day. If I had time for only one careful page, I would spend it on the task where a mistake costs the most.
+
+Both formats describe people. A later project began by talking to them: [Designing for students who want to help, not search](post.html?p=work-eventvol-overview).
